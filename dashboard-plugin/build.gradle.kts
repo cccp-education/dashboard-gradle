@@ -8,7 +8,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.publish)
     // LINT-ADOPT-13 (S-336) — static analysis gate (ktlint in `check`).
-    id("education.cccp.build.lint") version "0.0.22"
+    id("education.cccp.build.lint") version "0.0.23"
 }
 
 group = "education.cccp"
