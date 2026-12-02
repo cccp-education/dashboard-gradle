@@ -2,3 +2,5 @@
 [2026-11-30] Session 001 — canal dual + release 0.0.8. Release `dashboard-plugin 0.0.8` (Central + Portal) ; settings catalogue 0.0.140 ; défaut `central` ; conventions 0.0.20.
 
 [2026-11-30] Session 001 — canal dual + release 0.0.8. Release dashboard-plugin 0.0.8 (Central + Portal) ; settings catalogue 0.0.140 ; defaut central ; conventions 0.0.20.
+
+[2026-12-01] Session 002 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `dashboard-gradle/.agents/sessions/002-conventions-adoption.adoc`.
