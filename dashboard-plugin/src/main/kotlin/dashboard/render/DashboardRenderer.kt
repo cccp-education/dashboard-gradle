@@ -98,6 +98,7 @@ class DashboardRenderer {
             milestones = timeline.milestones,
             boroughBars = bars,
             dagLevels = structureLevels(data),
+            distribution = data.distribution,
         )
     }
 

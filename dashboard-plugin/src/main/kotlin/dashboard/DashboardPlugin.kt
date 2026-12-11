@@ -41,6 +41,16 @@ class DashboardPlugin : Plugin<Project> {
                 task.projectDir.set(project.layout.projectDirectory)
                 task.workspaceBacklogPath.set(extension.workspaceBacklog)
                 task.criticalPath.set(extension.criticalPath)
+                // GBL-002-3 — optional distribution aggregate (empty when blank).
+                task.distributionAnalyticsFiles.from(
+                    extension.distributionAnalytics.map { path ->
+                        if (path.isBlank()) {
+                            emptyList()
+                        } else {
+                            listOf(project.layout.projectDirectory.file(path))
+                        }
+                    },
+                )
                 task.dataFile.set(
                     extension.dataDir.map { path ->
                         project.layout.projectDirectory

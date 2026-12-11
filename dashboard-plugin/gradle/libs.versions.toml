@@ -1,5 +1,5 @@
 [versions]
-dashboard = "0.0.7"
+dashboard = "0.0.9"
 plugin-publish = "2.2.1"
 kotlin = "2.5.0"
 jackson = "2.18.3"

@@ -1,0 +1,44 @@
+= Session 228 — GBL-002-3 : exposition de l'agrégat distribution (ALGER)
+
+:date: 2026-12-11
+:borough: ALGER
+:epic: GBL-002 (distribution) — GBL-002-3 (exposition dashboard)
+:statut: ✅
+
+== Mission
+
+GBL-002-3 exige que l'agrégat read-only de distribution soit **exposé** à ALGER /
+Brooklin Flow. Le runner produit `campaign-analytics.json` ; le dashboard doit
+l'ingérer et l'afficher (aucune décision, D4).
+
+== Livré (dashboard-plugin 0.0.9)
+
+* `DashboardData.distribution: DistributionSummary?` (total/published/degraded/
+  failed, `byPlatform`, `byLanguage`, publications) — champ additif, absent
+  par défaut (backward compatible).
+* `CrawlDashboardTask.distributionAnalyticsFiles` (`@InputFiles`, tolérant) :
+  lecture optionnelle du JSON runner ; fichier illisible → ignoré avec warning.
+* `DashboardExtension.distributionAnalytics` (chemin, défaut vide).
+* Panorama : carte « Distribution (GBL-002) » dans la zone Avancement (compte +
+  liste plateforme · langue · fichier · statut), rendue **seulement** si l'agrégat
+  est présent.
+* Racine consommatrice : `dashboard` pinné `0.0.9` + chemin par défaut
+  `../runner-gradle/build/distribution/campaign-analytics.json` (surchargeable
+  par `-Pdashboard.distributionAnalytics`).
+
+== Preuves
+
+* Tests ciblés VERT : `DashboardRendererTest` (carte présente / absente) +
+  `CrawlDashboardDistributionTest` (ingestion de l'agrégat dans le pivot).
+* Dogfooding réel : `crawlDashboard` (42 boroughs / 511 EPICs / 527 sessions,
+  476 ms) → pivot avec `distribution` ; `generateDashboard` → `index.html`
+  contient « Distribution (GBL-002) », le compte et `TIKTOK`.
+* Publication : Maven Central (bundle `d2484003-bd8a-4a50-bca9-a5cb45ba56b1`) +
+  Gradle Plugin Portal ; POM/JAR/marker `0.0.9` HTTP 200.
+
+== Suivi
+
+* MEMPHIS catalogue `0.0.180` doit déclarer `dashboard-plugin 0.0.9` (le
+  catalogue courant `0.0.178/0.0.179` déclare `0.0.8`) et corriger
+  `document-plugin 0.0.45` (non publié, 404) → `0.0.44`.
+* CI dashboard = lint-only (préexistant) ; tests exécutés localement.

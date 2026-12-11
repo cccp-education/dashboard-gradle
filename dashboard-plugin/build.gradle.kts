@@ -37,6 +37,11 @@ tasks.processResources {
 // Dashboard-specific: keep the unit-test task cacheable.
 tasks.named<Test>("test") {
     outputs.cacheIf { true }
+    // Gradle ProjectBuilder needs reflective access to java.lang on JDK 25.
+    jvmArgs(
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "--add-opens=java.base/java.util=ALL-UNNAMED",
+    )
 }
 
 // ── Cucumber (convention `cucumber`) ────────────────────────

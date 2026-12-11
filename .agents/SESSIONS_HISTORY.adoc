@@ -14,3 +14,10 @@
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
 
 '''
+
+== Session 3 — GBL-002-3 : distribution dans le dashboard (2026-12-11)
+
+`dashboard-plugin 0.0.9` : agrégat `campaign-analytics.json` (runner) ingéré dans
+`dashboard-data.json`, carte « Distribution (GBL-002) » dans le Panorama.
+Central bundle `d2484003` + Portal, POM/JAR/marker 200 ; racine pinnée `0.0.9`.
+Rapport `.agents/sessions/228-gbl-002-3-distribution-wiring.adoc` (côté plugin).

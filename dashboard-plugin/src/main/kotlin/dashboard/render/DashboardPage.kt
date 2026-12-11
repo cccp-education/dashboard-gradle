@@ -1,5 +1,6 @@
 package dashboard.render
 
+import dashboard.model.DistributionSummary
 import dashboard.model.EpicData
 import dashboard.model.ProgressSummary
 import dashboard.model.SessionActivity
@@ -18,6 +19,7 @@ data class DashboardPage(
     val milestones: List<Milestone>,
     val boroughBars: List<BoroughProgressView>,
     val dagLevels: List<StructureLevel>,
+    val distribution: DistributionSummary? = null,
 )
 
 data class DashboardStats(

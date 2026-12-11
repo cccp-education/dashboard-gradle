@@ -10,6 +10,8 @@ data class DashboardData(
     val schemaVersion: String = SCHEMA_VERSION,
     val progress: ProgressSummary = ProgressSummary(),
     val criticalPath: List<CriticalPathRing> = emptyList(),
+    /** GBL-002-3 — read-only distribution aggregate (optional input). */
+    val distribution: DistributionSummary? = null,
     val timestamp: String =
         java.time.Instant
             .now()
@@ -19,6 +21,30 @@ data class DashboardData(
         const val SCHEMA_VERSION = "1.0"
     }
 }
+
+/**
+ * GBL-002-3 — read-only distribution aggregate produced by the runner
+ * (`campaign-analytics.json`). The dashboard only displays it; it never decides
+ * or writes (D4).
+ */
+data class DistributionSummary(
+    val total: Int = 0,
+    val published: Int = 0,
+    val degraded: Int = 0,
+    val failed: Int = 0,
+    val byPlatform: Map<String, Int> = emptyMap(),
+    val byLanguage: Map<String, Int> = emptyMap(),
+    val publications: List<DistributionPublication> = emptyList(),
+)
+
+data class DistributionPublication(
+    val campaignKey: String = "",
+    val platform: String = "",
+    val language: String = "",
+    val videoFile: String = "",
+    val status: String = "",
+    val publishId: String = "",
+)
 
 /**
  * Point-based progress of the workspace. `donePoints` counts EPICs whose status

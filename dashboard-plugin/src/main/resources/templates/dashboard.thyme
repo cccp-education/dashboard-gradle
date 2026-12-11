@@ -93,6 +93,21 @@
                             Aucun borough crawlé.
                         </p>
                     </div>
+                    <!-- GBL-002-3 — distribution read-only aggregate (optional). -->
+                    <div class="distribution-summary mt-4" th:if="${page.distribution != null}">
+                        <h3 class="h6">Distribution (GBL-002)</h3>
+                        <p class="small text-muted mb-2"
+                           th:text="${page.distribution.total + ' publication(s) — '
+                               + page.distribution.published + ' publiées, '
+                               + page.distribution.degraded + ' dégradées, '
+                               + page.distribution.failed + ' échouées'}">0 publication(s)</p>
+                        <ul class="list-unstyled small mb-0">
+                            <li th:each="publication : ${page.distribution.publications}">
+                                <span class="badge text-bg-secondary" th:text="${publication.platform}">TIKTOK</span>
+                                <span th:text="${publication.language + ' · ' + publication.videoFile + ' — ' + publication.status}">fr</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>

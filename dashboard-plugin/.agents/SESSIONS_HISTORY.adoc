@@ -122,3 +122,12 @@ Fix local : le root préfère mavenLocal si le JAR existe, sinon JitPack.
 Tests compilés : `IncrementalDashboardFunctionalTest` (+2), renderer réécrit,
 `Slug`, functional + Cucumber. Release JitPack `0.0.7` (tag `v0.0.7`, POM/JAR 200, root JitPack 429 ms).
 Rapport `.agents/sessions/225-dsh-boundary-3-4.adoc`.
+
+== Session 228 — GBL-002-3 : exposition de l'agrégat distribution (2026-12-11)
+
+`DistributionSummary` additif dans le pivot, `crawlDashboard` ingère
+`campaign-analytics.json` (`@InputFiles` tolérant), carte « Distribution
+(GBL-002) » dans le Panorama (comptes + publications). Release
+`dashboard-plugin 0.0.9` (Central bundle `d2484003` + Portal, POM/JAR/marker
+200) ; racine pinnée `0.0.9`. Tests renderer + crawl ingestion VERT.
+Rapport `.agents/sessions/228-gbl-002-3-distribution-wiring.adoc`.

@@ -4,6 +4,8 @@ import dashboard.CriticalPathRing
 import dashboard.model.BoroughData
 import dashboard.model.BoroughProgress
 import dashboard.model.DashboardData
+import dashboard.model.DistributionPublication
+import dashboard.model.DistributionSummary
 import dashboard.model.EpicData
 import dashboard.model.EpicStatus
 import dashboard.model.ProgressSummary
@@ -158,6 +160,47 @@ class DashboardRendererTest {
         assertThat(DashboardRenderer.statusCssClass(EpicStatus.EN_COURS)).isEqualTo("status-in-progress")
         assertThat(DashboardRenderer.statusCssClass(EpicStatus.PLANIFIE)).isEqualTo("status-planned")
         assertThat(DashboardRenderer.statusCssClass(EpicStatus.BLOQUE)).isEqualTo("status-blocked")
+    }
+
+    @Test
+    fun `render includes the distribution card when the aggregate is present`(
+        @TempDir tempDir: Path,
+    ) {
+        val data =
+            sampleData().copy(
+                distribution =
+                    DistributionSummary(
+                        total = 2,
+                        published = 1,
+                        degraded = 1,
+                        failed = 0,
+                        byPlatform = mapOf("TIKTOK" to 2),
+                        byLanguage = mapOf("en" to 1, "fr" to 1),
+                        publications =
+                            listOf(
+                                DistributionPublication("TIKTOK|fr|fr.mp4", "TIKTOK", "fr", "fr.mp4", "PUBLISHED", "p-1"),
+                                DistributionPublication("TIKTOK|en|en.mp4", "TIKTOK", "en", "en.mp4", "DEGRADED"),
+                            ),
+                    ),
+            )
+
+        DashboardRenderer().render(data, tempDir)
+
+        val html = Files.readString(tempDir.resolve("index.html"))
+        assertThat(html).contains("Distribution (GBL-002)")
+        assertThat(html).contains("2 publication(s)")
+        assertThat(html).contains("TIKTOK")
+        assertThat(html).contains("PUBLISHED")
+    }
+
+    @Test
+    fun `render omits the distribution card without the aggregate`(
+        @TempDir tempDir: Path,
+    ) {
+        DashboardRenderer().render(sampleData(), tempDir)
+
+        val html = Files.readString(tempDir.resolve("index.html"))
+        assertThat(html).doesNotContain("Distribution (GBL-002)")
     }
 
     private fun sampleData(): DashboardData =

@@ -1,9 +1,16 @@
 = PROMPT_REPRISE — dashboard-plugin
-:session: 2
+:session: 3
 :date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. OK — S-001 : canal dual (Maven Central + Gradle Plugin Portal), JitPack desactive, defaut `central`.
-:epic_actif: aucun (publication/maintenance)
-:epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
+:etat: ✅ S-002 (plugin) — **GBL-002-3** : agrégat distribution ingéré et affiché ; release `dashboard-plugin 0.0.9` (Central + Portal), racine pinnée `0.0.9`.
+:epic_actif: aucun (exposition GBL-002-3 livrée)
+:epic_suivant: MEMPHIS catalogue `0.0.180` (dashboard `0.0.9` + fix document `0.0.45 → 0.0.44`).
+
+== Session 228 (plugin) — GBL-002-3
+
+* `DistributionSummary` additif dans `dashboard-data.json` ; `crawlDashboard`
+  ingère `campaign-analytics.json` (optionnel) ; carte « Distribution (GBL-002) »
+  dans le Panorama. Release `0.0.9` Central bundle `d2484003` + Portal.
+* Rapport `.agents/sessions/228-gbl-002-3-distribution-wiring.adoc` (côté plugin).
 
 == Etat (S-001, 2026-11-30)
 

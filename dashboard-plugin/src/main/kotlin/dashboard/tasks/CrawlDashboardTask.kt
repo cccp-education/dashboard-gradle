@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import dashboard.CriticalPathRing
 import dashboard.IndexCrawler
+import dashboard.model.DistributionSummary
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
@@ -49,6 +50,14 @@ abstract class CrawlDashboardTask : DefaultTask() {
     @get:Optional
     abstract val criticalPath: ListProperty<CriticalPathRing>
 
+    /**
+     * GBL-002-3 — optional `campaign-analytics.json` produced by the runner.
+     * `@InputFiles` (empty is valid): the dashboard only displays the aggregate.
+     */
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val distributionAnalyticsFiles: ConfigurableFileCollection
+
     @get:OutputFile
     abstract val dataFile: RegularFileProperty
 
@@ -62,19 +71,33 @@ abstract class CrawlDashboardTask : DefaultTask() {
                 ?.takeIf { it.isNotBlank() }
                 ?.let { projectRoot.resolve(it) }
                 ?.takeIf { Files.isRegularFile(it) }
-        val startedAt = System.nanoTime()
-        val data =
-            IndexCrawler()
-                .crawlDirectory(root, backlog)
-                .copy(criticalPath = criticalPath.getOrElse(emptyList()))
-        val elapsedMs = (System.nanoTime() - startedAt) / 1_000_000
-
-        val output = dataFile.get().asFile
-        output.parentFile?.mkdirs()
         val mapper =
             jacksonObjectMapper().apply {
                 enable(SerializationFeature.INDENT_OUTPUT)
             }
+        val distribution =
+            distributionAnalyticsFiles.files
+                .firstOrNull { it.isFile }
+                ?.let { file ->
+                    try {
+                        mapper.readValue(file, DistributionSummary::class.java)
+                    } catch (e: Exception) {
+                        logger.warn("Ignoring unreadable distribution analytics {}: {}", file.name, e.message)
+                        null
+                    }
+                }
+        val startedAt = System.nanoTime()
+        val data =
+            IndexCrawler()
+                .crawlDirectory(root, backlog)
+                .copy(
+                    criticalPath = criticalPath.getOrElse(emptyList()),
+                    distribution = distribution,
+                )
+        val elapsedMs = (System.nanoTime() - startedAt) / 1_000_000
+
+        val output = dataFile.get().asFile
+        output.parentFile?.mkdirs()
         mapper.writeValue(output, data)
         logger.lifecycle(
             "Dashboard data written to $output (${data.boroughs.size} boroughs, ${data.epics.size} epics, " +

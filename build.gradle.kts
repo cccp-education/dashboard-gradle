@@ -1,7 +1,7 @@
 import dashboard.CriticalPathRing
 
 plugins {
-    id("education.cccp.dashboard") version "0.0.7"
+    id("education.cccp.dashboard") version "0.0.9"
 }
 
 dashboard {
@@ -32,4 +32,10 @@ dashboard {
     )
     outputDir = "build/dashboard"
     publishDir = "build/dashboard-publish"
+    // GBL-002-3 — read-only distribution aggregate produced by the runner
+    // (`campaign-analytics.json`). Optional: absent in CI, the card is omitted.
+    distributionAnalytics =
+        providers
+            .gradleProperty("dashboard.distributionAnalytics")
+            .getOrElse("../runner-gradle/build/distribution/campaign-analytics.json")
 }

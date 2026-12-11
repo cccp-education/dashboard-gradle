@@ -1,5 +1,6 @@
 = Index des Sessions — Dashboard Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-11 — Session 228 (**GBL-002-3** ✅ : exposition de l'agrégat distribution `campaign-analytics.json` — `DistributionSummary` dans le pivot, `crawlDashboard` l'ingère, carte « Distribution (GBL-002) » dans le Panorama ; release `dashboard-plugin 0.0.9` Central + Portal, POM/JAR/marker 200 ; racine pinnée `0.0.9`. Rapport `.agents/sessions/228-gbl-002-3-distribution-wiring.adoc`.)_
 _Derniere mise a jour_ : 2026-11-15 — Session 227 (**GBL-014-5** canal conditionnel `-Pchannel` (défaut `jitpack`) racine + sous-build, **hygiène DRM**, **GBL-014-4** shim `conventions-plugin 0.0.19`, **GBL-013-10** `checkout@v7` + `setup-gradle@v6` + image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 ; CI `Lint` verte `43660589621`, `43665858881`, `43670881553`, `43685748925`, `43690080534`. Rapport `.agents/sessions/227-gbl-014-5-channel-rollout.adoc`.)
 _Derniere mise a jour_ : 2026-11-14 — Session 225 (GBL-013 US-9 : `WorkspaceCrawlTest` skip-gardé en CI isolée, matrice cross-borough `dashboard-plugin`, run `43524985246` VERT)
 _Derniere mise a jour_ : 2026-11-14 — Session 225 (DSH-BOUNDARY-3 + DSH-BOUNDARY-4)

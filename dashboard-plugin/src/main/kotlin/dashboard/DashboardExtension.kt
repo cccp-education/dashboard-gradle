@@ -36,6 +36,14 @@ abstract class DashboardExtension {
     @get:Optional
     abstract val criticalPath: ListProperty<CriticalPathRing>
 
+    /**
+     * GBL-002-3 — optional path to `campaign-analytics.json` (runner). When
+     * blank, the Panorama omits the distribution card (backward compatible).
+     */
+    @get:Input
+    @get:Optional
+    abstract val distributionAnalytics: Property<String>
+
     @get:Input
     abstract val serveHost: Property<String>
 
@@ -53,5 +61,6 @@ abstract class DashboardExtension {
         boroughs.convention(emptyList())
         workspaceBacklog.convention("")
         criticalPath.convention(emptyList())
+        distributionAnalytics.convention("")
     }
 }
