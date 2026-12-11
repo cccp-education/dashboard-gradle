@@ -38,13 +38,14 @@ class CrawlDashboardDistributionTest {
         val output = dir.resolve("out/dashboard-data.json").toFile()
 
         val project = ProjectBuilder.builder().withProjectDir(dir.toFile()).build()
-        val task = project.tasks.create("crawl", dashboard.tasks.CrawlDashboardTask::class.java).apply {
-            rootDir.set(dir.toFile())
-            projectDir.set(dir.toFile())
-            governanceFiles.from(emptyList<Any>())
-            distributionAnalyticsFiles.from(listOf(analytics))
-            dataFile.set(output)
-        }
+        val task =
+            project.tasks.create("crawl", dashboard.tasks.CrawlDashboardTask::class.java).apply {
+                rootDir.set(dir.toFile())
+                projectDir.set(dir.toFile())
+                governanceFiles.from(emptyList<Any>())
+                distributionAnalyticsFiles.from(listOf(analytics))
+                dataFile.set(output)
+            }
 
         task.crawl()
 
