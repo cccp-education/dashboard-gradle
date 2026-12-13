@@ -1,9 +1,9 @@
 plugins {
     alias(libs.plugins.publish)
-    id("education.cccp.build.gradle-plugin") version "0.0.30"
-    id("education.cccp.build.publishing") version "0.0.30"
-    id("education.cccp.build.lint") version "0.0.30"
-    id("education.cccp.build.cucumber") version "0.0.30"
+    id("education.cccp.build.gradle-plugin") version "0.0.31"
+    id("education.cccp.build.publishing") version "0.0.31"
+    id("education.cccp.build.lint") version "0.0.31"
+    id("education.cccp.build.cucumber") version "0.0.31"
 }
 
 group = "education.cccp"
