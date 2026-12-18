@@ -1,0 +1,13 @@
+= Session 004 — Re-pin catalogue 0.0.249
+:session: 4
+:borough: ALGER — dashboard-gradle
+:date: 2026-12-18
+
+== Mission
+Activer la vague 0.0.249 chez le consommateur dashboard.
+
+== Correctif
+* `settings.gradle.kts` catalogue `0.0.248 → 0.0.249` (commit `f699006`) ; compiles VERTS.
+
+== Vérifications
+* CI `lint.yml` verte. Zéro test local, zéro publication.
