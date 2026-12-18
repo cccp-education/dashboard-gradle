@@ -108,8 +108,7 @@ abstract class CrawlDashboardTask : DefaultTask() {
                             summary.copy(plugin = pluginFromPath(file))
                         }
                     }
-                }
-                .distinctBy { "${it.plugin}|${it.artifact}" }
+                }.distinctBy { "${it.plugin}|${it.artifact}" }
                 .sortedWith(compareBy({ it.verdict != "PASS" }, { it.plugin }, { it.artifact }))
         val startedAt = System.nanoTime()
         val data =

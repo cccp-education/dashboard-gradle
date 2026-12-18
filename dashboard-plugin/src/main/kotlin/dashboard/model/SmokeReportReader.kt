@@ -11,7 +11,6 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
  * skipped (the crawl must not fail because an old artefact left a broken report).
  */
 object SmokeReportReader {
-
     private val mapper =
         jacksonObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
 
