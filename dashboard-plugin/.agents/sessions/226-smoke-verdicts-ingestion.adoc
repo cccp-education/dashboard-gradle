@@ -1,0 +1,24 @@
+= Session 226 — Ingestion des verdicts de smoke (GBL-019 US-5)
+:session: 226
+:borough: ALGER — dashboard-gradle
+:date: 2026-12-18
+:commit: d7882a1
+
+== Mission
+GBL-019 US-5 — ingérer les `build/smoke/report.json` des boroughs dans le
+pivot `dashboard-data.json` et afficher la carte « Smoke livrable ».
+
+== Livré
+* `SmokeSummary` + `SmokeReportReader` (Jackson, tolérant : champ inconnu
+  ignoré, fichier malformé sauté, artefact vide refusé).
+* `CrawlDashboardTask.smokeFiles` (`@InputFiles`), ingestion
+  `**/build/smoke/report.json`, repli du plugin sur le segment `*-gradle` du
+  chemin pour les rapports antérieurs à `versions.plugin`.
+* `DashboardPage.smokes` + compteurs PASS/FAIL ; carte dans la zone
+  Avancement (verdict, plugin, durée, lock SHA court).
+* 3 tests : `SmokeReportReaderTest`, `CrawlDashboardSmokeTest`,
+  `DashboardRendererTest` (ingestion).
+
+== Preuves
+* Compiles VERTS ; `ktlintCheck --rerun-tasks` VERT.
+* Validation CI par la matrice cross-borough `workspace-bom` (`Check · dashboard`).
