@@ -1,5 +1,5 @@
 = Session 226 — Ingestion des verdicts de smoke (GBL-019 US-5)
-:session: 226
+:session: 229
 :borough: ALGER — dashboard-gradle
 :date: 2026-12-18
 :commit: d7882a1

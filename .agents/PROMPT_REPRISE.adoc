@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — dashboard-plugin
-:session: 3
+:session: 229
 :date: 2026-12-11
 :etat: ✅ S-002 (plugin) — **GBL-002-3** : agrégat distribution ingéré et affiché ; release `dashboard-plugin 0.0.9` (Central + Portal), racine pinnée `0.0.9`.
 :epic_actif: aucun (exposition GBL-002-3 livrée)
@@ -38,3 +38,8 @@ Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante su
 == Cloture session — catalogue 0.0.249 (2026-12-18)
 * Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `f699006`), CI verte. Surface consommateur modifiee ? oui (build pin).
 * Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
+
+== Clôture S-229 — GBL-019 US-5 (smoke → ALGER)
+
+Ingestion des `build/smoke/report.json` (SmokeReportReader tolérant), carte « Smoke livrable », 3 tests ; CI `Check · dashboard` verte (workspace-bom 50284188234).
+Rapport : `.agents/sessions/229-smoke-verdicts-ingestion.adoc`.
