@@ -51,6 +51,14 @@ class DashboardPlugin : Plugin<Project> {
                         }
                     },
                 )
+                // GBL-019 US-5 — deliverable smoke reports of the whole workspace.
+                task.smokeFiles.from(
+                    project.provider {
+                        project.fileTree(project.layout.projectDirectory.dir(extension.configPath.get())) { tree ->
+                            tree.include("**/build/smoke/report.json")
+                        }
+                    },
+                )
                 task.dataFile.set(
                     extension.dataDir.map { path ->
                         project.layout.projectDirectory

@@ -4,6 +4,7 @@ import dashboard.model.DistributionSummary
 import dashboard.model.EpicData
 import dashboard.model.ProgressSummary
 import dashboard.model.SessionActivity
+import dashboard.model.SmokeSummary
 import dashboard.timeline.Milestone
 
 /**
@@ -20,7 +21,13 @@ data class DashboardPage(
     val boroughBars: List<BoroughProgressView>,
     val dagLevels: List<StructureLevel>,
     val distribution: DistributionSummary? = null,
-)
+    /** GBL-019 US-5 — deliverable smoke verdicts (PASS first). */
+    val smokes: List<SmokeSummary> = emptyList(),
+) {
+    val smokePassCount: Int get() = smokes.count { it.verdict == "PASS" }
+
+    val smokeFailCount: Int get() = smokes.count { it.verdict != "PASS" }
+}
 
 data class DashboardStats(
     val boroughCount: Int,

@@ -12,6 +12,8 @@ data class DashboardData(
     val criticalPath: List<CriticalPathRing> = emptyList(),
     /** GBL-002-3 — read-only distribution aggregate (optional input). */
     val distribution: DistributionSummary? = null,
+    /** GBL-019 US-5 — deliverable smoke verdicts (`build/smoke/report.json`). */
+    val smokes: List<SmokeSummary> = emptyList(),
     val timestamp: String =
         java.time.Instant
             .now()
@@ -35,6 +37,22 @@ data class DistributionSummary(
     val byPlatform: Map<String, Int> = emptyMap(),
     val byLanguage: Map<String, Int> = emptyMap(),
     val publications: List<DistributionPublication> = emptyList(),
+)
+
+/**
+ * GBL-019 US-5 — one deliverable smoke verdict ingested from a borough's
+ * `build/smoke/report.json`. It answers "did the artefact work, and which
+ * version produced it?" (the `lockSha` comes from `versions.lockSha`).
+ */
+data class SmokeSummary(
+    val artifact: String = "",
+    val verdict: String = "UNKNOWN",
+    val durationMs: Long = 0,
+    val plugin: String = "",
+    val pluginVersion: String = "",
+    val lockSha: String = "",
+    val checkCount: Int = 0,
+    val failedCount: Int = 0,
 )
 
 data class DistributionPublication(

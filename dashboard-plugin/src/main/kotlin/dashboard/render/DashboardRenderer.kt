@@ -99,6 +99,7 @@ class DashboardRenderer {
             boroughBars = bars,
             dagLevels = structureLevels(data),
             distribution = data.distribution,
+            smokes = data.smokes.sortedWith(compareBy({ it.verdict != "PASS" }, { it.plugin }, { it.artifact })),
         )
     }
 

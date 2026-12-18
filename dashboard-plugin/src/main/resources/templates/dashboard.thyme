@@ -108,6 +108,22 @@
                             </li>
                         </ul>
                     </div>
+                    <!-- GBL-019 US-5 — deliverable smoke verdicts (optional). -->
+                    <div class="smoke-summary mt-4" th:if="${!#lists.isEmpty(page.smokes)}">
+                        <h3 class="h6">Smoke livrable (GBL-019)</h3>
+                        <p class="small text-muted mb-2"
+                           th:text="${page.smokePassCount + ' PASS / ' + page.smokeFailCount + ' FAIL'}">0 PASS / 0 FAIL</p>
+                        <ul class="list-unstyled small mb-0">
+                            <li th:each="smoke : ${page.smokes}">
+                                <span class="badge"
+                                      th:classappend="${smoke.verdict == 'PASS' ? 'text-bg-success' : 'text-bg-danger'}"
+                                      th:text="${smoke.verdict}">PASS</span>
+                                <span th:text="${smoke.artifact + ' · ' + smoke.plugin + ' · ' + smoke.durationMs + ' ms'}">pdf</span>
+                                <span class="text-muted" th:if="${smoke.lockSha != ''}"
+                                      th:text="${'· ' + #strings.substring(smoke.lockSha, 0, 7)}">· abc1234</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>

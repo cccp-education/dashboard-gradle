@@ -5,6 +5,7 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import dashboard.CriticalPathRing
 import dashboard.IndexCrawler
 import dashboard.model.DistributionSummary
+import dashboard.model.SmokeReportReader
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
@@ -58,6 +59,14 @@ abstract class CrawlDashboardTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val distributionAnalyticsFiles: ConfigurableFileCollection
 
+    /**
+     * GBL-019 US-5 — deliverable smoke reports (any borough build/smoke/report.json).
+     * Optional: an empty tree simply omits the smoke card.
+     */
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val smokeFiles: ConfigurableFileCollection
+
     @get:OutputFile
     abstract val dataFile: RegularFileProperty
 
@@ -86,6 +95,22 @@ abstract class CrawlDashboardTask : DefaultTask() {
                         null
                     }
                 }
+        val smokes =
+            smokeFiles.files
+                .filter { it.isFile }
+                .mapNotNull { file ->
+                    SmokeReportReader.read(file.readText())?.let { summary ->
+                        // A report written before GBL-019 US-5 has no `plugin`:
+                        // fall back to the repository segment of the path.
+                        if (summary.plugin.isNotBlank()) {
+                            summary
+                        } else {
+                            summary.copy(plugin = pluginFromPath(file))
+                        }
+                    }
+                }
+                .distinctBy { "${it.plugin}|${it.artifact}" }
+                .sortedWith(compareBy({ it.verdict != "PASS" }, { it.plugin }, { it.artifact }))
         val startedAt = System.nanoTime()
         val data =
             IndexCrawler()
@@ -93,6 +118,7 @@ abstract class CrawlDashboardTask : DefaultTask() {
                 .copy(
                     criticalPath = criticalPath.getOrElse(emptyList()),
                     distribution = distribution,
+                    smokes = smokes,
                 )
         val elapsedMs = (System.nanoTime() - startedAt) / 1_000_000
 
@@ -102,7 +128,14 @@ abstract class CrawlDashboardTask : DefaultTask() {
         logger.lifecycle(
             "Dashboard data written to $output (${data.boroughs.size} boroughs, ${data.epics.size} epics, " +
                 "${data.sessions.size} sessions, ${data.progress.percent}% / " +
-                "${data.progress.donePoints}/${data.progress.totalPoints} pts) in ${elapsedMs}ms",
+                "${data.progress.donePoints}/${data.progress.totalPoints} pts, " +
+                "${data.smokes.size} smoke report(s)) in ${elapsedMs}ms",
         )
     }
+
+    private fun pluginFromPath(file: java.io.File): String =
+        file.absolutePath
+            .split(java.io.File.separatorChar)
+            .firstOrNull { it.endsWith("-gradle") }
+            .orEmpty()
 }

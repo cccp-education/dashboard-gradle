@@ -10,6 +10,7 @@ import dashboard.model.EpicData
 import dashboard.model.EpicStatus
 import dashboard.model.ProgressSummary
 import dashboard.model.SessionActivity
+import dashboard.model.SmokeSummary
 import dashboard.render.DashboardRenderer
 import dashboard.render.Slug
 import org.assertj.core.api.Assertions.assertThat
@@ -201,6 +202,34 @@ class DashboardRendererTest {
 
         val html = Files.readString(tempDir.resolve("index.html"))
         assertThat(html).doesNotContain("Distribution (GBL-002)")
+    }
+
+    @Test
+    fun `render ingests the deliverable smoke verdicts`(
+        @TempDir tempDir: Path,
+    ) {
+        val data =
+            sampleData().copy(
+                smokes =
+                    listOf(
+                        SmokeSummary(
+                            artifact = "pdf",
+                            verdict = "PASS",
+                            durationMs = 42,
+                            plugin = "document",
+                            lockSha = "deadbeefcafe",
+                            checkCount = 2,
+                        ),
+                        SmokeSummary(artifact = "mp4", verdict = "FAIL", durationMs = 7, plugin = "capsule"),
+                    ),
+            )
+
+        DashboardRenderer().render(data, tempDir)
+
+        val html = Files.readString(tempDir.resolve("index.html"))
+        assertThat(html).contains("Smoke livrable (GBL-019)")
+        assertThat(html).contains("1 PASS / 1 FAIL")
+        assertThat(html).contains("deadbee")
     }
 
     private fun sampleData(): DashboardData =
