@@ -19,3 +19,5 @@
 - [x] Incrémentalité `@InputFiles`/`@OutputDirectory`/`@CacheableTask` — DSH-BOUNDARY-3 — S225 ✅
 - [x] Panorama 3 zones + fiches borough en Thymeleaf — DSH-BOUNDARY-4 — S225 ✅
 - [ ] Brooklin Flow : graphe React Flow + overlay `dashboard-data.json` — DSH-BOUNDARY-5
+
+* [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-230.

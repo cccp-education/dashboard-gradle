@@ -185,3 +185,5 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
 **✅ TERMINÉ (S-227)** — CI `Lint` verte sur les 5 commits. Rapport
 `.agents/sessions/227-gbl-014-5-channel-rollout.adoc`.
 
+
+* [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-230.

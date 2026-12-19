@@ -1,7 +1,7 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 227 terminée → 228
-:session: 228
-:date: 2026-11-15
-:etat: ✅ GBL-014-5 / hygiène DRM / GBL-014-4 / GBL-013-10 livrés, CI `Lint` verte ; mission 228 = DSH-BOUNDARY-5 (gate pilote sur le prototype 0P).
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 230 terminée → 231
+:session: 231
+:date: 2026-12-19
+:etat: ✅ S-230 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
 
 == Session 227 terminée — canal dual + hygiène + Node LTS
 
