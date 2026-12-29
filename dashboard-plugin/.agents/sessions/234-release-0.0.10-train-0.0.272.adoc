@@ -1,0 +1,51 @@
+= Session 234 — GBL-033 : release `dashboard-plugin 0.0.10` + train MEMPHIS `0.0.272`
+:session: 234
+:date: 2026-12-29
+:borough: ALGER — dashboard-gradle (N3)
+:type: release / train / alignement consommateur
+
+== Release `dashboard-plugin 0.0.10`
+
+* Code GBL-033 (session 233) : CI pré-publication **verte** — lint
+  `52556186481` (42 s) et cross-borough workspace-bom `52557588508`
+  (`Check · dashboard` inclus).
+* Tag annoté **`v0.0.10`** sur `2c82a11` poussé (`git ls-remote` →
+  `92187ebef0c9ab2ec379ef80113349ca5c75323e`).
+* **Maven Central** (nmcp AUTOMATIC, `-Pversion=0.0.10`) : bundle
+  `91bb9dd2-99b7-456d-bdfc-e4e935d841fd` (`education.cccp:dashboard-plugin:0.0.10`
+  + marker `education.cccp.dashboard`).
+* **Gradle Plugin Portal** : `-Pversion=0.0.10 publishPlugins` **BUILD
+  SUCCESSFUL**.
+* Propagation confirmée par le train : `awaitPropagation` 29 × 9 fichiers 200.
+
+== Train MEMPHIS `0.0.272` (session MEMPHIS 466)
+
+* `workspaceBump` (`dashboard-plugin 0.0.9→0.0.10`, `workspace-bom
+  0.0.271→0.0.272`) : commit `7928c63`, tag `v0.0.272` ; Central BOM +
+  catalogue `0.0.272` (bundle `525d6272-4701-4de4-a804-995800940810`).
+* Train lock `2ffade7` : 29 artefacts, `dashboard-plugin` `v0.0.10` /
+  ref `2c82a11` ; gardes vertes (tags 29/29, identité 19 repos, provenance 29,
+  refs pinned, version pinned, channels) ; CI guards `52561023754`.
+
+== Alignement consommateur / catalogue
+
+* `dashboard-plugin/settings.gradle.kts` : `catalogVersion 0.0.268 → 0.0.272`
+  (le catalogue déclare `dashboard-plugin 0.0.10`) ; `settings-gradle.lockfile`
+  mis à jour (`workspace-catalog:0.0.272`).
+* `dashboard-plugin/gradle/libs.versions.toml` : `dashboard 0.0.9 → 0.0.10` ;
+  racine `gradle/libs.versions.toml` `dashboard → 0.0.10` ;
+  racine `build.gradle.kts` plugin `education.cccp.dashboard` version
+  `0.0.9 → 0.0.10`.
+* Gates locales VERTS (`compileKotlin compileTestKotlin ktlintCheck
+  validatePlugins checkKotlinAbi`, `dependencies --write-locks`, racine
+  `help`).
+
+== Bilan
+
+* Surface consommateur modifiée : **oui (additive GBL-033)** → publiée 0.0.10
+  et train `0.0.272` exécuté.
+* Zéro secret, zéro Python, aucun test local.
+
+== Rapport
+
+* `.agents/sessions/234-release-0.0.10-train-0.0.272.adoc`.

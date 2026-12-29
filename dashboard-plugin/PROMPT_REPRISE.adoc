@@ -1,35 +1,36 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 233 terminée → 234
-:session: 234
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 234 terminée → 235
+:session: 235
 :date: 2026-12-29
-:etat: ✅ S-233 — GBL-033 tableau de bord d'intégrité des releases
-:epic_actif: GBL-033 ✅ (RELEASE INTEGRITY 7/7)
-:epic_suivant: DSH-8 (ALGER résiduel) ou release `dashboard-plugin` (candidat)
+:etat: ✅ S-234 — release `dashboard-plugin 0.0.10` + train MEMPHIS `0.0.272` (GBL-033)
+:epic_actif: GBL-033 ✅ (RELEASE INTEGRITY 7/7, publié 0.0.10)
+:epic_suivant: DSH-8 (ALGER résiduel) ou prochain train consommateur
 
-== Session 233 terminée — GBL-033
+== Session 234 terminée — release 0.0.10 + train 0.0.272
 
-* `ReleaseIntegrityReader` agrège l'autorité workspace-bom (`release.lock.yml`,
-  `sources.lock.yml`, `propagation.json`, `cve.json`, `checksums-local.yml`,
-  `sbom/*.cdx.json`) → `ReleaseIntegritySummary` (verdict `GREEN`/`ATTENTION`/`EMPTY`).
-* `CrawlDashboardTask.releaseIntegrityFiles` + `workspaceBomDir` (défaut
-  `<configPath>/public/workspace-bom`) ; `DashboardData.releaseIntegrity`.
-* `DashboardRenderer` : carte Panorama « Intégrité des releases (GBL-033) » +
-  `release-integrity.json` (site + `jbake/assets/js/`).
-* Dogfooding réel : **GREEN** (train `0.0.271`, 29 artefacts, 29/29 propagation,
-  29 SBOM, CVE 104 / 5 / 34 / 34 allowlistées / 0 bloquant).
-* 8 tests ajoutés ; `compileKotlin compileTestKotlin ktlintCheck validatePlugins
-  checkKotlinAbi` VERTS ; `api/dashboard-plugin.api` régénéré.
-* Surface consommateur **additive** (candidat release `dashboard-plugin`, non
-  bumpée/publiée cette session). Rapport `.agents/sessions/233-gbl-033-release-integrity-dashboard.adoc`.
+* Tag `v0.0.10` sur `2c82a11` ; Central bundle `91bb9dd2-99b7-456d-bdfc-e4e935d841fd`
+  (AUTOMATIC) + Portal `publishPlugins` ; propagation 200.
+* Train MEMPHIS `0.0.272` (S-466) : `workspaceBump` `7928c63`, tag `v0.0.272`,
+  Central BOM+catalogue `525d6272-4701-4de4-a804-995800940810`, lock `2ffade7`,
+  gardes vertes, CI guards `52561023754`.
+* Alignement : settings `catalogVersion 0.272`, toml local/racine
+  `dashboard = 0.0.10`, racine plugin version `0.0.10`, `settings-gradle.lockfile`.
+* Rapport `.agents/sessions/234-release-0.0.10-train-0.0.272.adoc`.
+
+== Session 233 — GBL-033 (acquis)
+
+* `ReleaseIntegrityReader` + `ReleaseIntegritySummary`/`ReleaseIntegrityCheck`
+  (pivot), `release-integrity.json` rendu + carte Panorama, wiring
+  `workspaceBomDir`/`releaseIntegrityFiles`, 8 tests, dogfooding GREEN
+  (train 0.0.271).
 
 == Où on en est (acquis — ne pas refaire)
 
-* **CNV-21-5 ✅ (S-231)** : settings plugin `education.cccp.build.workspace` 0.0.57, catalogue 0.0.268, plugins conventions sans version.
-* **CNV-21-4 ✅ (S-232)** : `quality` figée (explicit API, warnings-as-errors, ABI, locking).
-* **DSH-BOUNDARY-3/4 ✅ (S-225)** : crawl/render typés incrémentaux, Panorama 3 zones, fiches borough.
-* **GBL-019 US-5 ✅ (S-229)** : ingestion `build/smoke/report.json`.
-* **GBL-002-3 ✅ (S-228)** : agrégat distribution `campaign-analytics.json`.
-* **GBL-033 ✅ (S-233)** : agrégat intégrité des releases.
-* Publication : canal dual (`-Pchannel`, défaut `central`) ; dernière release `dashboard-plugin 0.0.9`.
+* **CNV-21-5 ✅ (S-231)** settings plugin, **CNV-21-4 ✅ (S-232)** quality.
+* **DSH-BOUNDARY-3/4 ✅ (S-225)** crawl/render incrémentaux, Panorama, fiches.
+* **GBL-019 US-5 ✅ (S-229)** smokes, **GBL-002-3 ✅ (S-228)** distribution,
+  **GBL-033 ✅ (S-233/234)** intégrité des releases.
+* Publication : canal dual (`-Pchannel`, défaut `central`) ; release courante
+  `dashboard-plugin 0.0.10` (Central + Portal, tag `v0.0.10`).
 
 == Commandes
 
@@ -43,5 +44,5 @@ gh workflow run lint.yml --repo cccp-education/dashboard-gradle --field note="va
 
 * Thymeleaf **uniquement** pour ALGER.
 * Local = Build, Tests = CI (aucun `test`/`check`/`build` local).
-* Canal = propriété du build, jamais une branche ; un tag = un commit.
+* Un train publie ; un tag = un commit ; jamais republier.
 * Convention `quality` : dump ABI `api/dashboard-plugin.api` committé et validé en CI.

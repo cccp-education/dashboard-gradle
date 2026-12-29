@@ -207,7 +207,7 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
 * Vérifs : `compileKotlin compileTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS ; aucun test local, aucun bump/publication/tag ; surface consommateur non modifiée.
 * Rapport : `.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.
 
-== ✅ GBL-033 — Tableau de bord d'intégrité des releases (TERMINÉ session 233 — 2026-12-29)
+== ✅ GBL-033 — Tableau de bord d.intégrité des releases (TERMINÉ session 233 — release 0.0.10 S-234 — 2026-12-29)
 
 * Cadré : `.agents/CADRAGE_GBL_033_RELEASE_INTEGRITY_DASHBOARD.adoc`.
 * `ReleaseIntegrityReader` agrège les fichiers d'autorité workspace-bom (`release/release.lock.yml`, `sources.lock.yml`, `build/workspace/{propagation.json,cve.json,checksums-local.yml}` et `build/workspace/sbom/*.cdx.json`) → `ReleaseIntegritySummary` dans `dashboard-data.json` + `release-integrity.json` rendu + carte « Intégrité des releases (GBL-033) » dans le Panorama.

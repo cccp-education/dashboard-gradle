@@ -174,3 +174,8 @@ depuis un BACKLOG de borough). Compilés ; totaux globaux au prochain run CI.
 * `CrawlDashboardReleaseIntegrityTest` (2) : ingestion des preuves dans le pivot, null sans lock.
 * `DashboardRendererReleaseIntegrityTest` (2) : carte + `release-integrity.json`, absence ⇒ pas de carte.
 * Total ajouté : 8 tests (exécution CI).
+
+== Session 234 — release 0.0.10
+
+* Aucun test modifié (release + alignement catalogue/consommateur).
+* Preuves : CI lint `52556186481`, cross-borough `52557588508`, guards train `52561023754`.

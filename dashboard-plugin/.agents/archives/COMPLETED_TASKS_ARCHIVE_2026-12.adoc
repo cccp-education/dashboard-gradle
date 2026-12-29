@@ -27,3 +27,9 @@
 * `ReleaseIntegrityReader` + `ReleaseIntegritySummary`/`ReleaseIntegrityCheck` + wiring crawl/render/template.
 * `release-integrity.json` + carte Panorama ; dogfooding réel GREEN (train 0.0.271).
 * Rapport `.agents/sessions/233-gbl-033-release-integrity-dashboard.adoc`.
+
+== Session 234 (2026-12-29) — release dashboard-plugin 0.0.10 + train 0.0.272
+
+* Tag `v0.0.10`, Central `91bb9dd2` + Portal, propagation 200 ; train `0.0.272` Central `525d6272`, lock `2ffade7`.
+* Alignement catalogue/consommateur `0.0.10`, gates VERTS.
+* Rapport `.agents/sessions/234-release-0.0.10-train-0.0.272.adoc`.
