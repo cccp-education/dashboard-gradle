@@ -44,4 +44,4 @@
 
 == Preuve CI
 
-* CI manuelle `lint.yml` : à compléter après le run.
+* CI manuelle `lint.yml` : run `52468981490` **VERT** (job `Lint (ktlint)` 49 s, commit `3fbfb3d`).

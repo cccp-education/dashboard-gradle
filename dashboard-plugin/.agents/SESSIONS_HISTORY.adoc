@@ -169,3 +169,4 @@ Vérifs locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
 `validatePlugins`, `checkKotlinAbi` VERTS ; aucun test local, aucun
 bump/publication/tag. Surface consommateur modifiée ? **non**. Rapport
 `.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.
+* CI manuelle : workflow `lint.yml` run `52468981490` **VERT** (Lint ktlint, 49 s).
