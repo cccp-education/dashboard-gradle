@@ -11,7 +11,7 @@ import dashboard.timeline.Milestone
  * Thymeleaf model for the Panorama homepage (3 zones: vision / progress /
  * structure).
  */
-data class DashboardPage(
+public data class DashboardPage(
     val title: String,
     val stats: DashboardStats,
     val progress: ProgressSummary,
@@ -24,12 +24,12 @@ data class DashboardPage(
     /** GBL-019 US-5 — deliverable smoke verdicts (PASS first). */
     val smokes: List<SmokeSummary> = emptyList(),
 ) {
-    val smokePassCount: Int get() = smokes.count { it.verdict == "PASS" }
+    public val smokePassCount: Int get() = smokes.count { it.verdict == "PASS" }
 
-    val smokeFailCount: Int get() = smokes.count { it.verdict != "PASS" }
+    public val smokeFailCount: Int get() = smokes.count { it.verdict != "PASS" }
 }
 
-data class DashboardStats(
+public data class DashboardStats(
     val boroughCount: Int,
     val epicCount: Int,
     val doneCount: Int,
@@ -38,7 +38,7 @@ data class DashboardStats(
     val blockedCount: Int,
 )
 
-data class CriticalPathRingView(
+public data class CriticalPathRingView(
     val ring: String,
     val label: String,
     val state: String,
@@ -48,7 +48,7 @@ data class CriticalPathRingView(
     val projects: String,
 )
 
-data class BoroughProgressView(
+public data class BoroughProgressView(
     val name: String,
     val project: String,
     val dagLevel: String,
@@ -59,15 +59,15 @@ data class BoroughProgressView(
     val doneEpics: Int,
     val totalEpics: Int,
 ) {
-    val hasPoints: Boolean get() = totalPoints > 0
+    public val hasPoints: Boolean get() = totalPoints > 0
 }
 
-data class StructureLevel(
+public data class StructureLevel(
     val level: String,
     val nodes: List<StructureNode>,
 )
 
-data class StructureNode(
+public data class StructureNode(
     val name: String,
     val project: String,
     val slugFile: String,
@@ -77,7 +77,7 @@ data class StructureNode(
 /**
  * Thymeleaf model for a borough sheet (level 1 page).
  */
-data class BoroughPage(
+public data class BoroughPage(
     val title: String,
     val name: String,
     val project: String,
@@ -92,11 +92,11 @@ data class BoroughPage(
     val epics: List<EpicData>,
     val sessions: List<SessionActivity>,
 ) {
-    val hasPoints: Boolean get() = totalPoints > 0
+    public val hasPoints: Boolean get() = totalPoints > 0
 }
 
 /** Grouping used by the historical EPIC matrix (kept for the BDD suite). */
-data class BoroughGroup(
+public data class BoroughGroup(
     val name: String,
     val dagLevel: String,
     val project: String,

@@ -47,7 +47,7 @@ class CrawlDashboardSmokeTest {
 
         val project = ProjectBuilder.builder().withProjectDir(dir.toFile()).build()
         val task =
-            project.tasks.create("crawl", dashboard.tasks.CrawlDashboardTask::class.java).apply {
+            project.tasks.register("crawl", dashboard.tasks.CrawlDashboardTask::class.java).get().apply {
                 rootDir.set(dir.toFile())
                 projectDir.set(dir.toFile())
                 governanceFiles.from(emptyList<Any>())

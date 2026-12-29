@@ -10,10 +10,10 @@ import dashboard.model.EpicStatus
  * linked session number when available; otherwise a far-future placeholder
  * date is used for planned work.
  */
-object TimelineBuilder {
-    const val DEFAULT_PLANNED_DATE = "2099-12-31"
+public object TimelineBuilder {
+    public const val DEFAULT_PLANNED_DATE: String = "2099-12-31"
 
-    fun build(data: DashboardData): Timeline {
+    public fun build(data: DashboardData): Timeline {
         val dagLevelByBorough = data.boroughs.associate { it.name to it.dagLevel }
         val sessionDateByNumber = data.sessions.associate { it.number.padStart(3, '0') to it.date }
 

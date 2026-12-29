@@ -152,3 +152,20 @@ consommateur article 0124 (pas multi-projet, non migrée). Compiles +
 bump/publication/tag. Surface consommateur modifiée ? **non**. Rapport
 `.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.
 * CI manuelle : workflow `lint.yml` run `52463243528` **VERT** (Lint ktlint, 52 s).
+
+== Session 232 — CNV-21-4 : adoption de la convention `quality` — 2026-12-29
+
+`dashboard-plugin/build.gradle.kts` charge `education.cccp.build.quality`
+(conventions 0.0.57 : `allWarningsAsErrors`, `-Xexplicit-api=strict` sur
+`compileKotlin`, validation ABI, verrouillage des dépendances). API publique
+rendue explicite dans les 24 fichiers `src/main/kotlin/dashboard/**/*.kt`
+(113 diagnostics : 108 visibilités `public` + 5 types explicites
+`DASHBOARD_GROUP`, `SCHEMA_VERSION`, `DEFAULT_PLANNED_DATE`) ; 2 warnings de
+test corrigés (`project.tasks.create` déprécié → `tasks.register().get()` dans
+`CrawlDashboardDistributionTest`/`CrawlDashboardSmokeTest`). Générés :
+`api/dashboard-plugin.api` (39 976 o), `gradle.lockfile` (240 l.),
+`settings-gradle.lockfile` (`workspace-catalog:0.0.268`, via `help --write-locks`).
+Vérifs locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+`validatePlugins`, `checkKotlinAbi` VERTS ; aucun test local, aucun
+bump/publication/tag. Surface consommateur modifiée ? **non**. Rapport
+`.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.

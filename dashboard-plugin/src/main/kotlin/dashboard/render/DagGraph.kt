@@ -6,12 +6,12 @@ package dashboard.render
  * Nodes represent boroughs, edges represent dependency between consecutive
  * DAG levels (N0 → N1 → N2 → N3 → N4).
  */
-data class DagGraph(
+public data class DagGraph(
     val nodes: List<DagNodeView>,
     val edges: List<DagEdgeView>,
 )
 
-data class DagNodeView(
+public data class DagNodeView(
     val id: String,
     val label: String,
     val level: Int,
@@ -19,7 +19,7 @@ data class DagNodeView(
     val group: String,
 )
 
-data class DagEdgeView(
+public data class DagEdgeView(
     val from: String,
     val to: String,
 )

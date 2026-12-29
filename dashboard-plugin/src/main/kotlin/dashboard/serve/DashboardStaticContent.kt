@@ -12,8 +12,8 @@ import java.nio.file.Path
  * (path-traversal guard). `/` and directories resolve to `index.html`.
  * Pure domain (no HTTP, no server) so the traversal rule is unit-tested.
  */
-object DashboardStaticContent {
-    fun resolve(
+public object DashboardStaticContent {
+    public fun resolve(
         root: Path,
         requestPath: String,
     ): Path? {

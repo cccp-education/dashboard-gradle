@@ -23,7 +23,7 @@ import java.nio.file.Files
  * and so N3 runners can depend on the published directory.
  */
 @CacheableTask
-abstract class PublishDashboardTask : DefaultTask() {
+public abstract class PublishDashboardTask : DefaultTask() {
     init {
         group = DashboardConstants.DASHBOARD_GROUP
         description = "Publishes the generated dashboard site to the publish directory."
@@ -31,13 +31,13 @@ abstract class PublishDashboardTask : DefaultTask() {
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val publishDir: DirectoryProperty
+    public abstract val publishDir: DirectoryProperty
 
     @TaskAction
-    fun publish() {
+    public fun publish() {
         val output = outputDir.get().asFile.toPath()
         val publish = publishDir.get().asFile.toPath()
         val jbakeOutput = output.resolve("jbake")

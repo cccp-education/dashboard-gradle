@@ -4,6 +4,8 @@ plugins {
     id("education.cccp.build.publishing")
     id("education.cccp.build.lint")
     id("education.cccp.build.cucumber")
+    // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
+    id("education.cccp.build.quality")
 }
 
 group = "education.cccp"

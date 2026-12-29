@@ -16,8 +16,8 @@ import org.gradle.api.Project
  * - `publishDashboardSite`: copies the generated site to the configured publish directory
  * - `serve`: serves the generated site locally (loopback only) until interrupted
  */
-class DashboardPlugin : Plugin<Project> {
-    override fun apply(project: Project) {
+public class DashboardPlugin : Plugin<Project> {
+    public override fun apply(project: Project) {
         val extension = project.extensions.create("dashboard", DashboardExtension::class.java)
 
         extension.serveHost.convention(

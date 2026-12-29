@@ -10,8 +10,8 @@ import dashboard.model.DashboardData
  * - level is extracted from the dagLevel field ("N0" → 0, "N?" → 99)
  * - every node at level k is connected to every node at level k+1
  */
-object DagGraphBuilder {
-    fun build(data: DashboardData): DagGraph {
+public object DagGraphBuilder {
+    public fun build(data: DashboardData): DagGraph {
         val nodes = extractNodes(data)
         if (nodes.isEmpty()) return DagGraph(emptyList(), emptyList())
 

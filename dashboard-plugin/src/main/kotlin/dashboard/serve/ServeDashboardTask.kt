@@ -19,19 +19,19 @@ import java.util.concurrent.CountDownLatch
  * Compatible with Gradle continuous build (`./gradlew -t serve`).
  */
 @DisableCachingByDefault(because = "Long-running local development server")
-abstract class ServeDashboardTask : DefaultTask() {
+public abstract class ServeDashboardTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val host: Property<String>
+    public abstract val host: Property<String>
 
     @get:Input
-    abstract val port: Property<Int>
+    public abstract val port: Property<Int>
 
     @TaskAction
-    fun serve() {
+    public fun serve() {
         val root = outputDir.get().asFile.toPath()
         require(Files.isDirectory(root)) {
             "Dashboard output directory not found: $root — run generateDashboard first."

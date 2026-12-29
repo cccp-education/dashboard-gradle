@@ -23,7 +23,7 @@ import kotlin.math.roundToInt
  * per borough (`borough-<slug>.html`), plus the offline assets and the
  * JBake-compatible export.
  */
-class DashboardRenderer {
+public class DashboardRenderer {
     private val templateEngine: TemplateEngine = createTemplateEngine()
 
     private val mapper =
@@ -32,7 +32,7 @@ class DashboardRenderer {
             disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
         }
 
-    fun render(
+    public fun render(
         data: DashboardData,
         outputDir: Path,
     ) {
@@ -55,7 +55,7 @@ class DashboardRenderer {
     /**
      * Loads JSON data produced by the `crawlDashboard` task and generates the site.
      */
-    fun renderFromJson(
+    public fun renderFromJson(
         jsonPath: Path,
         outputDir: Path,
     ) {
@@ -283,22 +283,22 @@ $html
         }
     }
 
-    companion object {
+    public companion object {
         private const val VENDOR_BOOTSTRAP = "static/vendor/bootstrap.min.css"
         private const val RECENT_SESSIONS_LIMIT = 40
 
         /**
          * Returns the CSS class associated with an EPIC status.
          */
-        fun statusCssClass(status: EpicStatus): String = StatusCssHelper.statusCssClass(status)
+        public fun statusCssClass(status: EpicStatus): String = StatusCssHelper.statusCssClass(status)
     }
 }
 
 /**
  * Instantiabable helper exposed to the Thymeleaf template.
  */
-object StatusCssHelper {
-    fun statusCssClass(status: EpicStatus): String =
+public object StatusCssHelper {
+    public fun statusCssClass(status: EpicStatus): String =
         when (status) {
             EpicStatus.TERMINE -> "status-done"
             EpicStatus.EN_COURS -> "status-in-progress"

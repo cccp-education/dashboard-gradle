@@ -9,7 +9,7 @@ import java.io.Serializable
  * renderer aggregates their point progress. [state] is optional: when blank the
  * state is derived from the aggregated progress.
  */
-data class CriticalPathRing(
+public data class CriticalPathRing(
     val ring: String,
     val label: String,
     val projects: List<String>,

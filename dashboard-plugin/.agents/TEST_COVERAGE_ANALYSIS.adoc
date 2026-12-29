@@ -158,3 +158,12 @@ depuis un BACKLOG de borough). Compilés ; totaux globaux au prochain run CI.
 
 * Aucun test modifié ni ajouté (migration build/settings pure).
 * Vérifs locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins` VERTS.
+
+== Session 232 — CNV-21-4
+
+* Aucun test modifié ni ajouté au périmètre fonctionnel ; 2 tests existants
+  migrés du `project.tasks.create` déprécié vers `project.tasks.register().get()`
+  (`CrawlDashboardDistributionTest`, `CrawlDashboardSmokeTest`) — comportement
+  identique.
+* Vérifs locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi` VERTS.

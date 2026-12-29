@@ -5,8 +5,8 @@ package dashboard.serve
  *
  * Pure mapping (no I/O) so it is unit-testable and shared by the HTTP handler.
  */
-object DashboardMimeTypes {
-    fun forPath(path: String): String =
+public object DashboardMimeTypes {
+    public fun forPath(path: String): String =
         when (path.substringAfterLast('.', "").lowercase()) {
             "html", "htm" -> "text/html; charset=utf-8"
             "css" -> "text/css; charset=utf-8"

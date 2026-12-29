@@ -16,7 +16,7 @@ import java.util.concurrent.Executors
  * - Serves [root] statically, `/` → `index.html`, 404 otherwise.
  * - Port `0` is accepted (the OS picks a free port) — used by tests.
  */
-class DashboardServer(
+public class DashboardServer(
     private val root: Path,
     private val host: String,
     private val port: Int,
@@ -24,10 +24,10 @@ class DashboardServer(
     private var server: HttpServer? = null
     private var executor: ExecutorService? = null
 
-    val boundPort: Int
+    public val boundPort: Int
         get() = server?.address?.port ?: -1
 
-    fun start(): DashboardServer {
+    public fun start(): DashboardServer {
         val http = HttpServer.create(InetSocketAddress(host, port), 0)
         val pool =
             Executors.newFixedThreadPool(4) { runnable ->
@@ -62,7 +62,7 @@ class DashboardServer(
         return this
     }
 
-    fun stop() {
+    public fun stop() {
         server?.stop(0)
         server = null
         executor?.shutdownNow()

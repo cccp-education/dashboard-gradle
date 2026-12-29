@@ -14,3 +14,10 @@
 * Plugins `education.cccp.build.*` sans version.
 * Compiles + `ktlintCheck` + `validatePlugins` VERTS ; aucun bump/publication/tag ; surface consommateur ? non.
 * Rapport `dashboard-plugin/.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.
+
+== Session 232 — 2026-12-29 — CNV-21-4 convention `quality`
+
+* Plugin `education.cccp.build.quality` (0.0.57) : explicit API strict, warnings-as-errors, ABI, locking.
+* 113 diagnostics explicit-API corrigés (24 fichiers main) + 2 warnings de test ; `api/dashboard-plugin.api` + lockfiles générés.
+* Compiles + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS ; aucun bump/publication/tag ; surface consommateur ? non.
+* Rapport `dashboard-plugin/.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.

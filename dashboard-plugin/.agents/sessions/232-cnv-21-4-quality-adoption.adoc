@@ -1,0 +1,47 @@
+= Session 232 — CNV-21-4 adoption de la convention `quality`
+:session: 232
+:date: 2026-12-29
+:type: rollout conventions 0.0.57 — qualité (explicit API, ABI, locking)
+
+== Livré
+
+* `id("education.cccp.build.quality")` ajouté dans
+  `dashboard-plugin/build.gradle.kts` (conventions gelées `0.0.57` :
+  `allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
+  validation ABI, verrouillage des dépendances).
+* API publique du `main` rendue explicite dans les **24 fichiers**
+  `src/main/kotlin/dashboard/**/*.kt` : **113 diagnostics explicit-API**
+  corrigés (108 visibilités `public` sur classes/objets/data classes/enums/
+  propriétés/fonctions/companion objects + 5 types explicites
+  `DASHBOARD_GROUP`, `SCHEMA_VERSION`, `DEFAULT_PLANNED_DATE` en `String`).
+  Comportement inchangé.
+* 2 warnings Kotlin de test corrigés (`allWarningsAsErrors = true`) :
+  `project.tasks.create(...)` déprécié → `project.tasks.register(...).get()`
+  dans `CrawlDashboardDistributionTest.kt` et `CrawlDashboardSmokeTest.kt`.
+* Dump ABI généré : `dashboard-plugin/api/dashboard-plugin.api` (39 976 o).
+* Lockfiles générés : `dashboard-plugin/gradle.lockfile` (240 lignes,
+  configurations compile/runtime/test + outils ktlint) et
+  `dashboard-plugin/settings-gradle.lockfile` (`workspace-catalog:0.0.268`,
+  `help --write-locks`).
+* Cadrage `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` + entrée `BACKLOG.adoc`.
+
+== Vérifications locales (Local = Build, Tests = CI)
+
+* `compileKotlin compileTestKotlin` : VERT.
+* `ktlintCheck` : VERT.
+* `validatePlugins` : VERT.
+* `checkKotlinAbi` : VERT.
+* Aucun source set `functionalTest` dans ce borough (les tests fonctionnels
+  TestKit vivent dans `src/test/kotlin`).
+* Aucune suite de tests lancée en local. Zéro secret, zéro Python.
+* Aucun bump de version, aucune publication, aucun tag.
+
+== Garde / surface
+
+* Aucune garde locale `*PluginPublicationTest` modifiée (aucun impact).
+* Surface consommateur modifiée ? **non** (convention de build interne ; API
+  publique rendue explicite à l'identique).
+
+== Preuve CI
+
+* CI manuelle `lint.yml` : à compléter après le run.

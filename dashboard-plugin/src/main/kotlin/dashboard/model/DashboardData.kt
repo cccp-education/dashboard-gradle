@@ -2,7 +2,7 @@ package dashboard.model
 
 import dashboard.CriticalPathRing
 
-data class DashboardData(
+public data class DashboardData(
     val boroughs: List<BoroughData>,
     val epics: List<EpicData>,
     val dagNodes: List<DagNode>,
@@ -19,8 +19,8 @@ data class DashboardData(
             .now()
             .toString(),
 ) {
-    companion object {
-        const val SCHEMA_VERSION = "1.0"
+    public companion object {
+        public const val SCHEMA_VERSION: String = "1.0"
     }
 }
 
@@ -29,7 +29,7 @@ data class DashboardData(
  * (`campaign-analytics.json`). The dashboard only displays it; it never decides
  * or writes (D4).
  */
-data class DistributionSummary(
+public data class DistributionSummary(
     val total: Int = 0,
     val published: Int = 0,
     val degraded: Int = 0,
@@ -44,7 +44,7 @@ data class DistributionSummary(
  * `build/smoke/report.json`. It answers "did the artefact work, and which
  * version produced it?" (the `lockSha` comes from `versions.lockSha`).
  */
-data class SmokeSummary(
+public data class SmokeSummary(
     val artifact: String = "",
     val verdict: String = "UNKNOWN",
     val durationMs: Long = 0,
@@ -55,7 +55,7 @@ data class SmokeSummary(
     val failedCount: Int = 0,
 )
 
-data class DistributionPublication(
+public data class DistributionPublication(
     val campaignKey: String = "",
     val platform: String = "",
     val language: String = "",
@@ -68,7 +68,7 @@ data class DistributionPublication(
  * Point-based progress of the workspace. `donePoints` counts EPICs whose status
  * is terminal (`TERMINE`); `totalPoints` sums every EPIC's declared points.
  */
-data class ProgressSummary(
+public data class ProgressSummary(
     val donePoints: Int = 0,
     val totalPoints: Int = 0,
     val percent: Int = 0,
@@ -77,7 +77,7 @@ data class ProgressSummary(
     val byBorough: List<BoroughProgress> = emptyList(),
 )
 
-data class BoroughProgress(
+public data class BoroughProgress(
     val borough: String,
     val project: String,
     val donePoints: Int,
@@ -87,7 +87,7 @@ data class BoroughProgress(
     val totalEpics: Int,
 )
 
-data class SessionActivity(
+public data class SessionActivity(
     val number: String,
     val date: String,
     val type: String,
@@ -96,7 +96,7 @@ data class SessionActivity(
     val files: String = "",
 )
 
-data class BoroughData(
+public data class BoroughData(
     val name: String,
     val project: String,
     val dagLevel: String,
@@ -105,9 +105,9 @@ data class BoroughData(
     val status: BoroughStatus = BoroughStatus.ACTIVE,
 )
 
-enum class BoroughStatus { ACTIVE, VESTIGE, DORMANT }
+public enum class BoroughStatus { ACTIVE, VESTIGE, DORMANT }
 
-data class EpicData(
+public data class EpicData(
     val id: String,
     val title: String,
     val borough: String,
@@ -117,14 +117,14 @@ data class EpicData(
     val session: String = "",
 )
 
-enum class EpicStatus {
+public enum class EpicStatus {
     TERMINE,
     EN_COURS,
     PLANIFIE,
     BLOQUE,
 }
 
-data class DagNode(
+public data class DagNode(
     val borough: String,
     val project: String,
     val dagLevel: String,
@@ -132,7 +132,7 @@ data class DagNode(
 )
 
 /** Point totals parsed from a borough `BACKLOG.adoc` (source of truth for %). */
-data class PointTotals(
+public data class PointTotals(
     val donePoints: Int,
     val totalPoints: Int,
 )

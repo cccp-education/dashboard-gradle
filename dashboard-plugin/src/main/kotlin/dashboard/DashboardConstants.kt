@@ -1,5 +1,5 @@
 package dashboard
 
-object DashboardConstants {
-    const val DASHBOARD_GROUP = "dashboard"
+public object DashboardConstants {
+    public const val DASHBOARD_GROUP: String = "dashboard"
 }

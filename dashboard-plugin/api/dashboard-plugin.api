@@ -1,0 +1,722 @@
+public final class dashboard/CriticalPathRing : java/io/Serializable {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Ldashboard/CriticalPathRing;
+	public static synthetic fun copy$default (Ldashboard/CriticalPathRing;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/CriticalPathRing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getProjects ()Ljava/util/List;
+	public final fun getRing ()Ljava/lang/String;
+	public final fun getState ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/DashboardConstants {
+	public static final field DASHBOARD_GROUP Ljava/lang/String;
+	public static final field INSTANCE Ldashboard/DashboardConstants;
+}
+
+public abstract class dashboard/DashboardExtension {
+	public fun <init> ()V
+	public abstract fun getBoroughs ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getConfigPath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCriticalPath ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getDataDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDistributionAnalytics ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFoundryDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getServeHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getServePort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWorkspaceBacklog ()Lorg/gradle/api/provider/Property;
+}
+
+public final class dashboard/DashboardPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public final class dashboard/IndexCrawler {
+	public static final field Companion Ldashboard/IndexCrawler$Companion;
+	public fun <init> ()V
+	public final fun crawlDirectory (Ljava/nio/file/Path;Ljava/nio/file/Path;)Ldashboard/model/DashboardData;
+	public static synthetic fun crawlDirectory$default (Ldashboard/IndexCrawler;Ljava/nio/file/Path;Ljava/nio/file/Path;ILjava/lang/Object;)Ldashboard/model/DashboardData;
+	public final fun crawlIndex (Ljava/nio/file/Path;)Ldashboard/model/DashboardData;
+	public final fun crawlSessionsHistory (Ljava/nio/file/Path;)Ljava/util/List;
+}
+
+public final class dashboard/IndexCrawler$Companion {
+	public final fun skippedDirectories ()Ljava/util/Set;
+}
+
+public final class dashboard/model/BoroughData {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldashboard/model/BoroughStatus;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldashboard/model/BoroughStatus;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ldashboard/model/BoroughStatus;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldashboard/model/BoroughStatus;)Ldashboard/model/BoroughData;
+	public static synthetic fun copy$default (Ldashboard/model/BoroughData;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldashboard/model/BoroughStatus;ILjava/lang/Object;)Ldashboard/model/BoroughData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDagLevel ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProject ()Ljava/lang/String;
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getSession ()Ljava/lang/String;
+	public final fun getStatus ()Ldashboard/model/BoroughStatus;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/BoroughProgress {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;IIIII)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;IIIII)Ldashboard/model/BoroughProgress;
+	public static synthetic fun copy$default (Ldashboard/model/BoroughProgress;Ljava/lang/String;Ljava/lang/String;IIIIIILjava/lang/Object;)Ldashboard/model/BoroughProgress;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorough ()Ljava/lang/String;
+	public final fun getDoneEpics ()I
+	public final fun getDonePoints ()I
+	public final fun getPercent ()I
+	public final fun getProject ()Ljava/lang/String;
+	public final fun getTotalEpics ()I
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/BoroughStatus : java/lang/Enum {
+	public static final field ACTIVE Ldashboard/model/BoroughStatus;
+	public static final field DORMANT Ldashboard/model/BoroughStatus;
+	public static final field VESTIGE Ldashboard/model/BoroughStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldashboard/model/BoroughStatus;
+	public static fun values ()[Ldashboard/model/BoroughStatus;
+}
+
+public final class dashboard/model/DagNode {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ldashboard/model/DagNode;
+	public static synthetic fun copy$default (Ldashboard/model/DagNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldashboard/model/DagNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorough ()Ljava/lang/String;
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getDagLevel ()Ljava/lang/String;
+	public final fun getProject ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/DashboardData {
+	public static final field Companion Ldashboard/model/DashboardData$Companion;
+	public static final field SCHEMA_VERSION Ljava/lang/String;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ldashboard/model/ProgressSummary;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ldashboard/model/DistributionSummary;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ljava/lang/String;)Ldashboard/model/DashboardData;
+	public static synthetic fun copy$default (Ldashboard/model/DashboardData;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/model/DashboardData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBoroughs ()Ljava/util/List;
+	public final fun getCriticalPath ()Ljava/util/List;
+	public final fun getDagNodes ()Ljava/util/List;
+	public final fun getDistribution ()Ldashboard/model/DistributionSummary;
+	public final fun getEpics ()Ljava/util/List;
+	public final fun getProgress ()Ldashboard/model/ProgressSummary;
+	public final fun getSchemaVersion ()Ljava/lang/String;
+	public final fun getSessions ()Ljava/util/List;
+	public final fun getSmokes ()Ljava/util/List;
+	public final fun getTimestamp ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/DashboardData$Companion {
+}
+
+public final class dashboard/model/DistributionPublication {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldashboard/model/DistributionPublication;
+	public static synthetic fun copy$default (Ldashboard/model/DistributionPublication;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/model/DistributionPublication;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCampaignKey ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getPlatform ()Ljava/lang/String;
+	public final fun getPublishId ()Ljava/lang/String;
+	public final fun getStatus ()Ljava/lang/String;
+	public final fun getVideoFile ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/DistributionSummary {
+	public fun <init> ()V
+	public fun <init> (IIIILjava/util/Map;Ljava/util/Map;Ljava/util/List;)V
+	public synthetic fun <init> (IIIILjava/util/Map;Ljava/util/Map;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/util/Map;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (IIIILjava/util/Map;Ljava/util/Map;Ljava/util/List;)Ldashboard/model/DistributionSummary;
+	public static synthetic fun copy$default (Ldashboard/model/DistributionSummary;IIIILjava/util/Map;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Ldashboard/model/DistributionSummary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getByLanguage ()Ljava/util/Map;
+	public final fun getByPlatform ()Ljava/util/Map;
+	public final fun getDegraded ()I
+	public final fun getFailed ()I
+	public final fun getPublications ()Ljava/util/List;
+	public final fun getPublished ()I
+	public final fun getTotal ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/EpicData {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ldashboard/model/EpicStatus;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ldashboard/model/EpicStatus;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ldashboard/model/EpicStatus;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ldashboard/model/EpicStatus;Ljava/lang/String;)Ldashboard/model/EpicData;
+	public static synthetic fun copy$default (Ldashboard/model/EpicData;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ldashboard/model/EpicStatus;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/model/EpicData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorough ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPoints ()I
+	public final fun getPriority ()Ljava/lang/String;
+	public final fun getSession ()Ljava/lang/String;
+	public final fun getStatus ()Ldashboard/model/EpicStatus;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/EpicStatus : java/lang/Enum {
+	public static final field BLOQUE Ldashboard/model/EpicStatus;
+	public static final field EN_COURS Ldashboard/model/EpicStatus;
+	public static final field PLANIFIE Ldashboard/model/EpicStatus;
+	public static final field TERMINE Ldashboard/model/EpicStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldashboard/model/EpicStatus;
+	public static fun values ()[Ldashboard/model/EpicStatus;
+}
+
+public final class dashboard/model/PointTotals {
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Ldashboard/model/PointTotals;
+	public static synthetic fun copy$default (Ldashboard/model/PointTotals;IIILjava/lang/Object;)Ldashboard/model/PointTotals;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDonePoints ()I
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/ProgressSummary {
+	public fun <init> ()V
+	public fun <init> (IIIIILjava/util/List;)V
+	public synthetic fun <init> (IIIIILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (IIIIILjava/util/List;)Ldashboard/model/ProgressSummary;
+	public static synthetic fun copy$default (Ldashboard/model/ProgressSummary;IIIIILjava/util/List;ILjava/lang/Object;)Ldashboard/model/ProgressSummary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getByBorough ()Ljava/util/List;
+	public final fun getDoneEpics ()I
+	public final fun getDonePoints ()I
+	public final fun getPercent ()I
+	public final fun getTotalEpics ()I
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/SessionActivity {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldashboard/model/SessionActivity;
+	public static synthetic fun copy$default (Ldashboard/model/SessionActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/model/SessionActivity;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorough ()Ljava/lang/String;
+	public final fun getDate ()Ljava/lang/String;
+	public final fun getFiles ()Ljava/lang/String;
+	public final fun getNumber ()Ljava/lang/String;
+	public final fun getSubject ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/SmokeReportReader {
+	public static final field INSTANCE Ldashboard/model/SmokeReportReader;
+	public final fun read (Ljava/lang/String;)Ldashboard/model/SmokeSummary;
+}
+
+public final class dashboard/model/SmokeSummary {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;II)Ldashboard/model/SmokeSummary;
+	public static synthetic fun copy$default (Ldashboard/model/SmokeSummary;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIILjava/lang/Object;)Ldashboard/model/SmokeSummary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifact ()Ljava/lang/String;
+	public final fun getCheckCount ()I
+	public final fun getDurationMs ()J
+	public final fun getFailedCount ()I
+	public final fun getLockSha ()Ljava/lang/String;
+	public final fun getPlugin ()Ljava/lang/String;
+	public final fun getPluginVersion ()Ljava/lang/String;
+	public final fun getVerdict ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/progress/ProgressCalculator {
+	public static final field INSTANCE Ldashboard/progress/ProgressCalculator;
+	public final fun compute (Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Ldashboard/model/ProgressSummary;
+	public static synthetic fun compute$default (Ldashboard/progress/ProgressCalculator;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ldashboard/model/ProgressSummary;
+}
+
+public abstract class dashboard/publish/PublishDashboardTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getPublishDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun publish ()V
+}
+
+public final class dashboard/render/BoroughGroup {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;III)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;III)Ldashboard/render/BoroughGroup;
+	public static synthetic fun copy$default (Ldashboard/render/BoroughGroup;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;IIIILjava/lang/Object;)Ldashboard/render/BoroughGroup;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDagLevel ()Ljava/lang/String;
+	public final fun getDonePoints ()I
+	public final fun getEpics ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPercent ()I
+	public final fun getProject ()Ljava/lang/String;
+	public final fun getStatus ()Ljava/lang/String;
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/BoroughGrouper {
+	public static final field INSTANCE Ldashboard/render/BoroughGrouper;
+	public final fun groupByBorough (Ldashboard/model/DashboardData;)Ljava/util/List;
+}
+
+public final class dashboard/render/BoroughPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIIILjava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()I
+	public final fun component11 ()I
+	public final fun component12 ()Ljava/util/List;
+	public final fun component13 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIIILjava/util/List;Ljava/util/List;)Ldashboard/render/BoroughPage;
+	public static synthetic fun copy$default (Ldashboard/render/BoroughPage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIIILjava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldashboard/render/BoroughPage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDagLevel ()Ljava/lang/String;
+	public final fun getDoneEpics ()I
+	public final fun getDonePoints ()I
+	public final fun getEpics ()Ljava/util/List;
+	public final fun getHasPoints ()Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPercent ()I
+	public final fun getProject ()Ljava/lang/String;
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getSessions ()Ljava/util/List;
+	public final fun getStatus ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getTotalEpics ()I
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/BoroughProgressView {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIII)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIII)Ldashboard/render/BoroughProgressView;
+	public static synthetic fun copy$default (Ldashboard/render/BoroughProgressView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIIIILjava/lang/Object;)Ldashboard/render/BoroughProgressView;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDagLevel ()Ljava/lang/String;
+	public final fun getDoneEpics ()I
+	public final fun getDonePoints ()I
+	public final fun getHasPoints ()Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPercent ()I
+	public final fun getProject ()Ljava/lang/String;
+	public final fun getSlugFile ()Ljava/lang/String;
+	public final fun getTotalEpics ()I
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/CriticalPathRingView {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)Ldashboard/render/CriticalPathRingView;
+	public static synthetic fun copy$default (Ldashboard/render/CriticalPathRingView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ILjava/lang/Object;)Ldashboard/render/CriticalPathRingView;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDonePoints ()I
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getPercent ()I
+	public final fun getProjects ()Ljava/lang/String;
+	public final fun getRing ()Ljava/lang/String;
+	public final fun getState ()Ljava/lang/String;
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/DagEdgeView {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldashboard/render/DagEdgeView;
+	public static synthetic fun copy$default (Ldashboard/render/DagEdgeView;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/render/DagEdgeView;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()Ljava/lang/String;
+	public final fun getTo ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/DagGraph {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Ldashboard/render/DagGraph;
+	public static synthetic fun copy$default (Ldashboard/render/DagGraph;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldashboard/render/DagGraph;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEdges ()Ljava/util/List;
+	public final fun getNodes ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/DagGraphBuilder {
+	public static final field INSTANCE Ldashboard/render/DagGraphBuilder;
+	public final fun build (Ldashboard/model/DashboardData;)Ldashboard/render/DagGraph;
+}
+
+public final class dashboard/render/DagNodeView {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)Ldashboard/render/DagNodeView;
+	public static synthetic fun copy$default (Ldashboard/render/DagNodeView;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/render/DagNodeView;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getLevel ()I
+	public final fun getProject ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/DashboardPage {
+	public fun <init> (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component2 ()Ldashboard/render/DashboardStats;
+	public final fun component3 ()Ldashboard/model/ProgressSummary;
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ldashboard/model/DistributionSummary;
+	public final fun copy (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;)Ldashboard/render/DashboardPage;
+	public static synthetic fun copy$default (Ldashboard/render/DashboardPage;Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;ILjava/lang/Object;)Ldashboard/render/DashboardPage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBoroughBars ()Ljava/util/List;
+	public final fun getDagLevels ()Ljava/util/List;
+	public final fun getDistribution ()Ldashboard/model/DistributionSummary;
+	public final fun getMilestones ()Ljava/util/List;
+	public final fun getProgress ()Ldashboard/model/ProgressSummary;
+	public final fun getRings ()Ljava/util/List;
+	public final fun getSessionCount ()I
+	public final fun getSmokeFailCount ()I
+	public final fun getSmokePassCount ()I
+	public final fun getSmokes ()Ljava/util/List;
+	public final fun getStats ()Ldashboard/render/DashboardStats;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/DashboardRenderer {
+	public static final field Companion Ldashboard/render/DashboardRenderer$Companion;
+	public fun <init> ()V
+	public final fun render (Ldashboard/model/DashboardData;Ljava/nio/file/Path;)V
+	public final fun renderFromJson (Ljava/nio/file/Path;Ljava/nio/file/Path;)V
+}
+
+public final class dashboard/render/DashboardRenderer$Companion {
+	public final fun statusCssClass (Ldashboard/model/EpicStatus;)Ljava/lang/String;
+}
+
+public final class dashboard/render/DashboardStats {
+	public fun <init> (IIIIII)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun copy (IIIIII)Ldashboard/render/DashboardStats;
+	public static synthetic fun copy$default (Ldashboard/render/DashboardStats;IIIIIIILjava/lang/Object;)Ldashboard/render/DashboardStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlockedCount ()I
+	public final fun getBoroughCount ()I
+	public final fun getDoneCount ()I
+	public final fun getEpicCount ()I
+	public final fun getInProgressCount ()I
+	public final fun getPlannedCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/Slug {
+	public static final field INSTANCE Ldashboard/render/Slug;
+	public final fun fileName (Ljava/lang/String;)Ljava/lang/String;
+	public final fun of (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dashboard/render/StatusCssHelper {
+	public static final field INSTANCE Ldashboard/render/StatusCssHelper;
+	public final fun statusCssClass (Ldashboard/model/EpicStatus;)Ljava/lang/String;
+}
+
+public final class dashboard/render/StructureLevel {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Ldashboard/render/StructureLevel;
+	public static synthetic fun copy$default (Ldashboard/render/StructureLevel;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldashboard/render/StructureLevel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLevel ()Ljava/lang/String;
+	public final fun getNodes ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/render/StructureNode {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ldashboard/render/StructureNode;
+	public static synthetic fun copy$default (Ldashboard/render/StructureNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ldashboard/render/StructureNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPercent ()I
+	public final fun getProject ()Ljava/lang/String;
+	public final fun getSlugFile ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/serve/DashboardMimeTypes {
+	public static final field INSTANCE Ldashboard/serve/DashboardMimeTypes;
+	public final fun forPath (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dashboard/serve/DashboardServer {
+	public fun <init> (Ljava/nio/file/Path;Ljava/lang/String;I)V
+	public final fun getBoundPort ()I
+	public final fun start ()Ldashboard/serve/DashboardServer;
+	public final fun stop ()V
+}
+
+public final class dashboard/serve/DashboardStaticContent {
+	public static final field INSTANCE Ldashboard/serve/DashboardStaticContent;
+	public final fun resolve (Ljava/nio/file/Path;Ljava/lang/String;)Ljava/nio/file/Path;
+}
+
+public abstract class dashboard/serve/ServeDashboardTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getPort ()Lorg/gradle/api/provider/Property;
+	public final fun serve ()V
+}
+
+public abstract class dashboard/tasks/CrawlDashboardTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun crawl ()V
+	public abstract fun getCriticalPath ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getDataFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getDistributionAnalyticsFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getGovernanceFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getProjectDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getRootDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getSmokeFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getWorkspaceBacklogPath ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class dashboard/tasks/GenerateDashboardTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getDataFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public final class dashboard/timeline/Milestone : java/lang/Comparable {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldashboard/timeline/MilestoneType;Ldashboard/timeline/MilestoneStatus;)V
+	public fun compareTo (Ldashboard/timeline/Milestone;)I
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ldashboard/timeline/MilestoneType;
+	public final fun component7 ()Ldashboard/timeline/MilestoneStatus;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldashboard/timeline/MilestoneType;Ldashboard/timeline/MilestoneStatus;)Ldashboard/timeline/Milestone;
+	public static synthetic fun copy$default (Ldashboard/timeline/Milestone;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldashboard/timeline/MilestoneType;Ldashboard/timeline/MilestoneStatus;ILjava/lang/Object;)Ldashboard/timeline/Milestone;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorough ()Ljava/lang/String;
+	public final fun getDagLevel ()Ljava/lang/String;
+	public final fun getDate ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getStatus ()Ldashboard/timeline/MilestoneStatus;
+	public final fun getType ()Ldashboard/timeline/MilestoneType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/timeline/MilestoneStatus : java/lang/Enum {
+	public static final field DONE Ldashboard/timeline/MilestoneStatus;
+	public static final field IN_PROGRESS Ldashboard/timeline/MilestoneStatus;
+	public static final field PLANNED Ldashboard/timeline/MilestoneStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldashboard/timeline/MilestoneStatus;
+	public static fun values ()[Ldashboard/timeline/MilestoneStatus;
+}
+
+public final class dashboard/timeline/MilestoneType : java/lang/Enum {
+	public static final field EPIC_RELEASE Ldashboard/timeline/MilestoneType;
+	public static final field SESSION Ldashboard/timeline/MilestoneType;
+	public static final field SPRINT_GATE Ldashboard/timeline/MilestoneType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldashboard/timeline/MilestoneType;
+	public static fun values ()[Ldashboard/timeline/MilestoneType;
+}
+
+public final class dashboard/timeline/Timeline {
+	public fun <init> (Ljava/util/List;)V
+	public final fun byType (Ldashboard/timeline/MilestoneType;)Ljava/util/List;
+	public final fun getMilestones ()Ljava/util/List;
+	public final fun milestonesUpTo (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dashboard/timeline/TimelineBuilder {
+	public static final field DEFAULT_PLANNED_DATE Ljava/lang/String;
+	public static final field INSTANCE Ldashboard/timeline/TimelineBuilder;
+	public final fun build (Ldashboard/model/DashboardData;)Ldashboard/timeline/Timeline;
+}
+

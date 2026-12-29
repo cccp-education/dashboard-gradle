@@ -1,12 +1,12 @@
 package dashboard.timeline
 
-enum class MilestoneType {
+public enum class MilestoneType {
     EPIC_RELEASE,
     SESSION,
     SPRINT_GATE,
 }
 
-enum class MilestoneStatus {
+public enum class MilestoneStatus {
     DONE,
     IN_PROGRESS,
     PLANNED,
@@ -18,7 +18,7 @@ enum class MilestoneStatus {
  * Milestones are immutable value objects ordered chronologically by [date],
  * then by [id] for stable sorting.
  */
-data class Milestone(
+public data class Milestone(
     val id: String,
     val label: String,
     val date: String,
@@ -27,5 +27,5 @@ data class Milestone(
     val type: MilestoneType,
     val status: MilestoneStatus,
 ) : Comparable<Milestone> {
-    override fun compareTo(other: Milestone): Int = compareValuesBy(this, other, { it.date }, { it.id })
+    public override fun compareTo(other: Milestone): Int = compareValuesBy(this, other, { it.date }, { it.id })
 }

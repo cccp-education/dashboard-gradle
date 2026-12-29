@@ -19,16 +19,16 @@ import org.gradle.api.tasks.TaskAction
  * and both can be cacheable.
  */
 @CacheableTask
-abstract class GenerateDashboardTask : DefaultTask() {
+public abstract class GenerateDashboardTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val dataFile: RegularFileProperty
+    public abstract val dataFile: RegularFileProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val target = outputDir.get().asFile.toPath()
         DashboardRenderer().renderFromJson(dataFile.get().asFile.toPath(), target)
         logger.lifecycle("Dashboard site generated: ${target.resolve("index.html")}")

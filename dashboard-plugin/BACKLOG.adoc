@@ -194,3 +194,15 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
 * Livré : `dashboard-plugin/settings.gradle.kts` migré vers le settings plugin `education.cccp.build.workspace` 0.0.57 (`workspaceConventions` catalogue `0.0.268` / JitPack `0.0.136` / conventions JitPack `0.0.19`, `projectName = "dashboard-plugin"`), `nmcpSettings` tolérant conservé, plugins `education.cccp.build.*` sans version, canal/dépôts/catalogue `ws`/shim/`rootProject.name` délégués au plugin. Racine consommateur (pas multi-projet) inchangée. Gardes locales : aucune.
 * Vérifs : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins` VERTS ; aucun test local, aucun bump/publication/tag ; surface consommateur non modifiée.
 * Rapport : `.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.
+
+== ✅ CNV-21-4 — Adoption convention `quality` (explicit API, ABI, locking) (TERMINÉ session 232 — 2026-12-29)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Cible : `id("education.cccp.build.quality")` dans `build.gradle.kts`
+  (`allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
+  `abiValidation()`, verrouillage des dépendances), API publique explicite
+  des 24 fichiers `main`, dump ABI `api/dashboard-plugin.api`, lockfiles
+  `gradle.lockfile` + `settings-gradle.lockfile`.
+* Livré : plugin `quality` + 113 diagnostics explicit-API (24 fichiers main) + 2 warnings de test corrigés ; `api/dashboard-plugin.api` + `gradle.lockfile` + `settings-gradle.lockfile` générés.
+* Vérifs : `compileKotlin compileTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS ; aucun test local, aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport : `.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.

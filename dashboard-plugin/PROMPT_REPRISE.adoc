@@ -1,36 +1,37 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 231 terminée → 232
-:session: 232
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 232 terminée → 233
+:session: 233
 :date: 2026-12-29
-:etat: ✅ S-231 — CNV-21-5 conventions 0.0.57 + settings plugin `build.workspace`
-:epic_actif: aucun (CNV-21-5 livré)
+:etat: ✅ S-232 — CNV-21-4 convention `quality` (explicit API, ABI, locking)
+:epic_actif: aucun (CNV-21-4 livré)
 :epic_suivant: DSH-BOUNDARY-5 (Brooklin Flow) ou DSH-8 (ALGER résiduel)
 
-== Session 231 terminée — CNV-21-5
+== Session 232 terminée — CNV-21-4
 
-* `dashboard-plugin/settings.gradle.kts` : settings plugin
-  `education.cccp.build.workspace` 0.0.57 (bootstrap `pluginManagement`,
-  `foojay` 1.0.0 + `nmcp.settings` 1.5.0 + workspace 0.0.57) ;
-  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion =
-  "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName =
-  "dashboard-plugin" }` ; `nmcpSettings` tolérant conservé ; canal, dépôts DRM,
-  catalogue `ws`, shim `useModule` et `rootProject.name` délégués au plugin.
-* `dashboard-plugin/build.gradle.kts` : plugins `education.cccp.build.*` sans
-  version (classpath settings) ; `alias(libs.plugins.publish)` reste versionné.
-* Racine = consommateur article 0124 (pas multi-projet) : settings racine
-  inchangé.
+* `dashboard-plugin/build.gradle.kts` : `id("education.cccp.build.quality")`
+  (0.0.57 — `allWarningsAsErrors`, `-Xexplicit-api=strict` sur
+  `compileKotlin`, `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
+* API publique explicite : 113 diagnostics corrigés dans les 24 fichiers
+  `src/main/kotlin/dashboard/**/*.kt` (108 visibilités `public`, 5 types
+  explicites) ; 2 warnings de test (`tasks.create` déprécié →
+  `tasks.register().get()`).
+* Générés : `api/dashboard-plugin.api`, `gradle.lockfile` (240 l.),
+  `settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
 * Vérifs locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
-  `validatePlugins` VERTS. Aucun test local, aucun bump/publication/tag.
+  `validatePlugins`, `checkKotlinAbi` VERTS. Aucun test local, aucun
+  bump/publication/tag.
 * Surface consommateur modifiée ? **non**.
-* Rapport `.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.
+* Rapport `.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.
 
 == Où on en est (acquis — ne pas refaire)
 
+* **CNV-21-5 ✅ (S-231)** : settings plugin `education.cccp.build.workspace`
+  0.0.57, catalogue `ws` `0.0.268`, plugins conventions sans version.
+* **CNV-21-4 ✅ (S-232)** : convention `quality` gelée appliquée.
 * **DSH-BOUNDARY-3 ✅ (S-225)** : `crawlDashboard`/`generateDashboard` typées
-  `@CacheableTask` ; pivot `build/dashboard-data/`, site `build/dashboard/`
-  (sorties disjointes), 2e run UP-TO-DATE.
+  `@CacheableTask` ; pivot `build/dashboard-data/`, site `build/dashboard/`,
+  2e run UP-TO-DATE.
 * **DSH-BOUNDARY-4 ✅ (S-225)** : Panorama 3 zones (Vision A1→A4, Avancement,
-  Structure) + une fiche `borough-<slug>.html` par borough ; vision configurée
-  par la racine (`dashboard { criticalPath }`).
+  Structure) + une fiche `borough-<slug>.html` par borough.
 * **GBL-019 US-5 ✅ (S-229)** : ingestion `build/smoke/report.json` →
   carte « Smoke livrable ».
 * **GBL-002-3 ✅ (S-228)** : agrégat distribution `campaign-analytics.json`.
@@ -42,8 +43,8 @@
 
 [source,bash]
 ----
-cd dashboard-plugin && ./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins
-gh workflow run lint.yml --repo cccp-education/dashboard-gradle
+cd dashboard-plugin && ./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi
+gh workflow run lint.yml --repo cccp-education/dashboard-gradle --field note="validation"
 ----
 
 == Règles dures
@@ -52,8 +53,12 @@ gh workflow run lint.yml --repo cccp-education/dashboard-gradle
 * Local = Build, Tests = CI (aucun `test`/`check`/`build` local).
 * Canal = propriété du build, jamais une branche ; un tag = un commit.
 * Le DAG interactif reste hors d'ALGER ; Brooklin Flow lit les pivots JSON.
+* Convention `quality` : aucune réintroduction de knob par build ; le dump
+  ABI `api/dashboard-plugin.api` est committé et validé en CI.
 
 == Références
 
-* Rapport `.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.
-* `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc` ; `BACKLOG.adoc`.
+* Rapport `.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.
+* `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` ;
+  `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc` ;
+  `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc` ; `BACKLOG.adoc`.

@@ -7,34 +7,34 @@ import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.Optional
 
-abstract class DashboardExtension {
+public abstract class DashboardExtension {
     @get:Input
-    abstract val configPath: Property<String>
+    public abstract val configPath: Property<String>
 
     @get:Input
-    abstract val outputDir: Property<String>
+    public abstract val outputDir: Property<String>
 
     /** Where `crawlDashboard` writes the JSON pivot (outside the site dir). */
     @get:Input
-    abstract val dataDir: Property<String>
+    public abstract val dataDir: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val publishDir: Property<String>
+    public abstract val publishDir: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val boroughs: ListProperty<String>
+    public abstract val boroughs: ListProperty<String>
 
     /** Optional workspace-root `BACKLOG.adoc` (GBL transverse EPICs). */
     @get:Input
     @get:Optional
-    abstract val workspaceBacklog: Property<String>
+    public abstract val workspaceBacklog: Property<String>
 
     /** MVP0 critical path rings (A1 → A4), rendered in the Panorama vision zone. */
     @get:Input
     @get:Optional
-    abstract val criticalPath: ListProperty<CriticalPathRing>
+    public abstract val criticalPath: ListProperty<CriticalPathRing>
 
     /**
      * GBL-002-3 — optional path to `campaign-analytics.json` (runner). When
@@ -42,16 +42,16 @@ abstract class DashboardExtension {
      */
     @get:Input
     @get:Optional
-    abstract val distributionAnalytics: Property<String>
+    public abstract val distributionAnalytics: Property<String>
 
     @get:Input
-    abstract val serveHost: Property<String>
+    public abstract val serveHost: Property<String>
 
     @get:Input
-    abstract val servePort: Property<Int>
+    public abstract val servePort: Property<Int>
 
     @get:Internal
-    abstract val foundryDir: DirectoryProperty
+    public abstract val foundryDir: DirectoryProperty
 
     init {
         configPath.convention("foundry")

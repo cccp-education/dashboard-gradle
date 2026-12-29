@@ -24,8 +24,8 @@ import java.nio.file.attribute.BasicFileAttributes
  * backups are pruned so that crawling the whole `foundry/` tree stays fast and
  * does not report duplicated governance entries.
  */
-class IndexCrawler {
-    fun crawlDirectory(
+public class IndexCrawler {
+    public fun crawlDirectory(
         root: Path,
         workspaceBacklog: Path? = null,
     ): DashboardData {
@@ -130,9 +130,9 @@ class IndexCrawler {
         )
     }
 
-    fun crawlIndex(file: Path): DashboardData = parseIndex(file)
+    public fun crawlIndex(file: Path): DashboardData = parseIndex(file)
 
-    fun crawlSessionsHistory(file: Path): List<SessionActivity> {
+    public fun crawlSessionsHistory(file: Path): List<SessionActivity> {
         val content = Files.readString(file)
         val tables = parseTables(content)
         return tables.firstNotNullOfOrNull { parseSessionsTable(it) } ?: emptyList()
@@ -531,7 +531,7 @@ class IndexCrawler {
         return match?.groupValues?.get(1) ?: ""
     }
 
-    companion object {
+    public companion object {
         private const val INDEX_FILE = "INDEX.adoc"
         private const val SESSIONS_FILE = "SESSIONS_HISTORY.adoc"
         private const val BACKLOG_FILE = "BACKLOG.adoc"
@@ -562,7 +562,7 @@ class IndexCrawler {
                 "archives",
             )
 
-        fun skippedDirectories(): Set<String> = SKIPPED_DIRECTORIES
+        public fun skippedDirectories(): Set<String> = SKIPPED_DIRECTORIES
     }
 }
 

@@ -17,8 +17,8 @@ import kotlin.math.roundToInt
  * borough `BACKLOG.adoc` exposes point totals, those take precedence over the
  * coarser EPIC roadmap (some INDEX roadmaps have no `Pts` column).
  */
-object ProgressCalculator {
-    fun compute(
+public object ProgressCalculator {
+    public fun compute(
         boroughs: List<BoroughData>,
         epics: List<EpicData>,
         backlogPoints: Map<String, PointTotals> = emptyMap(),

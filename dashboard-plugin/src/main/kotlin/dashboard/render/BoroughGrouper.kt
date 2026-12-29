@@ -12,8 +12,8 @@ import dashboard.model.EpicData
  * - EPICs inside a borough group are sorted by priority then id
  * - EPICs without a borough are grouped under "UNASSIGNED"
  */
-object BoroughGrouper {
-    fun groupByBorough(data: DashboardData): List<BoroughGroup> {
+public object BoroughGrouper {
+    public fun groupByBorough(data: DashboardData): List<BoroughGroup> {
         val epicsByBorough = data.epics.groupBy { it.borough }
         val progressByBorough = data.progress.byBorough.associateBy { it.borough }
         val groups =

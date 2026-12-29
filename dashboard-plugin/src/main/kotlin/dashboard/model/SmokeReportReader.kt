@@ -10,11 +10,11 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
  * dashboard only ingests it. Unknown fields are ignored and a malformed file is
  * skipped (the crawl must not fail because an old artefact left a broken report).
  */
-object SmokeReportReader {
+public object SmokeReportReader {
     private val mapper =
         jacksonObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
 
-    fun read(text: String): SmokeSummary? =
+    public fun read(text: String): SmokeSummary? =
         runCatching {
             val root = mapper.readTree(text) ?: return@runCatching null
             val artifact = root.path("artifact").asText("")

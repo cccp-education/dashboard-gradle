@@ -1,0 +1,59 @@
+= Cadrage CNV-21-4 — Adoption de la convention `quality` (dashboard-plugin)
+:session: 232
+:date: 2026-12-29
+:statut: EN COURS
+
+== Contexte
+
+La convention gelée `education.cccp.build.quality` (conventions `0.0.57`,
+`QualityConventionsPlugin`) applique, sans knob par build :
+
+* `allWarningsAsErrors = true` sur toutes les compilations Kotlin ;
+* `-Xexplicit-api=strict` sur `compileKotlin` (API publique explicite du
+  `main` publié : visibilité + types de retour/propriétés) ;
+* validation ABI Kotlin (`abiValidation()`, dump `api/<projet>.api`) ;
+* verrouillage des dépendances (`dependencyLocking.lockAllConfigurations()`).
+
+Les pilotes `bureau-gradle` (session 009) et `document-gradle` ont déjà adopté
+la convention. `dashboard-plugin` applique déjà le settings plugin
+`education.cccp.build.workspace` (`0.0.57`, catalogue `ws` `0.0.268`) —
+session 231.
+
+== Décision
+
+* Ajouter `id("education.cccp.build.quality")` dans le bloc `plugins {}` de
+  `dashboard-plugin/build.gradle.kts`.
+* Rendre l'API publique du `main` explicite (visibilité `public` + types
+  explicites) sans changer le comportement.
+* Corriger tous les warnings Kotlin (main, test) — `allWarningsAsErrors`
+  s'applique à toutes les compilations (aucun source set `functionalTest`).
+* Générer le dump ABI (`./gradlew updateKotlinAbi`) et committer
+  `dashboard-plugin/api/dashboard-plugin.api`.
+* Générer les lockfiles (`./gradlew dependencies --write-locks` et
+  `./gradlew help --write-locks` pour `settings-gradle.lockfile`).
+
+== Périmètre
+
+* `dashboard-plugin/build.gradle.kts` (ajout du plugin `quality` uniquement).
+* `dashboard-plugin/src/main/kotlin/dashboard/**/*.kt` (24 fichiers — API
+  explicite).
+* `dashboard-plugin/src/test/**` (warnings éventuels uniquement).
+* `dashboard-plugin/api/dashboard-plugin.api`, `dashboard-plugin/gradle.lockfile`,
+  `dashboard-plugin/settings-gradle.lockfile` (générés).
+* Gouvernance clôture session 232.
+
+== Hors périmètre
+
+* Aucun bump de version, aucune publication, aucun tag.
+* Aucune modification de comportement fonctionnel.
+* Aucune suite de tests lancée en local (Local = Build, Tests = CI).
+
+== Vérifications (Local = Build)
+
+`compileKotlin compileTestKotlin`, `ktlintCheck`, `validatePlugins`,
+`checkKotlinAbi`. Preuve finale = CI manuelle `lint.yml` verte.
+
+== Surface consommateur
+
+Non modifiée (convention de build interne ; API publique rendue explicite à
+l'identique).

@@ -32,24 +32,24 @@ import java.nio.file.Files
  * outputs, caches and backups never invalidate the task.
  */
 @CacheableTask
-abstract class CrawlDashboardTask : DefaultTask() {
+public abstract class CrawlDashboardTask : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val governanceFiles: ConfigurableFileCollection
+    public abstract val governanceFiles: ConfigurableFileCollection
 
     @get:Internal
-    abstract val rootDir: DirectoryProperty
+    public abstract val rootDir: DirectoryProperty
 
     @get:Internal
-    abstract val projectDir: DirectoryProperty
+    public abstract val projectDir: DirectoryProperty
 
     @get:Input
     @get:Optional
-    abstract val workspaceBacklogPath: Property<String>
+    public abstract val workspaceBacklogPath: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val criticalPath: ListProperty<CriticalPathRing>
+    public abstract val criticalPath: ListProperty<CriticalPathRing>
 
     /**
      * GBL-002-3 — optional `campaign-analytics.json` produced by the runner.
@@ -57,7 +57,7 @@ abstract class CrawlDashboardTask : DefaultTask() {
      */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val distributionAnalyticsFiles: ConfigurableFileCollection
+    public abstract val distributionAnalyticsFiles: ConfigurableFileCollection
 
     /**
      * GBL-019 US-5 — deliverable smoke reports (any borough build/smoke/report.json).
@@ -65,13 +65,13 @@ abstract class CrawlDashboardTask : DefaultTask() {
      */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val smokeFiles: ConfigurableFileCollection
+    public abstract val smokeFiles: ConfigurableFileCollection
 
     @get:OutputFile
-    abstract val dataFile: RegularFileProperty
+    public abstract val dataFile: RegularFileProperty
 
     @TaskAction
-    fun crawl() {
+    public fun crawl() {
         val root = rootDir.get().asFile.toPath()
         val projectRoot = projectDir.get().asFile.toPath()
         val backlog =
