@@ -37,7 +37,7 @@
   VERTS (ABI mis à jour `api/dashboard-plugin.api`).
 * 3 suites de tests ajoutées : `ReleaseIntegrityReaderTest` (4 cas),
   `CrawlDashboardReleaseIntegrityTest` (2), `DashboardRendererReleaseIntegrityTest` (2).
-* Aucun `test`/`check` local ; CI manuelle `lint.yml`.
+* Aucun `test`/`check` local ; CI manuelle `lint.yml` run `52556186481` **verte** (42 s) ; preuve tests/cross-borough : workspace-bom `test.yml` `scope=all` run `52557588508` **verte** (dont `Check · dashboard`) — premier run `52556391368` rouge sur une assertion de test (commentaire HTML contenait `GBL-033`), corrigé `25798b7`.
 
 == Surface consommateur
 
