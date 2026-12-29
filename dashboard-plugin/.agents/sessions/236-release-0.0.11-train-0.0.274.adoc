@@ -1,0 +1,33 @@
+= Session 236 — Release `dashboard-plugin 0.0.11` (GBL-030 Thymeleaf/Jackson) + train MEMPHIS `0.0.274`
+:session: 236
+:date: 2026-12-29
+:borough: ALGER — dashboard-gradle (N3)
+:type: release / train / alignement consommateur
+
+== Release `dashboard-plugin 0.0.11`
+
+* Commit de code : `edc24e0` (session 235 — thymeleaf `3.1.8.RELEASE`, jackson `2.21.10`).
+* CI pré-publication **verte** : `lint.yml` run `52571750729` (42 s) + cross-borough workspace-bom `test.yml` run `52575891076` (`scope=all`, `Check · dashboard` inclus).
+* Tag annoté **`v0.0.11`** sur `edc24e0` poussé (`git ls-remote` → `33e434b5a69d1c3b6800234bf6bd7e4660610df8`).
+* **Maven Central** (nmcp AUTOMATIC, `-Pversion=0.0.11`) : bundle `977aad9e-2461-41c5-8516-d13598c1296a` (`education.cccp:dashboard-plugin:0.0.11` + marker `education.cccp.dashboard`) ; propagation repo1 **200**.
+* **Gradle Plugin Portal** : `-Pversion=0.0.11 publishPlugins` **BUILD SUCCESSFUL**.
+
+== Train MEMPHIS `0.0.274` (session MEMPHIS 468)
+
+* `workspaceBump` (`dashboard-plugin 0.0.10→0.0.11`, `planner-plugin 0.0.2→0.0.3`, `workspace-bom 0.0.273→0.0.274`) : commit `708dfc9`, tag `v0.0.274` ; Central BOM+catalogue `0.0.274` (bundle `4d12e4b9-530f-4089-b590-821828c8d18a`, AUTOMATIC), propagation repo1 **200**.
+* Train lock `0.0.274` (commit `5fc45df`) : 29 artefacts, `dashboard-plugin` `v0.0.11` / ref `edc24e0` ; gardes vertes (tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, channels).
+
+== Alignement consommateur / catalogue
+
+* `dashboard-plugin/settings.gradle.kts` : `catalogVersion 0.0.272 → 0.0.274`.
+* `dashboard-plugin/gradle/libs.versions.toml` : `dashboard 0.0.10 → 0.0.11` ; racine `gradle/libs.versions.toml` `dashboard → 0.0.11` ; racine `build.gradle.kts` plugin `education.cccp.dashboard` version `0.0.10 → 0.0.11` ; `settings-gradle.lockfile` aligné (`workspace-catalog:0.0.274`).
+* Gates locales VERTS (`compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi`, racine `help`).
+
+== Bilan
+
+* Surface consommateur modifiée : **oui (versions POM thymeleaf/jackson)** → publiée `0.0.11` et train `0.0.274` exécuté.
+* Zéro secret, zéro Python, aucun test local.
+
+== Rapport
+
+* `.agents/sessions/236-release-0.0.11-train-0.0.274.adoc`.

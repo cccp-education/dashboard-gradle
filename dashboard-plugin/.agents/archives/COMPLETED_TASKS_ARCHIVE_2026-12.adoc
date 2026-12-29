@@ -40,3 +40,10 @@
 * `gradle.lockfile` régénéré ; gates `compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS, ABI inchangée.
 * Aucun test local, ni tag, ni publication, ni bump ; surface consommateur modifiée (versions POM) → release `0.0.11` + train à venir.
 * Rapport `.agents/sessions/235-gbl-030-cve-bump-thymeleaf-jackson.adoc`.
+
+== Session 236 (2026-12-29) — Release 0.0.11 (GBL-030) + train 0.0.274
+
+* `dashboard-plugin 0.0.11` : tag `v0.0.11`, Central `977aad9e` + Portal, propagation 200.
+* Train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`).
+* Alignement catalogue 0.0.274 / version 0.0.11.
+* Rapport `.agents/sessions/236-release-0.0.11-train-0.0.274.adoc`.

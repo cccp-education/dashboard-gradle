@@ -1,11 +1,23 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 235 terminée → 236
-:session: 236
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 236 terminée → 237
+:session: 237
 :date: 2026-12-29
-:etat: ✅ S-235 — GBL-030 remédiation CVE (Thymeleaf 3.1.8.RELEASE / Jackson 2.21.10)
-:epic_actif: GBL-030 (dashboard prêt, release 0.0.11 à venir)
-:epic_suivant: DSH-8 (ALGER résiduel) ou demande pilote
+:etat: ✅ S-236 — release dashboard-plugin 0.0.11 (GBL-030) + train MEMPHIS 0.0.274
+:epic_actif: GBL-030 ✅ (dashboard publié 0.0.11)
+:epic_suivant: DSH-8 (ALGER résiduel) ou prochain batch GBL-030 / demande pilote
 
-== Session 235 terminée — bump CVE GBL-030
+== Session 236 terminée — release 0.0.11 + train 0.0.274
+
+* Tag `v0.0.11` sur `edc24e0` ; Central bundle `977aad9e-2461-41c5-8516-d13598c1296a`
+  (AUTOMATIC) + Portal `publishPlugins` ; propagation 200.
+* Train MEMPHIS `0.0.274` (session 468) : `workspaceBump` `708dfc9`, tag
+  `v0.0.274`, Central BOM+catalogue `4d12e4b9-530f-4089-b590-821828c8d18a`,
+  lock `5fc45df`, gardes vertes.
+* Alignement : settings `catalogVersion 0.0.274`, toml local/racine
+  `dashboard 0.0.11`, racine plugin version `0.0.11`, `settings-gradle.lockfile`.
+* CI : `lint.yml` `52571750729` + cross-borough `52575891076` vertes.
+* Rapport `.agents/sessions/236-release-0.0.11-train-0.0.274.adoc`.
+
+== Session 235 — bump CVE GBL-030 (acquis)
 
 * Catalogues local + racine alignés : `thymeleaf 3.0.14.RELEASE → 3.1.8.RELEASE`,
   `jackson 2.21.2 → 2.21.10` ; `gradle.lockfile` régénéré

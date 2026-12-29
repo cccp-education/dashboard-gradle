@@ -1,7 +1,7 @@
 import dashboard.CriticalPathRing
 
 plugins {
-    id("education.cccp.dashboard") version "0.0.10"
+    id("education.cccp.dashboard") version "0.0.11"
 }
 
 dashboard {

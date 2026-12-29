@@ -1,6 +1,6 @@
 = BACKLOG — dashboard-gradle
 
-_Dernière mise à jour : 2026-12-29 (S-235 — **GBL-030 remédiation CVE ✅** : Thymeleaf `3.1.8.RELEASE` + Jackson `2.21.10`, `gradle.lockfile` régénéré, gates VERTS, ABI inchangée ; release `0.0.11` + train MEMPHIS à venir.)_
+_Dernière mise à jour : 2026-12-29 (S-236 — **GBL-030 remédiation CVE ✅ TERMINÉE** : `dashboard-plugin 0.0.11` publié (tag `v0.0.11`, Central `977aad9e` + Portal, propagation 200) + train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`) ; alignement catalogue 0.0.274 / version 0.0.11.)_
 _Dernière mise à jour (antérieure) : 2026-11-14 (S-225 — **DSH-BOUNDARY-3 ✅ + DSH-BOUNDARY-4 ✅** : tâches typées incrémentales (`crawlDashboard`/`generateDashboard`, pivot hors site) ; Panorama 3 zones + 39 fiches borough ; points réels depuis les BACKLOG (39 boroughs / 487 EPICs — 18 % / 1433/7856 pts). Release `0.0.7`.)_
 
 == P0 — Terminé
