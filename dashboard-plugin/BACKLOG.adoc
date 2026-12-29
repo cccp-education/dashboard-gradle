@@ -188,8 +188,9 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-230.
 
-== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+== ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ session 231 — 2026-12-29)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
-* Périmètre : `dashboard-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
-* Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+* Livré : `dashboard-plugin/settings.gradle.kts` migré vers le settings plugin `education.cccp.build.workspace` 0.0.57 (`workspaceConventions` catalogue `0.0.268` / JitPack `0.0.136` / conventions JitPack `0.0.19`, `projectName = "dashboard-plugin"`), `nmcpSettings` tolérant conservé, plugins `education.cccp.build.*` sans version, canal/dépôts/catalogue `ws`/shim/`rootProject.name` délégués au plugin. Racine consommateur (pas multi-projet) inchangée. Gardes locales : aucune.
+* Vérifs : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins` VERTS ; aucun test local, aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport : `.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.

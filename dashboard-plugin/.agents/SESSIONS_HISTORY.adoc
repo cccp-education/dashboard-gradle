@@ -138,3 +138,16 @@ Rapport `.agents/sessions/228-gbl-002-3-distribution-wiring.adoc`.
 Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres alignées sur le BOM 0.0.183 (jackson 2.21.2, cucumber 7.34.3, junit-platform 1.14.3, testcontainers 1.21.4, logback 1.5.32, mockito 5.23/6.2.3, assertj 3.27.7, docker-java 3.7.0, jgit 7.8, rdbc-pool 1.0.2, xz 1.12, asciidoctorj-diagram 3.2.1/1.2026.2). Changements build-only.
 
 [2026-12-19] Session 230 — **Re-pin catalogue/BOM 0.0.251** (train bakery 0.0.85) : `workspace-catalog` et `workspace-bom` 0.0.250 → 0.0.251 ; `help` VERT ; aucun code modifié. Rapport `.agents/sessions/230-catalog-0.0.251.adoc`.
+
+== Session 231 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` — 2026-12-29
+
+`dashboard-plugin/settings.gradle.kts` migré vers le settings plugin
+`education.cccp.build.workspace` 0.0.57 (`workspaceConventions` catalogue
+`0.0.268`, JitPack `0.0.136`, conventions JitPack `0.0.19`, `projectName =
+"dashboard-plugin"`) ; `nmcpSettings` tolérant conservé ; plugins
+`education.cccp.build.*` déclarés sans version ; canal, dépôts DRM, catalogue
+`ws`, shim `useModule` et `rootProject.name` délégués au plugin. Racine =
+consommateur article 0124 (pas multi-projet, non migrée). Compiles +
+`ktlintCheck` + `validatePlugins` VERTS ; aucun test local, aucun
+bump/publication/tag. Surface consommateur modifiée ? **non**. Rapport
+`.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.

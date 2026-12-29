@@ -1,22 +1,27 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 230 terminée → 231
-:session: 231
-:date: 2026-12-19
-:etat: ✅ S-230 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 231 terminée → 232
+:session: 232
+:date: 2026-12-29
+:etat: ✅ S-231 — CNV-21-5 conventions 0.0.57 + settings plugin `build.workspace`
+:epic_actif: aucun (CNV-21-5 livré)
+:epic_suivant: DSH-BOUNDARY-5 (Brooklin Flow) ou DSH-8 (ALGER résiduel)
 
-== Session 227 terminée — canal dual + hygiène + Node LTS
+== Session 231 terminée — CNV-21-5
 
-* **GBL-014-5** : `settings.gradle.kts` racine conditionnel sur `-Pchannel`
-  (défaut `jitpack`) — `pluginManagement` (JitPack + shim **module**
-  `dashboard-plugin` + shim conventions) et DRM uniquement en `jitpack` ; idem
-  sous-build ; `ci/run.sh` passe `-Pchannel` (`f94e6da`).
-* **Hygiène DRM** : le `maven("https://jitpack.io")` inconditionnel du
-  `dependencyResolutionManagement` du sous-build devient conditionnel
-  (`16b4a1c`).
-* **GBL-014-4** : shim `conventions-plugin 0.0.18 → 0.0.19` (`7ee1297`).
-* **GBL-013-10** : `checkout@v7` + `setup-gradle@v6` (`1182197`) ; image
-  `cccp-ci-base@sha256:03ead378…` Node 26.13.1 (`b1246d3`).
-* CI `Lint` **verte** sur les 5 commits. Rapport
-  `.agents/sessions/227-gbl-014-5-channel-rollout.adoc`.
+* `dashboard-plugin/settings.gradle.kts` : settings plugin
+  `education.cccp.build.workspace` 0.0.57 (bootstrap `pluginManagement`,
+  `foojay` 1.0.0 + `nmcp.settings` 1.5.0 + workspace 0.0.57) ;
+  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion =
+  "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName =
+  "dashboard-plugin" }` ; `nmcpSettings` tolérant conservé ; canal, dépôts DRM,
+  catalogue `ws`, shim `useModule` et `rootProject.name` délégués au plugin.
+* `dashboard-plugin/build.gradle.kts` : plugins `education.cccp.build.*` sans
+  version (classpath settings) ; `alias(libs.plugins.publish)` reste versionné.
+* Racine = consommateur article 0124 (pas multi-projet) : settings racine
+  inchangé.
+* Vérifs locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `validatePlugins` VERTS. Aucun test local, aucun bump/publication/tag.
+* Surface consommateur modifiée ? **non**.
+* Rapport `.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.
 
 == Où on en est (acquis — ne pas refaire)
 
@@ -26,45 +31,29 @@
 * **DSH-BOUNDARY-4 ✅ (S-225)** : Panorama 3 zones (Vision A1→A4, Avancement,
   Structure) + une fiche `borough-<slug>.html` par borough ; vision configurée
   par la racine (`dashboard { criticalPath }`).
-* **Points réels** : `BACKLOG.adoc` des boroughs parsés (multi-lignes,
-  indentés, non fermés) — 39 boroughs / 487 EPICs / 437 sessions.
-* **Zéro CDN** (Bootstrap 5.3.3 vendoré), DAG en table statique (frontière
-  S-216), `prototype/**` exclu du JAR.
-* **Publication (GBL-014)** : canal = propriété du build (`-Pchannel`, défaut
-  `jitpack`). JitPack seul canal servi ; Central/Portal après le reset du
-  2026-12-01. Tag `vX.Y.Z` unique.
-* **Local** : `publishToMavenLocal -Pversion=0.0.8` (root préfère mavenLocal) ;
-  `-PdashboardUseJitPack=true` force JitPack. Dernière release `0.0.7`.
-
-== Mission session 228 — DSH-BOUNDARY-5 (Brooklin Flow)
-
-1. **Valider le prototype 0P** (gate formel) : `prototype/` (Panorama, fiche,
-   graphe, états `?state=empty|loaded|overloaded`) — accord pilote requis.
-2. **DSH-BOUNDARY-5** (`foundry/public/dashboard-flow-gradle`) : graphe React
-   Flow chargeant `graph.json` (graphify) + overlay `dashboard-data.json`
-   (ALGER) — coloration par statut, filtres (couche N / borough / statut),
-   panneau récap au clic. Absorbe DFL-1 + DFL-2 (partiel) ; zéro métrique
-   calculée côté Brooklin Flow. Sinon `DSH-8` (Git sync, filtres, mode sombre).
+* **GBL-019 US-5 ✅ (S-229)** : ingestion `build/smoke/report.json` →
+  carte « Smoke livrable ».
+* **GBL-002-3 ✅ (S-228)** : agrégat distribution `campaign-analytics.json`.
+* Publication : canal dual (`-Pchannel`, défaut `central`) ; dernière release
+  `dashboard-plugin 0.0.9` (Central + Portal). Racine pinnée `0.0.9`.
+* Local = Build, Tests = CI ; CI `Lint` (`workflow_dispatch`, `lint.yml`).
 
 == Commandes
 
 [source,bash]
 ----
-./gradlew generateDashboard             # racine (plugin 0.0.7 local)
-./gradlew generateDashboard -PdashboardUseJitPack=true   # artefact JitPack
-./gradlew serve                         # http://localhost:8820/
-cd dashboard-plugin && ./gradlew build  # build autonome (hors tests)
+cd dashboard-plugin && ./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins
+gh workflow run lint.yml --repo cccp-education/dashboard-gradle
 ----
 
 == Règles dures
 
-* Thymeleaf **uniquement** pour ALGER ; le prototype reste hors rendu.
-* Local = Build, Tests = CI (aucun `test`/`check` local).
-* Canal = propriété du build, jamais une branche ; zéro mélange de coordonnées
-  dans un même catalogue ; un tag = un commit, jamais réutilisé.
+* Thymeleaf **uniquement** pour ALGER ; le prototype reste hors rendu/JAR.
+* Local = Build, Tests = CI (aucun `test`/`check`/`build` local).
+* Canal = propriété du build, jamais une branche ; un tag = un commit.
 * Le DAG interactif reste hors d'ALGER ; Brooklin Flow lit les pivots JSON.
 
 == Références
 
-* Rapport `.agents/sessions/227-gbl-014-5-channel-rollout.adoc`.
-* `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc` (décisions 1→13) ; `BACKLOG.adoc`.
+* Rapport `.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`.
+* `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc` ; `BACKLOG.adoc`.

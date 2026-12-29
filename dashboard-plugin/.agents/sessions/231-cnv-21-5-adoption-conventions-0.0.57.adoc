@@ -1,0 +1,37 @@
+= Session 231 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace`
+:session: 231
+:date: 2026-12-29
+:type: rollout conventions 0.0.57 + settings plugin
+:epic: CNV-21 (vague 2)
+
+== Livré
+
+* `dashboard-plugin/settings.gradle.kts` migré vers le settings plugin
+  `education.cccp.build.workspace` `0.0.57` : bootstrap `pluginManagement`,
+  `foojay` 1.0.0 + `nmcp.settings` 1.5.0 + `workspace` 0.0.57, bloc
+  `nmcpSettings` tolérant conservé, `workspaceConventions { catalogVersion =
+  "0.0.268"; jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion =
+  "0.0.19"; projectName = "dashboard-plugin" }`. Canal, dépôts DRM, catalogue
+  `ws`, shim `useModule` et `rootProject.name` délégués au plugin.
+* `dashboard-plugin/build.gradle.kts` : plugins `education.cccp.build.*`
+  déclarés **sans version** (classpath settings) ; `alias(libs.plugins.publish)`
+  conservé versionné (absent du classpath). La version du plugin reste dérivée
+  du catalogue workspace `ws.versions.dashboard.plugin` (`0.0.9`).
+* Racine `dashboard-gradle/` : build **consommateur** (article 0124, pas
+  multi-projet, aucun `include`) — `settings.gradle.kts` racine non migré
+  (hors périmètre « multi-projet »).
+* Aucune garde locale ne lisait `settings.gradle.kts` (aucun test dans `src/`).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+[source,shell]
+----
+./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins
+----
+
+Build **SUCCESSFUL** (`compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+`validatePlugins` VERTS). `compileFunctionalTestKotlin` : tâche absente
+(pas de convention functional-test sur ce borough).
+
+* Aucun test local, zéro secret, aucun bump/publication/tag.
+* Surface consommateur modifiée ? **non**.

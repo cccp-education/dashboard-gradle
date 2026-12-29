@@ -1,4 +1,6 @@
 = Index des Sessions — Dashboard Gradle Plugin
+_Derniere mise a jour_ : 2026-12-29 — Session 231 — **CNV-21-5** : settings plugin `education.cccp.build.workspace` 0.0.57, catalogue 0.0.268, plugins conventions sans version ; compiles + ktlintCheck + validatePlugins VERTS. Rapport `.agents/sessions/231-cnv-21-5-adoption-conventions-0.0.57.adoc`._
+
 _Derniere mise a jour_ : 2026-12-19 — Session 230 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/230-catalog-0.0.251.adoc`._
 
 _Derniere mise a jour_ : 2026-12-18 — Session **229** — **GBL-019 US-5** : ingestion des `build/smoke/report.json` (`SmokeReportReader` tolérant, `SmokeSummary`), carte « Smoke livrable » (PASS/FAIL, plugin, durée, lock court), repli du plugin sur le chemin ; 3 tests ; CI `Check · dashboard` verte (workspace-bom `50284188234`). Rapport `.agents/sessions/229-smoke-verdicts-ingestion.adoc`.
