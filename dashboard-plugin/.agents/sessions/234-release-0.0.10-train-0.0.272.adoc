@@ -40,6 +40,8 @@
   validatePlugins checkKotlinAbi`, `dependencies --write-locks`, racine
   `help`).
 
+* CI post-release : `lint.yml` run `52561200161` **verte** (42 s) ; cross-borough workspace-bom `test.yml` run `52561216614` **verte** (`Check · dashboard` avec catalogue 0.0.272).
+
 == Bilan
 
 * Surface consommateur modifiée : **oui (additive GBL-033)** → publiée 0.0.10
