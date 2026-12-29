@@ -1,6 +1,7 @@
 = BACKLOG — dashboard-gradle
 
-_Dernière mise à jour : 2026-11-14 (S-225 — **DSH-BOUNDARY-3 ✅ + DSH-BOUNDARY-4 ✅** : tâches typées incrémentales (`crawlDashboard`/`generateDashboard`, pivot hors site) ; Panorama 3 zones + 39 fiches borough ; points réels depuis les BACKLOG (39 boroughs / 487 EPICs — 18 % / 1433/7856 pts). Release `0.0.7`.)_
+_Dernière mise à jour : 2026-12-29 (S-235 — **GBL-030 remédiation CVE ✅** : Thymeleaf `3.1.8.RELEASE` + Jackson `2.21.10`, `gradle.lockfile` régénéré, gates VERTS, ABI inchangée ; release `0.0.11` + train MEMPHIS à venir.)_
+_Dernière mise à jour (antérieure) : 2026-11-14 (S-225 — **DSH-BOUNDARY-3 ✅ + DSH-BOUNDARY-4 ✅** : tâches typées incrémentales (`crawlDashboard`/`generateDashboard`, pivot hors site) ; Panorama 3 zones + 39 fiches borough ; points réels depuis les BACKLOG (39 boroughs / 487 EPICs — 18 % / 1433/7856 pts). Release `0.0.7`.)_
 
 == P0 — Terminé
 
@@ -212,3 +213,19 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
 * Cadré : `.agents/CADRAGE_GBL_033_RELEASE_INTEGRITY_DASHBOARD.adoc`.
 * `ReleaseIntegrityReader` agrège les fichiers d'autorité workspace-bom (`release/release.lock.yml`, `sources.lock.yml`, `build/workspace/{propagation.json,cve.json,checksums-local.yml}` et `build/workspace/sbom/*.cdx.json`) → `ReleaseIntegritySummary` dans `dashboard-data.json` + `release-integrity.json` rendu + carte « Intégrité des releases (GBL-033) » dans le Panorama.
 * Gates locales VERTS ; CI manuelle `lint.yml` ; aucun bump/publication/tag ; surface consommateur **additive** (candidat release dashboard-plugin).
+
+== ✅ GBL-030 — Remédiation CVE dashboard (TERMINÉ session 235 — 2026-12-29)
+
+* Trié par MEMPHIS S-464 (`release/cve-allowlist.txt`) : `org.thymeleaf:thymeleaf 3.0.14.RELEASE`
+  3 advisories CRITICAL (dont **GHSA-c9ph-gxww-7744**) et `jackson-databind 2.21.2`
+  16 advisories.
+* Livré : catalogues `dashboard-plugin/gradle/libs.versions.toml` et
+  `dashboard-gradle/gradle/libs.versions.toml` alignés —
+  `thymeleaf 3.1.8.RELEASE`, `jackson 2.21.10` ; `gradle.lockfile` régénéré
+  (`dependencies --write-locks`) ; aucun littéral de version en dur ailleurs.
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi` (ABI inchangée, `updateKotlinAbi` non requis).
+  Aucun test local ; ni tag, ni publication, ni bump de version.
+* Surface consommateur modifiée : **oui (versions POM)** → candidat release
+  `dashboard-plugin 0.0.11` + train MEMPHIS (à exécuter en session suivante).
+* Rapport : `.agents/sessions/235-gbl-030-cve-bump-thymeleaf-jackson.adoc`.

@@ -178,3 +178,7 @@ bump/publication/tag. Surface consommateur modifiée ? **non**. Rapport
 == Session 234 — GBL-033 : release dashboard-plugin 0.0.10 + train MEMPHIS 0.0.272 (2026-12-29)
 
 Release `dashboard-plugin 0.0.10` : tag `v0.0.10` sur `2c82a11`, Central bundle `91bb9dd2-99b7-456d-bdfc-e4e935d841fd` (AUTOMATIC) + Portal `publishPlugins`, propagation 200. Train MEMPHIS `0.0.272` : `workspaceBump` `7928c63`, tag `v0.0.272`, Central BOM+catalogue `0.0.272` (bundle `525d6272-4701-4de4-a804-995800940810`), lock `2ffade7`, gardes vertes, CI guards `52561023754`. Alignement : settings `catalogVersion 0.0.272`, toml local/racine `dashboard 0.0.10`, racine plugin version `0.0.10`, lockfile settings, gates VERTS. Rapport `.agents/sessions/234-release-0.0.10-train-0.0.272.adoc`.
+
+== Session 235 — GBL-030 : remédiation CVE Thymeleaf/Jackson (2026-12-29)
+
+Bump dépendances dans `dashboard-plugin/gradle/libs.versions.toml` et `dashboard-gradle/gradle/libs.versions.toml` : `thymeleaf 3.0.14.RELEASE → 3.1.8.RELEASE` (3 advisories CRITICAL dont GHSA-c9ph-gxww-7744) et `jackson 2.21.2 → 2.21.10` (16 advisories). `gradle.lockfile` régénéré (`dependencies --write-locks`) ; gates VERTS (`compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi`, ABI inchangée, aucun ajustement d'API Thymeleaf 3.1). Aucun test local, ni tag, ni publication, ni bump de version (release `dashboard-plugin 0.0.11` + train MEMPHIS à venir). Surface consommateur modifiée : oui (versions POM) → candidat release. Rapport `.agents/sessions/235-gbl-030-cve-bump-thymeleaf-jackson.adoc`.

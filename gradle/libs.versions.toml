@@ -2,13 +2,13 @@
 dashboard = "0.0.10"
 plugin-publish = "2.2.1"
 kotlin = "2.5.0"
-jackson = "2.21.2"
+jackson = "2.21.10"
 junit = "5.10.1"
 junit-platform = "1.14.3"
 slf4j = "2.0.17"
 logback = "1.5.32"
 assertj = "3.27.7"
-thymeleaf = "3.0.14.RELEASE"
+thymeleaf = "3.1.8.RELEASE"
 cucumber = "7.34.3"
 
 [plugins]

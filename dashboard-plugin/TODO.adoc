@@ -25,3 +25,5 @@
 * [x] Adoption conventions `0.0.57` + settings plugin `build.workspace` (CNV-21-5) — ✅ S-231.
 
 * [x] Adoption convention `quality` (explicit API, ABI, locking) (CNV-21-4) — ✅ S-232.
+
+* [x] GBL-030 remédiation CVE : Thymeleaf `3.1.8.RELEASE` + Jackson `2.21.10` — ✅ S-235 (release 0.0.11 + train à venir).

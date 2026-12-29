@@ -179,3 +179,10 @@ depuis un BACKLOG de borough). Compilés ; totaux globaux au prochain run CI.
 
 * Aucun test modifié (release + alignement catalogue/consommateur).
 * Preuves : CI lint `52556186481`, cross-borough `52557588508`, guards train `52561023754`.
+
+== Session 235 — GBL-030 remédiation CVE
+
+* Aucun test modifié ni ajouté (bump de dépendances Thymeleaf 3.1.8.RELEASE / Jackson 2.21.10).
+* Vérifs locales (Local = Build, Tests = CI) : `compileKotlin`, `compileTestKotlin`,
+  `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS ; ABI inchangée.
+  `gradle.lockfile` régénéré (`dependencies --write-locks`).
