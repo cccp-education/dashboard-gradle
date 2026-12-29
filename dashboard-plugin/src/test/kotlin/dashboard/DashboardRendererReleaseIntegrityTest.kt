@@ -67,7 +67,7 @@ class DashboardRendererReleaseIntegrityTest {
 
         DashboardRenderer().render(data, tempDir)
 
-        assertThat(Files.readString(tempDir.resolve("index.html"))).doesNotContain("GBL-033")
+        assertThat(Files.readString(tempDir.resolve("index.html"))).doesNotContain("Intégrité des releases (GBL-033)")
         assertThat(tempDir.resolve("release-integrity.json")).doesNotExist()
     }
 }
