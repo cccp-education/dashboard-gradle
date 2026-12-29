@@ -35,3 +35,9 @@ Build **SUCCESSFUL** (`compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
 
 * Aucun test local, zéro secret, aucun bump/publication/tag.
 * Surface consommateur modifiée ? **non**.
+
+== CI manuelle
+
+* Workflow `lint.yml` (`workflow_dispatch`) déclenché sur `main` :
+  run `52463243528` — **success** (Lint ktlint, 52 s).
+* `https://github.com/cccp-education/dashboard-gradle/actions/runs/52463243528`
