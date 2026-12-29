@@ -14,6 +14,8 @@ public data class DashboardData(
     val distribution: DistributionSummary? = null,
     /** GBL-019 US-5 — deliverable smoke verdicts (`build/smoke/report.json`). */
     val smokes: List<SmokeSummary> = emptyList(),
+    /** GBL-033 — read-only release integrity aggregate (workspace-bom authority). */
+    val releaseIntegrity: ReleaseIntegritySummary? = null,
     val timestamp: String =
         java.time.Instant
             .now()
@@ -53,6 +55,37 @@ public data class SmokeSummary(
     val lockSha: String = "",
     val checkCount: Int = 0,
     val failedCount: Int = 0,
+)
+
+/**
+ * GBL-033 — read-only release integrity aggregate over the `workspace-bom`
+ * authority files (train lock, provenance lock, propagation, CVE scan, SBOMs,
+ * checksums). ALGER only displays the facts; it never decides or publishes.
+ */
+public data class ReleaseIntegritySummary(
+    val train: String = "",
+    val artifactCount: Int = 0,
+    val layerCounts: Map<String, Int> = emptyMap(),
+    val provenanceRefs: Int = 0,
+    val propagatedOk: Int = 0,
+    val propagatedTotal: Int = 0,
+    val sbomCount: Int = 0,
+    val checksumArtifacts: Int = 0,
+    val cveComponents: Int = 0,
+    val cveVulnerable: Int = 0,
+    val cveAdvisories: Int = 0,
+    val cveAllowlisted: Int = 0,
+    val cveBlocking: Int = 0,
+    /** `GREEN` (no check warning), `ATTENTION` (at least one warning). */
+    val verdict: String = "EMPTY",
+    val checks: List<ReleaseIntegrityCheck> = emptyList(),
+)
+
+/** One integrity check line displayed in the Panorama card. */
+public data class ReleaseIntegrityCheck(
+    val name: String = "",
+    val status: String = "ABSENT",
+    val detail: String = "",
 )
 
 public data class DistributionPublication(

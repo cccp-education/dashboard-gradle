@@ -124,6 +124,23 @@
                             </li>
                         </ul>
                     </div>
+                    <!-- GBL-033 — release integrity aggregate (optional). -->
+                    <div class="release-integrity mt-4" th:if="${page.releaseIntegrity != null}">
+                        <h3 class="h6">Intégrité des releases (GBL-033)</h3>
+                        <p class="small mb-2">
+                            <span class="badge"
+                                  th:classappend="${page.releaseIntegrity.verdict == 'GREEN' ? 'text-bg-success' : (page.releaseIntegrity.verdict == 'ATTENTION' ? 'text-bg-warning' : 'text-bg-secondary')}"
+                                  th:text="${page.releaseIntegrity.verdict}">GREEN</span>
+                            <span class="text-muted"
+                                  th:text="${'train ' + page.releaseIntegrity.train + ' · ' + page.releaseIntegrity.artifactCount + ' artefacts'}">train</span>
+                        </p>
+                        <ul class="list-unstyled small mb-0">
+                            <li th:each="check : ${page.releaseIntegrity.checks}">
+                                <span class="badge text-bg-light" th:text="${check.status}">PASS</span>
+                                <span th:text="${check.name + ' — ' + check.detail}">train lock</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>

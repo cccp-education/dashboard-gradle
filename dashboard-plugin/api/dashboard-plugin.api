@@ -34,6 +34,7 @@ public abstract class dashboard/DashboardExtension {
 	public abstract fun getServeHost ()Lorg/gradle/api/provider/Property;
 	public abstract fun getServePort ()Lorg/gradle/api/provider/Property;
 	public abstract fun getWorkspaceBacklog ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWorkspaceBomDir ()Lorg/gradle/api/provider/Property;
 }
 
 public final class dashboard/DashboardPlugin : org/gradle/api/Plugin {
@@ -130,10 +131,11 @@ public final class dashboard/model/DagNode {
 public final class dashboard/model/DashboardData {
 	public static final field Companion Ldashboard/model/DashboardData$Companion;
 	public static final field SCHEMA_VERSION Ljava/lang/String;
-	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ldashboard/model/ReleaseIntegritySummary;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ldashboard/model/ReleaseIntegritySummary;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
-	public final fun component10 ()Ljava/lang/String;
+	public final fun component10 ()Ldashboard/model/ReleaseIntegritySummary;
+	public final fun component11 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/util/List;
 	public final fun component3 ()Ljava/util/List;
 	public final fun component4 ()Ljava/util/List;
@@ -142,8 +144,8 @@ public final class dashboard/model/DashboardData {
 	public final fun component7 ()Ljava/util/List;
 	public final fun component8 ()Ldashboard/model/DistributionSummary;
 	public final fun component9 ()Ljava/util/List;
-	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ljava/lang/String;)Ldashboard/model/DashboardData;
-	public static synthetic fun copy$default (Ldashboard/model/DashboardData;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/model/DashboardData;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ldashboard/model/ReleaseIntegritySummary;Ljava/lang/String;)Ldashboard/model/DashboardData;
+	public static synthetic fun copy$default (Ldashboard/model/DashboardData;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ldashboard/model/ProgressSummary;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ldashboard/model/ReleaseIntegritySummary;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/model/DashboardData;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBoroughs ()Ljava/util/List;
 	public final fun getCriticalPath ()Ljava/util/List;
@@ -151,6 +153,7 @@ public final class dashboard/model/DashboardData {
 	public final fun getDistribution ()Ldashboard/model/DistributionSummary;
 	public final fun getEpics ()Ljava/util/List;
 	public final fun getProgress ()Ldashboard/model/ProgressSummary;
+	public final fun getReleaseIntegrity ()Ldashboard/model/ReleaseIntegritySummary;
 	public final fun getSchemaVersion ()Ljava/lang/String;
 	public final fun getSessions ()Ljava/util/List;
 	public final fun getSmokes ()Ljava/util/List;
@@ -276,6 +279,69 @@ public final class dashboard/model/ProgressSummary {
 	public final fun getPercent ()I
 	public final fun getTotalEpics ()I
 	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/ReleaseIntegrityCheck {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldashboard/model/ReleaseIntegrityCheck;
+	public static synthetic fun copy$default (Ldashboard/model/ReleaseIntegrityCheck;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldashboard/model/ReleaseIntegrityCheck;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getStatus ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dashboard/model/ReleaseIntegrityReader {
+	public static final field INSTANCE Ldashboard/model/ReleaseIntegrityReader;
+	public final fun read (Ljava/util/Collection;)Ldashboard/model/ReleaseIntegritySummary;
+}
+
+public final class dashboard/model/ReleaseIntegritySummary {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;ILjava/util/Map;IIIIIIIIIILjava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/util/Map;IIIIIIIIIILjava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()I
+	public final fun component11 ()I
+	public final fun component12 ()I
+	public final fun component13 ()I
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (Ljava/lang/String;ILjava/util/Map;IIIIIIIIIILjava/lang/String;Ljava/util/List;)Ldashboard/model/ReleaseIntegritySummary;
+	public static synthetic fun copy$default (Ldashboard/model/ReleaseIntegritySummary;Ljava/lang/String;ILjava/util/Map;IIIIIIIIIILjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldashboard/model/ReleaseIntegritySummary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifactCount ()I
+	public final fun getChecks ()Ljava/util/List;
+	public final fun getChecksumArtifacts ()I
+	public final fun getCveAdvisories ()I
+	public final fun getCveAllowlisted ()I
+	public final fun getCveBlocking ()I
+	public final fun getCveComponents ()I
+	public final fun getCveVulnerable ()I
+	public final fun getLayerCounts ()Ljava/util/Map;
+	public final fun getPropagatedOk ()I
+	public final fun getPropagatedTotal ()I
+	public final fun getProvenanceRefs ()I
+	public final fun getSbomCount ()I
+	public final fun getTrain ()Ljava/lang/String;
+	public final fun getVerdict ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -515,10 +581,11 @@ public final class dashboard/render/DagNodeView {
 }
 
 public final class dashboard/render/DashboardPage {
-	public fun <init> (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;)V
-	public synthetic fun <init> (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ldashboard/model/ReleaseIntegritySummary;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ldashboard/model/ReleaseIntegritySummary;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ldashboard/model/ReleaseIntegritySummary;
 	public final fun component2 ()Ldashboard/render/DashboardStats;
 	public final fun component3 ()Ldashboard/model/ProgressSummary;
 	public final fun component4 ()I
@@ -527,14 +594,15 @@ public final class dashboard/render/DashboardPage {
 	public final fun component7 ()Ljava/util/List;
 	public final fun component8 ()Ljava/util/List;
 	public final fun component9 ()Ldashboard/model/DistributionSummary;
-	public final fun copy (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;)Ldashboard/render/DashboardPage;
-	public static synthetic fun copy$default (Ldashboard/render/DashboardPage;Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;ILjava/lang/Object;)Ldashboard/render/DashboardPage;
+	public final fun copy (Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ldashboard/model/ReleaseIntegritySummary;)Ldashboard/render/DashboardPage;
+	public static synthetic fun copy$default (Ldashboard/render/DashboardPage;Ljava/lang/String;Ldashboard/render/DashboardStats;Ldashboard/model/ProgressSummary;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ldashboard/model/DistributionSummary;Ljava/util/List;Ldashboard/model/ReleaseIntegritySummary;ILjava/lang/Object;)Ldashboard/render/DashboardPage;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBoroughBars ()Ljava/util/List;
 	public final fun getDagLevels ()Ljava/util/List;
 	public final fun getDistribution ()Ldashboard/model/DistributionSummary;
 	public final fun getMilestones ()Ljava/util/List;
 	public final fun getProgress ()Ldashboard/model/ProgressSummary;
+	public final fun getReleaseIntegrity ()Ldashboard/model/ReleaseIntegritySummary;
 	public final fun getRings ()Ljava/util/List;
 	public final fun getSessionCount ()I
 	public final fun getSmokeFailCount ()I
@@ -652,6 +720,7 @@ public abstract class dashboard/tasks/CrawlDashboardTask : org/gradle/api/Defaul
 	public abstract fun getDistributionAnalyticsFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getGovernanceFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getProjectDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getReleaseIntegrityFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getRootDir ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getSmokeFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getWorkspaceBacklogPath ()Lorg/gradle/api/provider/Property;

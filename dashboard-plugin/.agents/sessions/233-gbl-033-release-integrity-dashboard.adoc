@@ -1,0 +1,52 @@
+= Session 233 — GBL-033 : tableau de bord d'intégrité des releases (ALGER)
+:session: 233
+:date: 2026-12-29
+:borough: ALGER — dashboard-gradle (N3)
+:type: feature + dogfooding (read-only aggregate)
+
+== Livré
+
+* `dashboard.model.ReleaseIntegritySummary` + `ReleaseIntegrityCheck` (statuts
+  `PASS`/`WARN`/`ABSENT`, verdict `GREEN`/`ATTENTION`/`EMPTY`) ;
+  `DashboardData.releaseIntegrity` (nullable, rétrocompatible).
+* `ReleaseIntegrityReader` (objet pur tolérant YAML/JSON) : agrège
+  `release/release.lock.yml`, `sources.lock.yml`,
+  `build/workspace/propagation.json`, `build/workspace/cve.json`,
+  `build/workspace/checksums-local.yml`, `build/workspace/sbom/*.cdx.json`.
+  Fichier optionnel absent ⇒ `ABSENT` ; aucun train lock ⇒ `null` (pas de carte).
+* `CrawlDashboardTask.releaseIntegrityFiles` (`@InputFiles`) + wiring
+  `DashboardPlugin` (auto-découverte `<configPath>/public/workspace-bom`,
+  surcharge optionnelle `dashboard.workspaceBomDir`).
+* `DashboardRenderer` : carte Panorama « Intégrité des releases (GBL-033) »
+  (`dashboard.thyme`) + fichier `release-integrity.json` dans le site généré et
+  `jbake/assets/js/`.
+* `DashboardPage.releaseIntegrity` ; `api/dashboard-plugin.api` régénéré.
+
+== Dogfooding réel (Local = Build, lecture seule)
+
+`./gradlew publishToMavenLocal` (plugin) puis `./gradlew generateDashboard`
+(racine) : **42 boroughs, 599 EPICs, 477 sessions** ; release integrity
+**GREEN** — train `0.0.271`, 29 artefacts (N0=14, N1=4, N2=11), provenance
+29 refs, propagation 29/29 à 200, SBOM 29/29, checksums 3, CVE 104 composants /
+5 vulnérables / 34 advisories / 34 allowlistées / 0 bloquant.
+`build/dashboard/release-integrity.json` + carte présente dans `index.html`.
+
+== Vérifications locales
+
+* `compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi`
+  VERTS (ABI mis à jour `api/dashboard-plugin.api`).
+* 3 suites de tests ajoutées : `ReleaseIntegrityReaderTest` (4 cas),
+  `CrawlDashboardReleaseIntegrityTest` (2), `DashboardRendererReleaseIntegrityTest` (2).
+* Aucun `test`/`check` local ; CI manuelle `lint.yml`.
+
+== Surface consommateur
+
+* **Oui — additive** : nouvelle propriété DSL optionnelle
+  `workspaceBomDir`, nouveaux types publics `ReleaseIntegritySummary` /
+  `ReleaseIntegrityCheck`, nouveau champ pivot `releaseIntegrity`, fichier
+  `release-integrity.json`. Candidat release `dashboard-plugin` (non bumpée ni
+  publiée cette session, décision pilote) ; surface backward compatible.
+
+== Rapport
+
+* `.agents/sessions/233-gbl-033-release-integrity-dashboard.adoc`.

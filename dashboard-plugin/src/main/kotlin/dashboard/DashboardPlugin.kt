@@ -59,6 +59,36 @@ public class DashboardPlugin : Plugin<Project> {
                         }
                     },
                 )
+                // GBL-033 — workspace-bom release integrity authority files.
+                task.releaseIntegrityFiles.from(
+                    project.provider {
+                        val explicit =
+                            extension.workspaceBomDir
+                                .get()
+                                .takeIf { it.isNotBlank() }
+                                ?.let { path ->
+                                    project.layout.projectDirectory
+                                        .dir(path)
+                                        .asFile
+                                }
+                        val bomDir =
+                            explicit
+                                ?: project.layout.projectDirectory
+                                    .dir(extension.configPath.get())
+                                    .dir("public/workspace-bom")
+                                    .asFile
+                        project.fileTree(bomDir) { tree ->
+                            tree.include(
+                                "release/release.lock.yml",
+                                "sources.lock.yml",
+                                "build/workspace/cve.json",
+                                "build/workspace/propagation.json",
+                                "build/workspace/checksums-local.yml",
+                                "build/workspace/sbom/*.cdx.json",
+                            )
+                        }
+                    },
+                )
                 task.dataFile.set(
                     extension.dataDir.map { path ->
                         project.layout.projectDirectory

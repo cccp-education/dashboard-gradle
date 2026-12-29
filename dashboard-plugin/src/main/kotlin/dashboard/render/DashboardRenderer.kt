@@ -50,6 +50,9 @@ public class DashboardRenderer {
         writeJbakeSite(data, outputDir, panoramaHtml, boroughPages)
 
         mapper.writeValue(outputDir.resolve("dashboard-data.json").toFile(), data)
+        data.releaseIntegrity?.let { integrity ->
+            mapper.writeValue(outputDir.resolve("release-integrity.json").toFile(), integrity)
+        }
     }
 
     /**
@@ -100,6 +103,7 @@ public class DashboardRenderer {
             dagLevels = structureLevels(data),
             distribution = data.distribution,
             smokes = data.smokes.sortedWith(compareBy({ it.verdict != "PASS" }, { it.plugin }, { it.artifact })),
+            releaseIntegrity = data.releaseIntegrity,
         )
     }
 
@@ -209,6 +213,9 @@ public class DashboardRenderer {
         copyStaticAsset(VENDOR_BOOTSTRAP, jbakeDir.resolve("assets/css/bootstrap.min.css"))
         Files.createDirectories(jbakeDir.resolve("assets/js"))
         Files.writeString(jbakeDir.resolve("assets/js/dashboard-data.json"), mapper.writeValueAsString(data))
+        data.releaseIntegrity?.let { integrity ->
+            mapper.writeValue(jbakeDir.resolve("assets/js/release-integrity.json").toFile(), integrity)
+        }
     }
 
     private fun toJbakeAssets(html: String): String =

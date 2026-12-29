@@ -170,3 +170,7 @@ Vérifs locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
 bump/publication/tag. Surface consommateur modifiée ? **non**. Rapport
 `.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.
 * CI manuelle : workflow `lint.yml` run `52468981490` **VERT** (Lint ktlint, 49 s).
+
+== Session 233 — GBL-033 : tableau de bord d'intégrité des releases (2026-12-29)
+
+`ReleaseIntegrityReader` agrège l'autorité workspace-bom (train lock, provenance, propagation, CVE, SBOM, checksums) → `ReleaseIntegritySummary` dans le pivot + `release-integrity.json` rendu + carte Panorama « Intégrité des releases (GBL-033) » ; wiring `workspaceBomDir`/`releaseIntegrityFiles` ; dogfooding réel **GREEN** (train 0.0.271, 29 artefacts, 29/29 propagation, 29 SBOM, 104 composants / 5 vulnérables / 34 advisories / 0 bloquant) ; 8 tests ajoutés ; gates statiques VERTS ; surface consommateur additive (candidat release). Rapport `.agents/sessions/233-gbl-033-release-integrity-dashboard.adoc`.

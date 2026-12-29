@@ -1,0 +1,44 @@
+= Cadrage GBL-033 — Tableau de bord d'intégrité des releases (ALGER)
+:session: 233
+:date: 2026-12-29
+:borough: ALGER — dashboard-gradle (N3)
+:statut: 🟡 CADRÉ → exécution session 233
+
+== Mission
+
+Rendre l'intégrité de release **visible** dans ALGER : agréger les preuves
+produites par l'autorité `workspace-bom` (GBL-026→032) et produire
+`release-integrity.json` + une carte dans le Panorama. ALGER reste
+**read-only** : il lit les faits, ne décide ni ne publie.
+
+== Sources agrégées (workspace-bom)
+
+* `release/release.lock.yml` — train, artefacts, couches, tags/refs (committé).
+* `sources.lock.yml` — refs de provenance pinnées (committé).
+* `build/workspace/propagation.json` — statuts HTTP 200 par artefact (optionnel).
+* `build/workspace/cve.json` — composants, vulnérables, advisories, allowlist (optionnel).
+* `build/workspace/checksums-local.yml` — artefacts checksummés (optionnel).
+* `build/workspace/sbom/*.cdx.json` — SBOM CycloneDX (optionnel).
+
+Un fichier absent est signalé `ABSENT` (jamais d'échec du crawl) ; le train
+`release.lock.yml` absent ⇒ pas de carte (backward compatible).
+
+== Décisions
+
+* Domaine pur `dashboard.model.ReleaseIntegritySummary` +
+  `ReleaseIntegrityCheck` (statuts `PASS`/`WARN`/`ABSENT`) +
+  `ReleaseIntegrityReader` (YAML/JSON tolérant, agrégation déterministe).
+* `CrawlDashboardTask` : nouvelle collection d'entrées
+  `releaseIntegrityFiles` (auto-découverte depuis `<configPath>/public/workspace-bom`,
+  surcharge `dashboard.workspaceBomDir`).
+* `DashboardData.releaseIntegrity` (nullable) dans le pivot ;
+  `DashboardRenderer` écrit `release-integrity.json` dans le site et
+  `jbake/assets/js/` ; carte Panorama « Intégrité des releases (GBL-033) ».
+* Verdict : `EMPTY` (pas de lock), `GREEN` (aucun `WARN`), `ATTENTION` (au moins
+  un `WARN` : propagation partielle, SBOM incomplet, CVE bloquante).
+
+== Gates (Local = Build)
+
+`compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`,
+`checkKotlinAbi` VERTS ; tests unitaires ajoutés (Reader, Crawl, Renderer) ;
+CI manuelle `lint.yml`. Aucun bump/publication/tag ; surface consommateur **non**.

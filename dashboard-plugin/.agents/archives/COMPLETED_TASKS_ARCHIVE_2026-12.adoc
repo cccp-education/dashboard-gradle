@@ -21,3 +21,9 @@
 * 113 diagnostics explicit-API corrigés (24 fichiers main) + 2 warnings de test ; `api/dashboard-plugin.api` + lockfiles générés.
 * Compiles + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS ; aucun bump/publication/tag ; surface consommateur ? non.
 * Rapport `dashboard-plugin/.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.
+
+== Session 233 (2026-12-29) — GBL-033 tableau de bord d'intégrité des releases
+
+* `ReleaseIntegrityReader` + `ReleaseIntegritySummary`/`ReleaseIntegrityCheck` + wiring crawl/render/template.
+* `release-integrity.json` + carte Panorama ; dogfooding réel GREEN (train 0.0.271).
+* Rapport `.agents/sessions/233-gbl-033-release-integrity-dashboard.adoc`.

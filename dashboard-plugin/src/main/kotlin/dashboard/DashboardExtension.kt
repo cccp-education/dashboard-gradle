@@ -44,6 +44,15 @@ public abstract class DashboardExtension {
     @get:Optional
     public abstract val distributionAnalytics: Property<String>
 
+    /**
+     * GBL-033 — optional path to the workspace-bom authority directory (train
+     * lock, provenance lock and release-integrity evidence files). Blank =>
+     * `<configPath>/public/workspace-bom`.
+     */
+    @get:Input
+    @get:Optional
+    public abstract val workspaceBomDir: Property<String>
+
     @get:Input
     public abstract val serveHost: Property<String>
 
@@ -62,5 +71,6 @@ public abstract class DashboardExtension {
         workspaceBacklog.convention("")
         criticalPath.convention(emptyList())
         distributionAnalytics.convention("")
+        workspaceBomDir.convention("")
     }
 }

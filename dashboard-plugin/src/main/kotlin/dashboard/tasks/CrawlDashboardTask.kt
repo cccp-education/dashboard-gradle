@@ -5,6 +5,7 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import dashboard.CriticalPathRing
 import dashboard.IndexCrawler
 import dashboard.model.DistributionSummary
+import dashboard.model.ReleaseIntegrityReader
 import dashboard.model.SmokeReportReader
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
@@ -67,6 +68,15 @@ public abstract class CrawlDashboardTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     public abstract val smokeFiles: ConfigurableFileCollection
 
+    /**
+     * GBL-033 — workspace-bom release integrity evidence files (train lock,
+     * provenance lock, optional propagation/CVE/checksum/SBOM). Empty tree
+     * simply omits the release integrity card.
+     */
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    public abstract val releaseIntegrityFiles: ConfigurableFileCollection
+
     @get:OutputFile
     public abstract val dataFile: RegularFileProperty
 
@@ -110,6 +120,7 @@ public abstract class CrawlDashboardTask : DefaultTask() {
                     }
                 }.distinctBy { "${it.plugin}|${it.artifact}" }
                 .sortedWith(compareBy({ it.verdict != "PASS" }, { it.plugin }, { it.artifact }))
+        val releaseIntegrity = ReleaseIntegrityReader.read(releaseIntegrityFiles.files)
         val startedAt = System.nanoTime()
         val data =
             IndexCrawler()
@@ -118,6 +129,7 @@ public abstract class CrawlDashboardTask : DefaultTask() {
                     criticalPath = criticalPath.getOrElse(emptyList()),
                     distribution = distribution,
                     smokes = smokes,
+                    releaseIntegrity = releaseIntegrity,
                 )
         val elapsedMs = (System.nanoTime() - startedAt) / 1_000_000
 
@@ -128,7 +140,8 @@ public abstract class CrawlDashboardTask : DefaultTask() {
             "Dashboard data written to $output (${data.boroughs.size} boroughs, ${data.epics.size} epics, " +
                 "${data.sessions.size} sessions, ${data.progress.percent}% / " +
                 "${data.progress.donePoints}/${data.progress.totalPoints} pts, " +
-                "${data.smokes.size} smoke report(s)) in ${elapsedMs}ms",
+                "${data.smokes.size} smoke report(s), " +
+                "release integrity ${data.releaseIntegrity?.verdict ?: "ABSENT"}) in ${elapsedMs}ms",
         )
     }
 

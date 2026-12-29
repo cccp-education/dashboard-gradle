@@ -1,43 +1,35 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 232 terminée → 233
-:session: 233
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 233 terminée → 234
+:session: 234
 :date: 2026-12-29
-:etat: ✅ S-232 — CNV-21-4 convention `quality` (explicit API, ABI, locking)
-:epic_actif: aucun (CNV-21-4 livré)
-:epic_suivant: DSH-BOUNDARY-5 (Brooklin Flow) ou DSH-8 (ALGER résiduel)
+:etat: ✅ S-233 — GBL-033 tableau de bord d'intégrité des releases
+:epic_actif: GBL-033 ✅ (RELEASE INTEGRITY 7/7)
+:epic_suivant: DSH-8 (ALGER résiduel) ou release `dashboard-plugin` (candidat)
 
-== Session 232 terminée — CNV-21-4
+== Session 233 terminée — GBL-033
 
-* `dashboard-plugin/build.gradle.kts` : `id("education.cccp.build.quality")`
-  (0.0.57 — `allWarningsAsErrors`, `-Xexplicit-api=strict` sur
-  `compileKotlin`, `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
-* API publique explicite : 113 diagnostics corrigés dans les 24 fichiers
-  `src/main/kotlin/dashboard/**/*.kt` (108 visibilités `public`, 5 types
-  explicites) ; 2 warnings de test (`tasks.create` déprécié →
-  `tasks.register().get()`).
-* Générés : `api/dashboard-plugin.api`, `gradle.lockfile` (240 l.),
-  `settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
-* Vérifs locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
-  `validatePlugins`, `checkKotlinAbi` VERTS. Aucun test local, aucun
-  bump/publication/tag.
-* Surface consommateur modifiée ? **non**.
-* Rapport `.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.
+* `ReleaseIntegrityReader` agrège l'autorité workspace-bom (`release.lock.yml`,
+  `sources.lock.yml`, `propagation.json`, `cve.json`, `checksums-local.yml`,
+  `sbom/*.cdx.json`) → `ReleaseIntegritySummary` (verdict `GREEN`/`ATTENTION`/`EMPTY`).
+* `CrawlDashboardTask.releaseIntegrityFiles` + `workspaceBomDir` (défaut
+  `<configPath>/public/workspace-bom`) ; `DashboardData.releaseIntegrity`.
+* `DashboardRenderer` : carte Panorama « Intégrité des releases (GBL-033) » +
+  `release-integrity.json` (site + `jbake/assets/js/`).
+* Dogfooding réel : **GREEN** (train `0.0.271`, 29 artefacts, 29/29 propagation,
+  29 SBOM, CVE 104 / 5 / 34 / 34 allowlistées / 0 bloquant).
+* 8 tests ajoutés ; `compileKotlin compileTestKotlin ktlintCheck validatePlugins
+  checkKotlinAbi` VERTS ; `api/dashboard-plugin.api` régénéré.
+* Surface consommateur **additive** (candidat release `dashboard-plugin`, non
+  bumpée/publiée cette session). Rapport `.agents/sessions/233-gbl-033-release-integrity-dashboard.adoc`.
 
 == Où on en est (acquis — ne pas refaire)
 
-* **CNV-21-5 ✅ (S-231)** : settings plugin `education.cccp.build.workspace`
-  0.0.57, catalogue `ws` `0.0.268`, plugins conventions sans version.
-* **CNV-21-4 ✅ (S-232)** : convention `quality` gelée appliquée.
-* **DSH-BOUNDARY-3 ✅ (S-225)** : `crawlDashboard`/`generateDashboard` typées
-  `@CacheableTask` ; pivot `build/dashboard-data/`, site `build/dashboard/`,
-  2e run UP-TO-DATE.
-* **DSH-BOUNDARY-4 ✅ (S-225)** : Panorama 3 zones (Vision A1→A4, Avancement,
-  Structure) + une fiche `borough-<slug>.html` par borough.
-* **GBL-019 US-5 ✅ (S-229)** : ingestion `build/smoke/report.json` →
-  carte « Smoke livrable ».
+* **CNV-21-5 ✅ (S-231)** : settings plugin `education.cccp.build.workspace` 0.0.57, catalogue 0.0.268, plugins conventions sans version.
+* **CNV-21-4 ✅ (S-232)** : `quality` figée (explicit API, warnings-as-errors, ABI, locking).
+* **DSH-BOUNDARY-3/4 ✅ (S-225)** : crawl/render typés incrémentaux, Panorama 3 zones, fiches borough.
+* **GBL-019 US-5 ✅ (S-229)** : ingestion `build/smoke/report.json`.
 * **GBL-002-3 ✅ (S-228)** : agrégat distribution `campaign-analytics.json`.
-* Publication : canal dual (`-Pchannel`, défaut `central`) ; dernière release
-  `dashboard-plugin 0.0.9` (Central + Portal). Racine pinnée `0.0.9`.
-* Local = Build, Tests = CI ; CI `Lint` (`workflow_dispatch`, `lint.yml`).
+* **GBL-033 ✅ (S-233)** : agrégat intégrité des releases.
+* Publication : canal dual (`-Pchannel`, défaut `central`) ; dernière release `dashboard-plugin 0.0.9`.
 
 == Commandes
 
@@ -49,16 +41,7 @@ gh workflow run lint.yml --repo cccp-education/dashboard-gradle --field note="va
 
 == Règles dures
 
-* Thymeleaf **uniquement** pour ALGER ; le prototype reste hors rendu/JAR.
+* Thymeleaf **uniquement** pour ALGER.
 * Local = Build, Tests = CI (aucun `test`/`check`/`build` local).
 * Canal = propriété du build, jamais une branche ; un tag = un commit.
-* Le DAG interactif reste hors d'ALGER ; Brooklin Flow lit les pivots JSON.
-* Convention `quality` : aucune réintroduction de knob par build ; le dump
-  ABI `api/dashboard-plugin.api` est committé et validé en CI.
-
-== Références
-
-* Rapport `.agents/sessions/232-cnv-21-4-quality-adoption.adoc`.
-* `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` ;
-  `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc` ;
-  `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc` ; `BACKLOG.adoc`.
+* Convention `quality` : dump ABI `api/dashboard-plugin.api` committé et validé en CI.

@@ -3,6 +3,7 @@ package dashboard.render
 import dashboard.model.DistributionSummary
 import dashboard.model.EpicData
 import dashboard.model.ProgressSummary
+import dashboard.model.ReleaseIntegritySummary
 import dashboard.model.SessionActivity
 import dashboard.model.SmokeSummary
 import dashboard.timeline.Milestone
@@ -23,6 +24,8 @@ public data class DashboardPage(
     val distribution: DistributionSummary? = null,
     /** GBL-019 US-5 — deliverable smoke verdicts (PASS first). */
     val smokes: List<SmokeSummary> = emptyList(),
+    /** GBL-033 — release integrity aggregate (optional). */
+    val releaseIntegrity: ReleaseIntegritySummary? = null,
 ) {
     public val smokePassCount: Int get() = smokes.count { it.verdict == "PASS" }
 
