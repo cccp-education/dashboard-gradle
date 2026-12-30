@@ -1,0 +1,68 @@
+= Session 242 — Release/train LOCAL `dashboard-plugin 0.0.12` (aucune publication distante)
+:session: 242
+:date: 2026-12-30
+:borough: ALGER — dashboard-gradle
+:etat: ✅ TERMINÉE — candidat 0.0.12 publié en mavenLocal, train local prouvé
+
+== Mission
+
+GO pilote explicite : cycle release/train **local** du candidat
+`dashboard-plugin 0.0.12` via l'autorité `workspace-bom` (`0.0.279 → 0.0.280`).
+Interdit : Central/Portal/JitPack, `publishPlugins`, tags `v*`, `-Pchannel`,
+push d'état non publiable. Publication locale uniquement (`mavenLocal`).
+
+== Travaux (alignement local, non poussé)
+
+* `dashboard-plugin/settings.gradle.kts` : `catalogVersion = "0.0.280"`.
+* `gradle/libs.versions.toml` (racine) et `dashboard-plugin/gradle/libs.versions.toml` :
+  `dashboard = "0.0.12"`.
+* Locks rafraîchis (`dependencies --write-locks -PuseMavenLocal=true`) :
+  `settings-gradle.lockfile` (`workspace-catalog:0.0.280`) et `gradle.lockfile`
+  (`workspace-bom:0.0.280`).
+
+== Gates (Local = Build, aucune suite de tests)
+
+[source,bash]
+----
+./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi \
+  verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true \
+  -PuseMavenLocal=true --no-daemon --console=plain
+----
+
+**BUILD SUCCESSFUL** — `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+
+== Publication locale
+
+[source,bash]
+----
+CI=true ./gradlew publishToMavenLocal -Pversion=0.0.12 -PuseMavenLocal=true \
+  --no-daemon --console=plain
+----
+
+**BUILD SUCCESSFUL** — artefacts locaux `~/.m2/repository/education/cccp/dashboard-plugin/0.0.12/`
+(`.pom`, `.jar`, `.module`, sources, javadoc) + marker
+`education.cccp.dashboard:education.cccp.dashboard.gradle.plugin:0.0.12` ;
+aucun `.asc` (`CI=true`). POM sans import `workspace-bom` (plateforme `compileOnly`,
+inchangé depuis 0.0.11).
+
+== Train local global (workspace-bom S-484)
+
+* Autorité `workspace-bom 0.0.280` + candidats `dashboard-plugin 0.0.12` /
+  `dashboard-flow-plugin 0.0.2` : `WORKSPACE TRAIN OK (target=local): 0 published,
+  3 already local` ; `build/workspace/train-state.json` entrée `dashboard-plugin`
+  `education.cccp:dashboard-plugin:0.0.12` `already-local` ; reprise idempotente.
+
+== Périmètre Git / publication
+
+* Édits de version/lock **revertis après preuve** (rien de poussé ne référence
+  `0.0.280`/`0.0.12`) ; working tree propre hors documents de clôture.
+* Aucun tag, aucune publication distante, aucun test local, zéro secret.
+
+== Verdict
+
+* **Surface consommateur modifiée ? oui (additif : tâche `renderDashboard`)** →
+  candidat `dashboard-plugin 0.0.12` prêt en local.
+* Prochaine étape sur GO pilote : release/train distant (tag `v0.0.12` +
+  `workspace-bom 0.0.280`, Central + Portal).
+* Rapport MEMPHIS : `.agents/sessions/484-release-train-local-dashboard-plugin-dashboard-flow.adoc`
+  (workspace-bom).

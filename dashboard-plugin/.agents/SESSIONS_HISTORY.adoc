@@ -206,3 +206,9 @@ Titre:: `renderDashboard` (pivot pré-crawlé) + `ci/publish-pages.sh` + `.githu
 Preuves:: gates locales VERTS ; `lint.yml` `52848261179` success ; `publish-pages.yml` `52848266461` success + Pages `52848486250` success ; `Check · dashboard` (workspace-bom `52849736338`) success ; Pages HTTP 200
 Surface:: **oui (additif task `renderDashboard`)** → candidat release `0.0.12` ; aucun bump/publication/tag
 Rapport:: `.agents/sessions/241-0p-validation-pages-automation.adoc`
+
+== Session 242 — 2026-12-30 — Release/train LOCAL `dashboard-plugin 0.0.12`
+Titre:: cycle release/train local uniquement (mavenLocal) via workspace-bom `0.0.280` ; alignement local catalogues/locks `0.0.280` + `dashboard 0.0.12`
+Preuves:: gates VERTS (`verifyCentralPortalCentralized` OK) ; `publishToMavenLocal` `CI=true` OK (POM/JAR/module + marker, 0 `.asc`) ; train local `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local` (idempotent)
+Surface:: **oui (additif task `renderDashboard`)** → candidat `0.0.12` prêt localement ; édits version/lock revertis ; aucune publication distante, aucun tag
+Rapport:: `.agents/sessions/242-release-train-local-0.0.12.adoc`

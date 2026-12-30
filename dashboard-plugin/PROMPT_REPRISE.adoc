@@ -1,9 +1,28 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 241 terminée → 242
-:session: 242
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 242 terminée → 243
+:session: 243
 :date: 2026-12-30
-:etat: ✅ S-241 — Validation pilote 0P (GO) + `renderDashboard` + republication Pages automatisée ; gates locales + `lint.yml` + `publish-pages.yml` + `Check · dashboard` VERTS ; aucune publication distante.
+:etat: ✅ S-242 — Release/train LOCAL `dashboard-plugin 0.0.12` (mavenLocal + train MEMPHIS local `0.0.280`) ; gates vertes ; aucune publication distante, aucun tag.
 :epic_actif: DSH-8 P2 (sync git, filtres, mode sombre, page Santé)
-:epic_suivant: DSH-8 P2 (optionnel) ; candidat release `dashboard-plugin 0.0.12` (tâche `renderDashboard`) sur GO
+:epic_suivant: GO release/train distant `0.0.12` (tag `v0.0.12` + `workspace-bom 0.0.280` Central + Portal) ; DSH-8 P2 optionnel
+
+== Session 242 terminée — Release/train LOCAL `dashboard-plugin 0.0.12` (2026-12-30)
+
+* GO pilote explicite : cycle release/train **local uniquement** (mavenLocal),
+  aucune publication distante, aucun tag, aucun `-Pchannel`, aucun test local.
+* Alignement local (non poussé) : `catalogVersion = "0.0.280"`, tomls
+  racine/plugin `dashboard = "0.0.12"`, locks rafraîchis (BOM/catalog `0.0.280`).
+* Gates (`-PuseMavenLocal=true`) : `compileKotlin compileTestKotlin ktlintCheck
+  validatePlugins checkKotlinAbi verifyCentralPortalCentralized
+  -PverifyCentralPortalCentralized.enabled=true` VERTS
+  (`CENTRAL PORTAL CENTRALIZATION OK`).
+* `CI=true ./gradlew publishToMavenLocal -Pversion=0.0.12 -PuseMavenLocal=true`
+  → BUILD SUCCESSFUL ; artefacts + marker `dashboard 0.0.12` en `mavenLocal`, 0 `.asc`.
+* Train local global (workspace-bom S-484) : `WORKSPACE TRAIN OK (target=local):
+  0 published, 3 already local` (`dashboard-plugin` `already-local`, idempotent).
+* Édits version/lock revertis après preuve ; surface consommateur **oui (additif
+  `renderDashboard`)** → candidat `0.0.12` prêt localement ; prochaine décision =
+  GO release/train distant.
+* Rapport `.agents/sessions/242-release-train-local-0.0.12.adoc`.
 
 == Session 241 terminée — Validation 0P (GO) + Pages automatisées (2026-12-30)
 

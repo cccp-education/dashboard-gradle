@@ -1,6 +1,7 @@
 = BACKLOG — dashboard-gradle
 
-_Dernière mise à jour : 2026-12-30 (S-239 — **CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61** : settings plugin `0.0.57 → 0.0.61`, `nmcp.settings` local + `globalProps` + `nmcpSettings` retirés, lock `workspace-bom:0.0.278` (test), gates locales + `verifyCentralPortalCentralized` VERTS ; aucun bump/publication/tag ; surface consommateur non.)_
+_Dernière mise à jour : 2026-12-30 (S-242 — **release/train LOCAL `dashboard-plugin 0.0.12`** : alignement local catalogues/locks `0.0.280` + `dashboard = "0.0.12"` non poussé ; gates `compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi verifyCentralPortalCentralized` VERTS ; `publishToMavenLocal` `CI=true` `0.0.12` OK (marker `education.cccp.dashboard:0.0.12`, 0 `.asc`) ; train local MEMPHIS `0.0.280` `0 published, 3 already local` ; édits revertis après preuve ; aucune publication distante/tag/test local ; surface oui (additif `renderDashboard`) → candidat prêt localement.)_
+_Dernière mise à jour (antérieure) : 2026-12-30 (S-239 — **CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61** : settings plugin `0.0.57 → 0.0.61`, `nmcp.settings` local + `globalProps` + `nmcpSettings` retirés, lock `workspace-bom:0.0.278` (test), gates locales + `verifyCentralPortalCentralized` VERTS ; aucun bump/publication/tag ; surface consommateur non.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-238 — **GitHub Pages actif vérifié** sur `dashboard-gradle` et `dashboard-flow-gradle` : API `status=built` (branche `dashboard`, racine), **HTTP 200** sur `https://cccp.education/dashboard-gradle/` et `https://cccp.education/dashboard-flow-gradle/` ; contrainte admin levée ; aucun code/bump/publication.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-237 — **dashboard ALGER publié sur branche `dashboard`** (`e25c2dc`) : site local 42 boroughs / 605 epics / 27 % / GREEN ; GitHub Pages à activer manuellement (admin) ; branche `dashboard`, pas `gh-pages`.)_
 _Dernière mise à jour (antérieure) : 2026-12-29 (S-236 — **GBL-030 remédiation CVE ✅ TERMINÉE** : `dashboard-plugin 0.0.11` publié (tag `v0.0.11`, Central `977aad9e` + Portal, propagation 200) + train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`) ; alignement catalogue 0.0.274 / version 0.0.11.)_
@@ -256,3 +257,29 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
 * Aucun bump/publication/tag ; surface consommateur **oui (additif : tâche
   `renderDashboard`)** → candidat release `dashboard-plugin 0.0.12`.
 * Rapport `.agents/sessions/241-0p-validation-pages-automation.adoc`.
+
+== ✅ Release/train LOCAL `dashboard-plugin 0.0.12` — TERMINÉ (S-242, 2026-12-30)
+
+* GO pilote explicite : cycle release/train **local uniquement** (mavenLocal) via
+  l'autorité `workspace-bom` `0.0.279 → 0.0.280` ; aucune publication distante,
+  aucun tag, aucun `-Pchannel`, aucun test local.
+* Alignement local (non poussé) : `dashboard-plugin/settings.gradle.kts`
+  `catalogVersion = "0.0.280"`, `gradle/libs.versions.toml` (racine) et
+  `dashboard-plugin/gradle/libs.versions.toml` `dashboard = "0.0.12"`, locks
+  rafraîchis (`settings-gradle.lockfile` + `gradle.lockfile` → `0.0.280`).
+* Gates (`-PuseMavenLocal=true`) : `compileKotlin compileTestKotlin ktlintCheck
+  validatePlugins checkKotlinAbi verifyCentralPortalCentralized
+  -PverifyCentralPortalCentralized.enabled=true` VERTS
+  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* Publication locale : `CI=true ./gradlew publishToMavenLocal -Pversion=0.0.12
+  -PuseMavenLocal=true` → BUILD SUCCESSFUL ; POM/JAR/module + marker
+  `education.cccp.dashboard:0.0.12` en `mavenLocal`, 0 `.asc` ; POM sans import
+  `workspace-bom` (plateforme `compileOnly`, inchangé depuis 0.0.11).
+* Train local global (workspace-bom S-484) : `WORKSPACE TRAIN OK (target=local):
+  0 published, 3 already local` (`dashboard-plugin` `already-local`, idempotent).
+* Édits version/lock **revertis après preuve** (rien de poussé ne référence
+  `0.0.280`/`0.0.12`).
+* Surface consommateur modifiée ? **oui (additif : tâche `renderDashboard`)** →
+  candidat `dashboard-plugin 0.0.12` prêt localement ; prochaine décision pilote =
+  GO release/train distant (tag `v0.0.12` + `workspace-bom 0.0.280`).
+* Rapport `.agents/sessions/242-release-train-local-0.0.12.adoc`.

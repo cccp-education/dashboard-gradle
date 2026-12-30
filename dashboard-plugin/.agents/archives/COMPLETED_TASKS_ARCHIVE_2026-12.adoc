@@ -81,3 +81,8 @@
 * `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (push paths + dispatch) ; branche `dashboard` site-seul + `dashboard-data.json`.
 * CI : `lint.yml` success, `publish-pages.yml` success + Pages success, `Check · dashboard` success ; Pages HTTP 200 ; surface **oui (additif)** → candidat release, aucun bump/publication/tag.
 * Rapport `.agents/sessions/241-0p-validation-pages-automation.adoc`.
+
+== Session 242 (2026-12-30) — Release/train LOCAL dashboard-plugin 0.0.12
+
+* Cycle release/train local uniquement : alignement local catalogues/locks `0.0.280` + `dashboard = "0.0.12"`, gates VERTS (`verifyCentralPortalCentralized` OK), `publishToMavenLocal` `CI=true` OK (POM/JAR/module + marker, 0 `.asc`), train local `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local` (idempotent).
+* Édits version/lock revertis après preuve ; aucune publication distante, aucun tag, aucun test local ; surface **oui (additif renderDashboard)** → candidat `0.0.12` prêt localement. Rapport `.agents/sessions/242-release-train-local-0.0.12.adoc`.
