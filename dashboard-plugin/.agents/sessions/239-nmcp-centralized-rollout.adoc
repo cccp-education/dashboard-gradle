@@ -31,7 +31,7 @@ de manière centralisée.
 * `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true
   --no-daemon --console=plain` →
   `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed` (0 finding).
-* CI manuelle `lint.yml` : à déclencher.
+* CI manuelle `lint.yml` run `52778162718` (commit `4b1d0e4`) : ✅ success.
 
 == Surface consommateur
 
