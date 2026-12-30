@@ -1,0 +1,78 @@
+= Session 243 — DSH-8 P2 : filtres / recherche client (Panorama + fiches borough) — ALGER
+
+:session: 243
+:date: 2026-12-30
+:borough: ALGER — dashboard-gradle
+:etat: ✅ TERMINÉE — lot borné DSH-8 P2 livré, gates vertes, CI verte
+
+== Mission
+
+Avancer `dashboard-gradle` sur `DSH-8 P2` (sync git boroughs, filtres/recherche,
+mode sombre, page Santé). Lot borné retenu : **filtres / recherche tableau**
+(2 pts) — UI statique offline, sans toucher aux versions ni publier.
+
+== Livré (baby-step tests d'abord, puis implémentation)
+
+* **TDD** : `DashboardRendererTest` +2 tests (`render should copy the local
+  assets` étendu à `dashboard.js` ; `render should expose client side search and
+  filter controls` — contrôles Panorama/fiche + export JBake) ;
+  `RenderDashboardFunctionalTest` +1 assertion (`dashboard.js` rendu) ;
+  BDD `dashboard_generate.feature` +1 scénario (contrôles présents).
+* **Domaine rendu** : `DashboardRenderer` copie `static/dashboard.js` dans la
+  sortie et dans l'export JBake (`jbake/assets/js/dashboard.js`), réécrit
+  `src="dashboard.js"` → `src="js/dashboard.js"` dans le contenu JBake.
+* **Templates Thymeleaf** (Thymeleaf uniquement, zéro HTML concaténé) :
+  * Panorama : filtre borough (`#borough-filter`, `data-dashboard-filter="borough"`,
+    `data-borough-name`/`data-borough-project` sur les barres, message vide).
+  * Fiche borough : recherche EPIC (`#epic-filter`, `data-status` par ligne),
+    filtre statut (`#epic-status-filter`), compteur (`#epic-filter-count`),
+    message vide.
+  * Script local offline `dashboard.js` (aucun CDN, aucune dépendance).
+* **Asset JS** : `src/main/resources/static/dashboard.js` — filtrage pur DOM
+  (normalisation accents/casse, recherche Panorama nom/projet/DAG, recherche +
+  statut EPICs, bascule `hidden`, compteur).
+* **CSS** : styles `.filter-bar`/`.filter-count` + règle `[hidden]`.
+* **Pages automation** : `ci/publish-pages.sh` copie `dashboard.js` dans le
+  snapshot ; `.github/workflows/publish-pages.yml` vérifie `dashboard.js`.
+
+== Gates locales (Local = Build, aucun test local)
+
+[source,bash]
+----
+cd dashboard-plugin
+./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi \
+  --no-daemon --console=plain
+./gradlew verifyWorkspaceBomPin verifyCentralPortalCentralized \
+  -PverifyWorkspaceBomPin.enabled=true \
+  -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain
+./gradlew printSurface --no-daemon --console=plain   # build/surface.txt
+----
+
+* `compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi`
+  → **BUILD SUCCESSFUL** (2m01s).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279', 6 file(s) analyzed` ;
+  `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* `printSurface` → `diff -u surface.txt build/surface.txt` == 0 : **surface
+  consommateur inchangée** (aucune tâche/API/publication ajoutée ; seul le
+  rendu HTML/assets change). Candidat release `dashboard-plugin 0.0.12`
+  (depuis S-241/S-242) reste inchangé ; aucun bump, aucun tag, aucune
+  publication.
+
+== CI manuelle
+
+* Workflow adapté : `.github/workflows/lint.yml` seul workflow de validation
+  code (`ci/run.sh fast` = `ktlintCheck` ; pas de `test.yml`).
+* `gh workflow run lint.yml --repo cccp-education/dashboard-gradle --field
+  note="DSH-8 P2 search/filter validation"` → run **`52856089020`**
+  **success** (job `Lint (ktlint)`, 1m04s) sur commit `0fb5add`.
+* `publish-pages.yml` (déclenché par paths sur le push) → run **`52856084660`**
+  **success** (job `Publish dashboard branch`) — branche `dashboard` republiée
+  avec `dashboard.js`.
+
+== Restes DSH-8 P2
+
+* Mode sombre (2 pts) — bascule thème CSS + persistance locale, offline.
+* Page « Santé du workspace » (builds qui cassent, versions) — modèle/reader
+  Kotlin + page Thymeleaf + tests.
+* Sync git des boroughs (clone/pull) (3 pts) — hors périmètre session bornée
+  (process externe, prudence).

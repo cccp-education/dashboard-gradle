@@ -1,138 +1,64 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 242 terminée → 243
-:session: 243
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 243 terminée → 244
+:session: 244
 :date: 2026-12-30
-:etat: ✅ S-242 — Release/train LOCAL `dashboard-plugin 0.0.12` (mavenLocal + train MEMPHIS local `0.0.280`) ; gates vertes ; aucune publication distante, aucun tag.
-:epic_actif: DSH-8 P2 (sync git, filtres, mode sombre, page Santé)
-:epic_suivant: GO release/train distant `0.0.12` (tag `v0.0.12` + `workspace-bom 0.0.280` Central + Portal) ; DSH-8 P2 optionnel
+:etat: ✅ S-243 — DSH-8 P2 filtres/recherche client livrés (Panorama + fiches) ; gates vertes ; surface inchangée ; CI `lint.yml` `52856089020` success + `publish-pages.yml` `52856084660` success.
+:epic_actif: DSH-8 P2 (reste mode sombre, page Santé, sync git boroughs)
+:epic_suivant: GO release/train distant `0.0.12` (tag `v0.0.12` + `workspace-bom 0.0.280`) OU DSH-8 P2 restant (mode sombre / page Santé)
+
+== Session 243 terminée — DSH-8 P2 filtres / recherche (2026-12-30)
+
+* Lot borné : **filtres / recherche** (2 pts), UI statique offline.
+* `DashboardRenderer` copie `dashboard.js` (sortie + export JBake, chemins
+  réécrits `js/dashboard.js`) ; templates Thymeleaf Panorama + fiche borough
+  (filtre borough, recherche EPIC + filtre statut + compteur + états vides) ;
+  JS vanilla local `src/main/resources/static/dashboard.js` ; CSS `.filter-bar`.
+* `ci/publish-pages.sh` + `publish-pages.yml` copient/vérifient `dashboard.js`.
+* Tests d'abord : `DashboardRendererTest` +2, `RenderDashboardFunctionalTest`
+  +1 assertion, BDD `dashboard_generate.feature` +1 scénario (compilés, CI).
+* Gates locales : `compileKotlin compileTestKotlin ktlintCheck validatePlugins
+  checkKotlinAbi` VERTS ; `verifyWorkspaceBomPin` OK `0.0.279` ;
+  `verifyCentralPortalCentralized` OK ; `printSurface` == `surface.txt`
+  (**surface consommateur non modifiée**). Aucun bump/tag/publication.
+* CI : `lint.yml` run `52856089020` **success** (commit `0fb5add`) ;
+  `publish-pages.yml` run `52856084660` **success**.
+* Rapport `.agents/sessions/243-dsh-8-p2-filtres-recherche.adoc`.
 
 == Session 242 terminée — Release/train LOCAL `dashboard-plugin 0.0.12` (2026-12-30)
 
-* GO pilote explicite : cycle release/train **local uniquement** (mavenLocal),
-  aucune publication distante, aucun tag, aucun `-Pchannel`, aucun test local.
-* Alignement local (non poussé) : `catalogVersion = "0.0.280"`, tomls
-  racine/plugin `dashboard = "0.0.12"`, locks rafraîchis (BOM/catalog `0.0.280`).
-* Gates (`-PuseMavenLocal=true`) : `compileKotlin compileTestKotlin ktlintCheck
-  validatePlugins checkKotlinAbi verifyCentralPortalCentralized
-  -PverifyCentralPortalCentralized.enabled=true` VERTS
-  (`CENTRAL PORTAL CENTRALIZATION OK`).
-* `CI=true ./gradlew publishToMavenLocal -Pversion=0.0.12 -PuseMavenLocal=true`
-  → BUILD SUCCESSFUL ; artefacts + marker `dashboard 0.0.12` en `mavenLocal`, 0 `.asc`.
-* Train local global (workspace-bom S-484) : `WORKSPACE TRAIN OK (target=local):
-  0 published, 3 already local` (`dashboard-plugin` `already-local`, idempotent).
-* Édits version/lock revertis après preuve ; surface consommateur **oui (additif
-  `renderDashboard`)** → candidat `0.0.12` prêt localement ; prochaine décision =
-  GO release/train distant.
+* Cycle release/train **local uniquement** (mavenLocal) : alignement local
+  catalogues/locks `0.0.280` + `dashboard = "0.0.12"`, gates VERTS, publication
+  locale OK (marker `education.cccp.dashboard:0.0.12`, 0 `.asc`), train local
+  MEMPHIS `0.0.280` idempotent. Édits version/lock **revertis après preuve**.
+* Aucune publication distante, aucun tag, aucun `-Pchannel`, aucun test local.
+* Surface consommateur **oui (additif : tâche `renderDashboard`)** → candidat
+  `dashboard-plugin 0.0.12` prêt localement ; GO distant à décider.
 * Rapport `.agents/sessions/242-release-train-local-0.0.12.adoc`.
 
-== Session 241 terminée — Validation 0P (GO) + Pages automatisées (2026-12-30)
+== Acquis (ne pas refaire)
 
-* **DSH-BOUNDARY-0P validé** par le pilote (GO 2026-12-30) ; gate levée.
-* Tâche `renderDashboard` (`-Pdashboard.dataFile=<pivot>`) : rend le site depuis
-  un `dashboard-data.json` pré-crawlé sans crawler le workspace ; ABI inchangée ;
-  test `RenderDashboardFunctionalTest`.
-* `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (`push` filtré
-  par paths + dispatch) : branche orphan `dashboard` site-seul + `dashboard-data.json`
-  + `release-integrity.json` + `.nojekyll`.
-* CI : `lint.yml` `52848261179` success ; `publish-pages.yml` `52848266461`
-  success ; Pages `52848486250` success ; `Check · dashboard` (workspace-bom
-  `52849736338`) success ; `https://cccp.education/dashboard-gradle/` HTTP 200.
-* Surface consommateur modifiée ? **oui (additif : tâche `renderDashboard`)** →
-  candidat release `dashboard-plugin 0.0.12`.
-* Rapport `.agents/sessions/241-0p-validation-pages-automation.adoc`.
-
-== Session 240 terminée — PINS-BOM-5 (2026-12-30)
-
-* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates`,
-  locks rafraîchis ; `verifyWorkspaceBomPin` OK ; aucun bump/publication.
-* Rapport `.agents/sessions/240-pins-bom-5-rollout.adoc`.
-
-== Session 239 terminée — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
-
-* `settings.gradle.kts` : `id("com.gradleup.nmcp.settings").version("1.5.0")` retiré,
-  blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin
-  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
-  inchangé (catalogue `0.0.274`).
-* Lock : `dependencies --write-locks` → `workspace-bom:0.0.278` sur
-  `testCompileClasspath`/`testRuntimeClasspath` (alignements test jackson `2.22.4`).
-* Gates locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
-  `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized`
-  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS.
-* Aucun bump/publication/tag ; surface consommateur **non**.
-* Rapport `.agents/sessions/239-nmcp-centralized-rollout.adoc`.
-
-== Session 238 terminée — vérification GitHub Pages (aucun code)
-
-* API Pages `dashboard-gradle` : `status=built`, `source.branch=dashboard`, `path=/`,
-  URL `https://cccp.education/dashboard-gradle/` ; certificat approuvé.
-* API Pages `dashboard-flow-gradle` : `status=built`, même source, URL
-  `https://cccp.education/dashboard-flow-gradle/`.
-* HTTP 200 prouvé sur les 2 URLs ; la contrainte « activation admin » est levée.
-* Aucun code, aucun bump, aucune publication ; surface consommateur ? **non**.
-* Rapport `.agents/sessions/238-pages-verification-http-200.adoc`.
-
-== Session 237 — publication branche `dashboard` (acquis)
-
-* Site généré depuis le code local (`dashboard-plugin` HEAD en mavenLocal) : 42 boroughs / 605 epics / 482 sessions / 27 % / release integrity GREEN.
-* Branche orphan **`dashboard`** poussée (`e25c2dc`) : `index.html`, `styles.css`, `vendor/`, 42 `borough-*.html` ; raw HTTP 200.
-* GitHub Pages non activé par API (token sans admin) → Settings → Pages → branch `dashboard` / root.
-* Rapport `.agents/sessions/237-publication-branche-dashboard.adoc`.
-
-== Session 236 — release 0.0.11 + train 0.0.274 (acquis, 2026-12-29)
-
-* Tag `v0.0.11` sur `edc24e0` ; Central bundle `977aad9e-2461-41c5-8516-d13598c1296a`
-  (AUTOMATIC) + Portal `publishPlugins` ; propagation 200.
-* Train MEMPHIS `0.0.274` (session 468) : `workspaceBump` `708dfc9`, tag
-  `v0.0.274`, Central BOM+catalogue `4d12e4b9-530f-4089-b590-821828c8d18a`,
-  lock `5fc45df`, gardes vertes.
-* Alignement : settings `catalogVersion 0.0.274`, toml local/racine
-  `dashboard 0.0.11`, racine plugin version `0.0.11`, `settings-gradle.lockfile`.
-* CI : `lint.yml` `52571750729` + cross-borough `52575891076` vertes.
-* Rapport `.agents/sessions/236-release-0.0.11-train-0.0.274.adoc`.
-
-== Session 235 — bump CVE GBL-030 (acquis)
-
-* Catalogues local + racine alignés : `thymeleaf 3.0.14.RELEASE → 3.1.8.RELEASE`,
-  `jackson 2.21.2 → 2.21.10` ; `gradle.lockfile` régénéré
-  (`dependencies --write-locks`).
-* Gates VERTS : `compileKotlin compileTestKotlin ktlintCheck validatePlugins
-  checkKotlinAbi` (ABI inchangée, pas de `updateKotlinAbi`).
-* Aucun test local. Version publiée `0.0.10` inchangée (pas de tag, pas de
-  publication, pas de bump).
-* Rapport `.agents/sessions/235-gbl-030-cve-bump-thymeleaf-jackson.adoc`.
-
-== Mission session 236
-
-1. **Release `dashboard-plugin 0.0.11`** (surface POM modifiée : versions
-   Thymeleaf/Jackson) : bump `dashboard` 0.0.10 → 0.0.11 (toml local/racine,
-   settings/root plugin version), `api`/locks, gates statiques, commit, tag annoté
-   `v0.0.11`, Central (nmcp) + Portal (`publishPlugins`), propagation 200.
-2. **Train MEMPHIS** : bump BOM/catalogue (session principale) ; alignement
-   `settings.gradle.kts` `catalogVersion` + lockfile + racine.
-   Vérifier ensuite que `scanReleaseCve` (GBL-030) ne remonte plus thymeleaf/
-   jackson-databind pour dashboard.
-3. Puis **DSH-8** (ALGER résiduel) ou demande pilote explicite.
-
-== Où on en est (acquis — ne pas refaire)
-
-* **CNV-21-5 ✅ (S-231)** settings plugin, **CNV-21-4 ✅ (S-232)** quality.
-* **DSH-BOUNDARY-3/4 ✅ (S-225)** crawl/render incrémentaux, Panorama, fiches.
-* **GBL-019 US-5 ✅ (S-229)** smokes, **GBL-002-3 ✅ (S-228)** distribution,
-  **GBL-033 ✅ (S-233/234)** intégrité des releases.
-* **GBL-030 CVE ✅ côté code (S-235)** : Thymeleaf 3.1.8.RELEASE, Jackson 2.21.10.
-* Publication : canal dual (`-Pchannel`, défaut `central`) ; release courante
-  `dashboard-plugin 0.0.10` (Central + Portal, tag `v0.0.10`).
+* **DSH-BOUNDARY-3/4 ✅ (S-225)**, **DSH-BOUNDARY-0P ✅ GO S-241**,
+  **DSH-BOUNDARY-1/2/5/6/7 ✅**, Pages automatisées S-241, Pages HTTP 200 S-238.
+* **GBL-033 ✅ (S-233/234)**, **GBL-030 CVE ✅ (S-235/236)**,
+  **CNV-21-5/21-4 ✅ (S-231/232)**, **CNV-25 ✅ (S-239)**, **PINS-BOM-5 ✅ (S-240)**.
+* Release courante distante `dashboard-plugin 0.0.11` (Central + Portal, tag
+  `v0.0.11`) + train MEMPHIS `0.0.274` ; candidat local `0.0.12` prêt.
+* DSH-8 P2 : ✅ filtres/recherche (S-243) ; restent mode sombre, page Santé,
+  sync git boroughs.
 
 == Commandes
 
 [source,bash]
 ----
-cd dashboard-plugin && ./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi
+cd dashboard-plugin
+./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain
+./gradlew printSurface --no-daemon --console=plain   # comparer surface.txt
 gh workflow run lint.yml --repo cccp-education/dashboard-gradle --field note="validation"
 ----
 
 == Règles dures
 
-* Thymeleaf **uniquement** pour ALGER.
+* Thymeleaf **uniquement** pour ALGER ; zéro CDN (assets locaux).
 * Local = Build, Tests = CI (aucun `test`/`check`/`build` local).
 * Un train publie ; un tag = un commit ; jamais republier.
 * Convention `quality` : dump ABI `api/dashboard-plugin.api` committé et validé en CI.
+* Ne pas toucher `dashboard-flow-gradle` (working tree concurrent) ni le jardin secret racine.

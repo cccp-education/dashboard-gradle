@@ -212,3 +212,10 @@ Titre:: cycle release/train local uniquement (mavenLocal) via workspace-bom `0.0
 Preuves:: gates VERTS (`verifyCentralPortalCentralized` OK) ; `publishToMavenLocal` `CI=true` OK (POM/JAR/module + marker, 0 `.asc`) ; train local `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local` (idempotent)
 Surface:: **oui (additif task `renderDashboard`)** → candidat `0.0.12` prêt localement ; édits version/lock revertis ; aucune publication distante, aucun tag
 Rapport:: `.agents/sessions/242-release-train-local-0.0.12.adoc`
+
+== Session 243 — 2026-12-30 — DSH-8 P2 : filtres / recherche client
+Titre:: `dashboard.js` offline local + filtre borough Panorama + recherche EPIC/filtre statut/compteur fiche borough ; export JBake et `ci/publish-pages.sh` alignés
+Preuves:: tests d'abord (`DashboardRendererTest` +2, `RenderDashboardFunctionalTest` +1, BDD +1) ; gates `compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; `verifyWorkspaceBomPin` OK `0.0.279` ; `verifyCentralPortalCentralized` OK ; `printSurface` == `surface.txt` (surface inchangée)
+CI:: `lint.yml` run `52856089020` **success** (commit `0fb5add`) ; `publish-pages.yml` run `52856084660` **success**
+Reste:: DSH-8 P2 mode sombre, page Santé, sync git boroughs ; candidat release `0.0.12` (surface consommateur inchangée par S-243) ; aucun bump/tag/publication
+Rapport:: `.agents/sessions/243-dsh-8-p2-filtres-recherche.adoc`

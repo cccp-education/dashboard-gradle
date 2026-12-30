@@ -204,3 +204,17 @@ Aucun test modifié. Génération locale (`generateDashboard`) + publication bra
 * Ajout `RenderDashboardFunctionalTest` (TestKit, 1 test) ; `DashboardPluginTest` assert la tâche `renderDashboard`.
 * Metrics : unitaires 31, fonctionnels 7, Cucumber 10 (total 58).
 * CI : `Check · dashboard` (workspace-bom `52849736338`) **success** ; `lint.yml` `52848261179` success.
+
+== Session 243 (2026-12-30) — DSH-8 P2 filtres / recherche
+
+* `DashboardRendererTest` +2 : `render should copy the local assets` (assert
+  `dashboard.js`) ; `render should expose client side search and filter controls`
+  (contrôles Panorama/fiche, `data-status`, export JBake `js/dashboard.js`).
+* `RenderDashboardFunctionalTest` +1 assertion : `dashboard.js` rendu par
+  `renderDashboard` (TestKit).
+* BDD `dashboard_generate.feature` +1 scénario : contrôles présents sur le site
+  et la fiche borough.
+* Gates locales (compile uniquement) : `compileKotlin compileTestKotlin
+  ktlintCheck validatePlugins checkKotlinAbi` VERTS ; CI `lint.yml`
+  `52856089020` success (exécution `ktlintCheck` seule ; suites via CI
+  cross-borough).

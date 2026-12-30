@@ -68,6 +68,8 @@ EPICs to the pivot under the synthetic `Transverse` borough.
 - EPIC matrix grouped by borough, activity stream (60 most recent sessions,
   full set in the JSON pivot), DAG layers as a static `N0 → N4` table
   (interactive graph belongs to Brooklin Flow), MVP0 timeline.
+- Client-side search/filters (offline `dashboard.js`): borough filter on the
+  Panorama, EPIC text search + status filter + counter on each borough sheet.
 - No CDN: Bootstrap 5.3.3 is vendored (`src/main/resources/static/vendor/`),
   the page renders fully offline.
 - `src/main/resources/prototype/` is a throwaway Phase 0 UX prototype (pure
@@ -79,8 +81,8 @@ The `dashboard` branch (GitHub Pages root) is republished automatically by
 `.github/workflows/publish-pages.yml` (path-filtered pushes on `main` + manual
 `workflow_dispatch`) through `ci/publish-pages.sh`: it renders with
 `renderDashboard` from the previously published `dashboard-data.json` and
-force-pushes a site-only snapshot (`index.html`, `styles.css`, `vendor/`,
-`borough-*.html`, `dashboard-data.json`, `release-integrity.json`). Site:
+force-pushes a site-only snapshot (`index.html`, `styles.css`, `dashboard.js`,
+`vendor/`, `borough-*.html`, `dashboard-data.json`, `release-integrity.json`). Site:
 `https://cccp.education/dashboard-gradle/`.
 
 == Testing

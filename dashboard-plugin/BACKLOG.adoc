@@ -1,6 +1,7 @@
 = BACKLOG — dashboard-gradle
 
-_Dernière mise à jour : 2026-12-30 (S-242 — **release/train LOCAL `dashboard-plugin 0.0.12`** : alignement local catalogues/locks `0.0.280` + `dashboard = "0.0.12"` non poussé ; gates `compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi verifyCentralPortalCentralized` VERTS ; `publishToMavenLocal` `CI=true` `0.0.12` OK (marker `education.cccp.dashboard:0.0.12`, 0 `.asc`) ; train local MEMPHIS `0.0.280` `0 published, 3 already local` ; édits revertis après preuve ; aucune publication distante/tag/test local ; surface oui (additif `renderDashboard`) → candidat prêt localement.)_
+_Dernière mise à jour : 2026-12-30 (S-243 — **DSH-8 P2 filtres/recherche** : `dashboard.js` local offline + contrôle Panorama/filtre borough + fiche borough recherche EPIC/filtre statut/compteur ; export JBake + Pages alignés ; gates VERTS ; `printSurface` == `surface.txt` (surface inchangée) ; CI `lint.yml` `52856089020` + `publish-pages.yml` `52856084660` vertes ; aucun bump/publication/tag.)_
+_Dernière mise à jour (antérieure) : 2026-12-30 (S-242 — **release/train LOCAL `dashboard-plugin 0.0.12`** : alignement local catalogues/locks `0.0.280` + `dashboard = "0.0.12"` non poussé ; gates `compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi verifyCentralPortalCentralized` VERTS ; `publishToMavenLocal` `CI=true` `0.0.12` OK (marker `education.cccp.dashboard:0.0.12`, 0 `.asc`) ; train local MEMPHIS `0.0.280` `0 published, 3 already local` ; édits revertis après preuve ; aucune publication distante/tag/test local ; surface oui (additif `renderDashboard`) → candidat prêt localement.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-239 — **CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61** : settings plugin `0.0.57 → 0.0.61`, `nmcp.settings` local + `globalProps` + `nmcpSettings` retirés, lock `workspace-bom:0.0.278` (test), gates locales + `verifyCentralPortalCentralized` VERTS ; aucun bump/publication/tag ; surface consommateur non.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-238 — **GitHub Pages actif vérifié** sur `dashboard-gradle` et `dashboard-flow-gradle` : API `status=built` (branche `dashboard`, racine), **HTTP 200** sur `https://cccp.education/dashboard-gradle/` et `https://cccp.education/dashboard-flow-gradle/` ; contrainte admin levée ; aucun code/bump/publication.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-237 — **dashboard ALGER publié sur branche `dashboard`** (`e25c2dc`) : site local 42 boroughs / 605 epics / 27 % / GREEN ; GitHub Pages à activer manuellement (admin) ; branche `dashboard`, pas `gh-pages`.)_
@@ -55,7 +56,7 @@ _Dernière mise à jour (antérieure) : 2026-11-14 (S-225 — **DSH-BOUNDARY-3 �
 |===
 | Item | EPIC | Pts
 | Sync git des boroughs (clone/pull INDEX.adoc / BACKLOG.adoc) | DSH-8 | 3
-| Filtres / recherche tableau | DSH-8 | 2
+| Filtres / recherche tableau | DSH-8 | ✅ TERMINÉ (S-243)
 | Mode sombre | DSH-8 | 2
 |===
 
@@ -96,10 +97,23 @@ _Cadrage : `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc`. Frontière ALGER
 |===
 | Item | Statut
 | Sync git des boroughs | 🟡 À FAIRE (reste ALGER DSH-8)
-| Filtres / recherche tableau | 🟡 À FAIRE (reste ALGER DSH-8)
+| Filtres / recherche tableau | ✅ TERMINÉ (S-243)
 | Export JSON dashboard data | ✅ CADUQUE — `dashboard-data.json` est le contrat public fondationnel depuis S-002, versionné DSH-BOUNDARY-2
 | Mode sombre | 🟡 À FAIRE (reste ALGER DSH-8)
 |===
+
+== ✅ DSH-8 P2 — Filtres / recherche client (TERMINÉ session 243 — 2026-12-30)
+
+* `src/main/resources/static/dashboard.js` (offline, vanilla, zéro CDN) copié par
+  `DashboardRenderer` (sortie + export JBake `js/dashboard.js`).
+* Panorama : filtre borough (`#borough-filter`, nom/projet/DAG, état vide) ;
+  fiche borough : recherche EPIC + filtre statut + compteur + état vide.
+* Tests d'abord : `DashboardRendererTest` +2, `RenderDashboardFunctionalTest`
+  +1 assertion, `dashboard_generate.feature` +1 scénario.
+* Gates locales VERTS ; `printSurface` == `surface.txt` (surface consommateur
+  inchangée) ; CI `lint.yml` `52856089020` success + `publish-pages.yml`
+  `52856084660` success ; aucun bump/publication/tag.
+* Rapport `.agents/sessions/243-dsh-8-p2-filtres-recherche.adoc`.
 
 == DSH-9 — Serveur local `serve` + qualité du rendu (demande pilote S-220, 2026-11-14)
 
