@@ -1,0 +1,65 @@
+name: Publish pages
+
+# Automated republication of the ALGER dashboard onto the `dashboard` branch
+# (GitHub Pages). Deployment governance: `push` stays enabled but is filtered
+# by `paths` (code only, never documentation); manual dispatch remains.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this publish run (visible in the run)"
+        required: false
+        default: "manual pages publication"
+  push:
+    branches: [main]
+    paths:
+      - 'dashboard-plugin/src/**'
+      - 'dashboard-plugin/build.gradle.kts'
+      - 'dashboard-plugin/settings.gradle.kts'
+      - 'ci/publish-pages.sh'
+      - '.github/workflows/publish-pages.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish dashboard branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Publish dashboard branch
+        run: bash ci/publish-pages.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGES_REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+
+      - name: Verify the published branch serves the site
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/dashboard-pages-check
+          git clone --quiet --depth 1 --branch dashboard "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/dashboard-pages-check
+          test -f /tmp/dashboard-pages-check/index.html
+          test -f /tmp/dashboard-pages-check/styles.css
+          test -f /tmp/dashboard-pages-check/dashboard-data.json
+          test -n "$(find /tmp/dashboard-pages-check -maxdepth 1 -name 'borough-*.html' -print -quit)"
+          grep -q "Dashboard Workspace CCCP" /tmp/dashboard-pages-check/index.html
+          printf 'OK: dashboard branch serves index.html + borough sheets\n'

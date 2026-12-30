@@ -18,10 +18,13 @@ version =
         .get()
 
 // PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomVersion: String =
+    ws.versions.workspace.bom
+        .get()
 val workspaceBomPlatform: String =
     WorkspaceCatalogCoordinates.workspaceBomNotation(
         providers.gradleProperty("channel").getOrElse("central"),
-        ws.versions.workspace.bom.get(),
+        workspaceBomVersion,
     )
 
 dependencies {

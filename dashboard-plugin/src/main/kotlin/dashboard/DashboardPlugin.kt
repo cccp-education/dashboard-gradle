@@ -149,6 +149,29 @@ public class DashboardPlugin : Plugin<Project> {
             task.outputDir.set(outputDirProvider)
         }
 
+        project.tasks.register("renderDashboard", GenerateDashboardTask::class.java) { task ->
+            task.group = DashboardConstants.DASHBOARD_GROUP
+            task.description =
+                "Renders the static Panorama and borough sheets from a pre-crawled dashboard-data.json " +
+                "(-Pdashboard.dataFile=<path>), without crawling the workspace."
+            task.dataFile.set(
+                project.layout.file(
+                    project.provider {
+                        val path = project.providers.gradleProperty("dashboard.dataFile").orNull
+                        if (path.isNullOrBlank()) {
+                            project.layout.buildDirectory
+                                .file("dashboard-data/dashboard-data.json")
+                                .get()
+                                .asFile
+                        } else {
+                            project.file(path)
+                        }
+                    },
+                ),
+            )
+            task.outputDir.set(outputDirProvider)
+        }
+
         project.tasks.register("publishDashboardSite", PublishDashboardTask::class.java) { task ->
             task.dependsOn("generateDashboard")
             task.outputDir.set(outputDirProvider)

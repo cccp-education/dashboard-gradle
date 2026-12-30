@@ -14,6 +14,7 @@ class DashboardPluginTest {
 
         assertThat(project.tasks.findByName("crawlDashboard")).isNotNull
         assertThat(project.tasks.findByName("generateDashboard")).isNotNull
+        assertThat(project.tasks.findByName("renderDashboard")).isNotNull
         assertThat(project.tasks.findByName("publishDashboardSite")).isNotNull
     }
 
