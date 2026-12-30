@@ -232,3 +232,9 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
 * Surface consommateur modifiée : **oui (versions POM)** → candidat release
   `dashboard-plugin 0.0.11` + train MEMPHIS (à exécuter en session suivante).
 * Rapport : `.agents/sessions/235-gbl-030-cve-bump-thymeleaf-jackson.adoc`.
+
+== PINS-BOM-5 (S-240, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.

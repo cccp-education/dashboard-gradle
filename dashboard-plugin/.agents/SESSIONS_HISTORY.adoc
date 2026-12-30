@@ -195,3 +195,8 @@ GitHub Pages `status=built` (branche `dashboard`, racine) sur `dashboard-gradle`
 == Session 237 — Publication du dashboard sur branche `dashboard` (2026-12-30)
 
 Site ALGER généré depuis le code local (42 boroughs / 605 epics / 482 sessions / 27 % / release integrity GREEN) publié sur la branche orphan `dashboard` (`e25c2dc` : `index.html`, `styles.css`, `vendor/`, 42 `borough-*.html`) — raw HTTP 200. Activation GitHub Pages en attente de droits admin (Settings → Pages → branch `dashboard` / root). Rapport `.agents/sessions/237-publication-branche-dashboard.adoc`.
+
+== Session 240 — 2026-12-30 — PINS-BOM-5
+Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
+Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
+Rapport:: `.agents/sessions/240-pins-bom-5-rollout.adoc`
