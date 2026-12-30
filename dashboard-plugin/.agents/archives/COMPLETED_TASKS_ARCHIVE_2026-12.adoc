@@ -59,3 +59,12 @@
 * API Pages `status=built` (branche `dashboard`, racine) sur les 2 dépôts ; HTTP 200 sur les 2 URLs `cccp.education`.
 * Aucun code/bump/publication ; surface consommateur **non**.
 * Rapport `.agents/sessions/238-pages-verification-http-200.adoc`.
+
+== Session 239 (2026-12-30) — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61
+
+* Settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `nmcp.settings` local + `globalProps` + `nmcpSettings` retirés ;
+  `workspaceConventions` inchangé.
+* Lock : `workspace-bom:0.0.278` (test), alignements test jackson `2.22.4`.
+* Gates locales + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur non.
+* Rapport `.agents/sessions/239-nmcp-centralized-rollout.adoc`.

@@ -1,9 +1,23 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 238 terminée → 239
-:session: 239
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 239 terminée → 240
+:session: 240
 :date: 2026-12-30
-:etat: ✅ S-238 — GitHub Pages actif vérifié sur les 2 dashboards (ALGER + Brooklin Flow), HTTP 200
+:etat: ✅ S-239 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61 ; lock aligné `workspace-bom:0.0.278` (test) ; gates locales + `verifyCentralPortalCentralized` VERTS ; aucune publication.
 :epic_actif: DSH-8 P2 (sync git, filtres, mode sombre, page Santé) ; automatisation Pages optionnelle
 :epic_suivant: DSH-8 P2 ou décision pilote sur l'automatisation de republication `dashboard`
+
+== Session 239 terminée — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
+
+* `settings.gradle.kts` : `id("com.gradleup.nmcp.settings").version("1.5.0")` retiré,
+  blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin
+  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
+  inchangé (catalogue `0.0.274`).
+* Lock : `dependencies --write-locks` → `workspace-bom:0.0.278` sur
+  `testCompileClasspath`/`testRuntimeClasspath` (alignements test jackson `2.22.4`).
+* Gates locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized`
+  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS.
+* Aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/239-nmcp-centralized-rollout.adoc`.
 
 == Session 238 terminée — vérification GitHub Pages (aucun code)
 
