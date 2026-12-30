@@ -1,0 +1,31 @@
+= Session 237 — Publication du dashboard ALGER sur branche `dashboard` (GitHub Pages)
+:session: 237
+:date: 2026-12-30
+:borough: ALGER — dashboard-gradle (N3)
+:type: déploiement / pages
+
+== Livré
+
+* Site généré depuis le code local (`dashboard-plugin` HEAD `883465a` publié en
+  `mavenLocal`) : 42 boroughs / 605 epics / 482 sessions / 27 % / intégrité
+  releases GREEN (`build/dashboard`).
+* Branche orphan **`dashboard`** créée et poussée sur
+  `cccp-education/dashboard-gradle` (commit `e25c2dc`) : `index.html`,
+  `styles.css`, `vendor/bootstrap.min.css`, 42 `borough-*.html` — site statique
+  à la racine de la branche (pas `gh-pages`).
+* Preuve : `raw.githubusercontent.com/.../dashboard/index.html` HTTP 200.
+
+== Blocage / suite
+
+* Activation GitHub Pages (`source.branch=dashboard`, path `/`) refusée par
+  l'API (token `cheroliv` sans droit admin sur l'org : `permissions.admin=false`,
+  `POST /pages` → 404). À activer manuellement : Settings → Pages → Deploy from
+  a branch → `dashboard` → `/ (root)`.
+* URL cible : `https://cccp.education/dashboard-gradle/` (ou
+  `https://cccp-education.github.io/dashboard-gradle/`).
+* Aucun changement sur `main` hors gouvernance ; `dashboard-plugin 0.0.11`
+  reste le release Central/Portal en vigueur.
+
+== Rapport
+
+* `.agents/sessions/237-publication-branche-dashboard.adoc`.

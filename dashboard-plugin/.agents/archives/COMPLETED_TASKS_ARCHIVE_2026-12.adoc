@@ -47,3 +47,9 @@
 * Train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`).
 * Alignement catalogue 0.0.274 / version 0.0.11.
 * Rapport `.agents/sessions/236-release-0.0.11-train-0.0.274.adoc`.
+
+== Session 237 (2026-12-30) — Publication branche `dashboard` (ALGER)
+
+* Branche orphan `dashboard` (`e25c2dc`) : site statique (index + styles + vendor + 42 borough sheets).
+* GitHub Pages non activé (token sans admin) ; activation manuelle requise.
+* Rapport `.agents/sessions/237-publication-branche-dashboard.adoc`.

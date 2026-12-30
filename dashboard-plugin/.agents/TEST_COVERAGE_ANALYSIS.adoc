@@ -190,3 +190,7 @@ depuis un BACKLOG de borough). Compilés ; totaux globaux au prochain run CI.
 == Session 236 (2026-12-29) — Release 0.0.11
 
 Aucun test modifié. CI lint `52571750729` et cross-borough `52575891076` vertes ; gates locales compile/ktlint/validatePlugins/checkKotlinAbi vertes.
+
+== Session 237 (2026-12-30) — Branche `dashboard`
+
+Aucun test modifié. Génération locale (`generateDashboard`) + publication branche statique `dashboard` ; activation Pages en attente admin.

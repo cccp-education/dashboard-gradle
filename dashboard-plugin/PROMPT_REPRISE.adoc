@@ -1,11 +1,18 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 236 terminée → 237
-:session: 237
-:date: 2026-12-29
-:etat: ✅ S-236 — release dashboard-plugin 0.0.11 (GBL-030) + train MEMPHIS 0.0.274
-:epic_actif: GBL-030 ✅ (dashboard publié 0.0.11)
-:epic_suivant: DSH-8 (ALGER résiduel) ou prochain batch GBL-030 / demande pilote
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 237 terminée → 238
+:session: 238
+:date: 2026-12-30
+:etat: ✅ S-237 — dashboard ALGER publié sur branche orphan `dashboard` (e25c2dc) ; Pages en attente activation admin
+:epic_actif: DSH-BOUNDARY-7 (branche dashboard ✅, Pages manuel) ; DSH-8 P2
+:epic_suivant: activation GitHub Pages (manuel admin) puis DSH-8 ou refactor transverse BOM/Sonatype
 
-== Session 236 terminée — release 0.0.11 + train 0.0.274
+== Session 237 terminée — publication branche `dashboard`
+
+* Site généré depuis le code local (`dashboard-plugin` HEAD en mavenLocal) : 42 boroughs / 605 epics / 482 sessions / 27 % / release integrity GREEN.
+* Branche orphan **`dashboard`** poussée (`e25c2dc`) : `index.html`, `styles.css`, `vendor/`, 42 `borough-*.html` ; raw HTTP 200.
+* GitHub Pages non activé par API (token sans admin) → Settings → Pages → branch `dashboard` / root.
+* Rapport `.agents/sessions/237-publication-branche-dashboard.adoc`.
+
+== Session 236 — release 0.0.11 + train 0.0.274 (acquis, 2026-12-29)
 
 * Tag `v0.0.11` sur `edc24e0` ; Central bundle `977aad9e-2461-41c5-8516-d13598c1296a`
   (AUTOMATIC) + Portal `publishPlugins` ; propagation 200.

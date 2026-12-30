@@ -1,6 +1,7 @@
 = BACKLOG — dashboard-gradle
 
-_Dernière mise à jour : 2026-12-29 (S-236 — **GBL-030 remédiation CVE ✅ TERMINÉE** : `dashboard-plugin 0.0.11` publié (tag `v0.0.11`, Central `977aad9e` + Portal, propagation 200) + train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`) ; alignement catalogue 0.0.274 / version 0.0.11.)_
+_Dernière mise à jour : 2026-12-30 (S-237 — **dashboard ALGER publié sur branche `dashboard`** (`e25c2dc`) : site local 42 boroughs / 605 epics / 27 % / GREEN ; GitHub Pages à activer manuellement (admin) ; branche `dashboard`, pas `gh-pages`.)_
+_Dernière mise à jour (antérieure) : 2026-12-29 (S-236 — **GBL-030 remédiation CVE ✅ TERMINÉE** : `dashboard-plugin 0.0.11` publié (tag `v0.0.11`, Central `977aad9e` + Portal, propagation 200) + train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`) ; alignement catalogue 0.0.274 / version 0.0.11.)_
 _Dernière mise à jour (antérieure) : 2026-11-14 (S-225 — **DSH-BOUNDARY-3 ✅ + DSH-BOUNDARY-4 ✅** : tâches typées incrémentales (`crawlDashboard`/`generateDashboard`, pivot hors site) ; Panorama 3 zones + 39 fiches borough ; points réels depuis les BACKLOG (39 boroughs / 487 EPICs — 18 % / 1433/7856 pts). Release `0.0.7`.)_
 
 == P0 — Terminé
@@ -82,9 +83,9 @@ _Cadrage : `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc`. Frontière ALGER
 
 |===
 | US | Description | Statut | Pts
-| DSH-BOUNDARY-5 | Brooklin Flow : graphe React Flow + overlay `dashboard-data.json` + panneau recapitulatif (absorbe DFL-1/DFL-2 partiel) | 🟡 À FAIRE | 5
-| DSH-BOUNDARY-6 | Brooklin Flow : diff structurel entre deux `graph.json` (absorbe DFL-3) | 🟡 À FAIRE | 5
-| DSH-BOUNDARY-7 | Publication gh-pages des 2 sites via runner-gradle (absorbe DFL-7) | 🟡 À FAIRE | 1
+| DSH-BOUNDARY-5 | Brooklin Flow : graphe React Flow + overlay `dashboard-data.json` + panneau recapitulatif (absorbe DFL-1/DFL-2 partiel) | 🟡 transféré `dashboard-flow-gradle` — 5a ✅ S-003, 5c ✅ S-005/S-006, reste 5b (gate 0P) + PUB local/source (pas Sonatype) | 5
+| DSH-BOUNDARY-6 | Brooklin Flow : diff structurel entre deux `graph.json` (absorbe DFL-3) | ✅ TERMINÉ côté `dashboard-flow-gradle` S-004 | 5
+| DSH-BOUNDARY-7 | Publication gh-pages des 2 sites via runner-gradle (absorbe DFL-7) | 🟡 partiel — branches `dashboard` poussées (ALGER S-237, Brooklin Flow S-007) ; activation GitHub Pages admin requise ; reste automatisation éventuelle | 1
 |===
 
 == Devenir des anciens items DSH-8
