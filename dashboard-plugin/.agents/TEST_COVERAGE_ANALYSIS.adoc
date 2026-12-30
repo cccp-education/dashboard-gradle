@@ -5,9 +5,9 @@
 |===
 | Metrique | Valeur
 | Tests unitaires (JUnit5 + AssertJ) | 31
-| Tests fonctionnels (Gradle TestKit) | 6
+| Tests fonctionnels (Gradle TestKit) | 7
 | Tests Cucumber BDD | 10 scenarios
-| Total | 57 PASS
+| Total | 58 PASS
 |===
 
 == Details des tests
@@ -96,6 +96,10 @@
 
 . `publishDashboardSite should copy generated dashboard JBake site to publish directory` (S010)
 . `publishDashboardSite output directory should be consumable by another Gradle task` (S009/S010)
+
+=== Fonctionnels — RenderDashboardFunctionalTest (1) — S241
+
+. `renderDashboard renders a pre-crawled pivot without crawling the workspace` (S241) — TestKit : `crawlDashboard` produit le pivot, puis `renderDashboard -Pdashboard.dataFile=<pivot>` rend `index.html`, `borough-dashboard.html`, `styles.css` sans re-crawler
 
 === Cucumber BDD (10 scenarios)
 
@@ -194,3 +198,9 @@ Aucun test modifié. CI lint `52571750729` et cross-borough `52575891076` vertes
 == Session 237 (2026-12-30) — Branche `dashboard`
 
 Aucun test modifié. Génération locale (`generateDashboard`) + publication branche statique `dashboard` ; activation Pages en attente admin.
+
+== Session 241 (2026-12-30) — Validation 0P + Pages automatisées
+
+* Ajout `RenderDashboardFunctionalTest` (TestKit, 1 test) ; `DashboardPluginTest` assert la tâche `renderDashboard`.
+* Metrics : unitaires 31, fonctionnels 7, Cucumber 10 (total 58).
+* CI : `Check · dashboard` (workspace-bom `52849736338`) **success** ; `lint.yml` `52848261179` success.

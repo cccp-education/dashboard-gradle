@@ -1,0 +1,44 @@
+= Session 241 — Validation pilote 0P (GO) + republication Pages automatisée (ALGER)
+
+:session: 241
+:date: 2026-12-30
+:statut: ✅ TERMINÉE
+
+== Mission
+
+GO pilote sur les deux décisions en attente : validation du prototype 0P
+(DSH-BOUNDARY-0P) puis automatisation de la republication de la branche
+`dashboard` (GitHub Pages).
+
+== Livré
+
+* **DSH-BOUNDARY-0P validé** (GO pilote 2026-12-30) : prototype
+  `src/main/resources/prototype/` (S-224) validé ; gate bloquante levée pour
+  DSH-BOUNDARY-5b (livré côté Brooklin Flow, session 012).
+* **Nouvelle tâche `renderDashboard`** : rend le site depuis un pivot
+  pré-crawlé (`-Pdashboard.dataFile=<path>`, défaut
+  `build/dashboard-data/dashboard-data.json`) **sans crawler le workspace** —
+  permet la génération en CI ; `GenerateDashboardTask` réutilisée ; aucune
+  signature publique/ABI modifiée (`DashboardPluginTest` assert la tâche) ;
+  test fonctionnel `RenderDashboardFunctionalTest` (TestKit, 1 test).
+* **Pages automatisées** : `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml`
+  (`push` filtré par `paths` + `workflow_dispatch`, `permissions: contents: write`)
+  — publie un snapshot orphan `dashboard` site-seul (`index.html`, `styles.css`,
+  `vendor/`, `borough-*.html`, `dashboard-data.json`, `release-integrity.json`,
+  `.nojekyll`), données réutilisées depuis la branche publique (`FETCH_HEAD`).
+* Fix ktlint préexistant `build.gradle.kts` (S-240 `chain-method-continuation`).
+
+== Preuves
+
+* Locales (Local = Build) : `compileKotlin compileTestKotlin ktlintCheck
+  validatePlugins checkKotlinAbi` VERTS ; script dry-run (`PAGES_PUSH=0`) et
+  seed (`PAGES_PUSH=1`) OK.
+* CI manuelle `lint.yml` run **`52848261179`** **success**.
+* `publish-pages.yml` run **`52848266461`** **success** + Pages build
+  **`52848486250`** **success** ; `https://cccp.education/dashboard-gradle/`
+  **HTTP 200** et `dashboard-data.json` **HTTP 200** (42 boroughs).
+* Cross-borough `workspace-bom` run **`52849736338`** : job `Check · dashboard`
+  **success** (nouveau test inclus).
+* Aucun bump, aucune publication distante, aucun tag.
+* Surface consommateur modifiée ? **oui (additif : nouvelle tâche `renderDashboard`)** →
+  candidat release `dashboard-plugin 0.0.12`.

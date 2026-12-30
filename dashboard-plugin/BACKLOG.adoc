@@ -238,3 +238,21 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
 * `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
 * Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
+
+== ✅ DSH-BOUNDARY-0P + automatisation Pages (TERMINÉ session 241 — 2026-12-30)
+
+* **GO pilote 2026-12-30** : prototype 0P (`src/main/resources/prototype/`) validé ;
+  gate bloquante levée pour DSH-BOUNDARY-5b (Brooklin Flow S-012).
+* `renderDashboard` (`-Pdashboard.dataFile=<pivot>`) : rend depuis un pivot
+  pré-crawlé (pas de crawl workspace en CI) ; ABI inchangée ; test
+  `RenderDashboardFunctionalTest` (TestKit).
+* `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (push filtré par
+  `paths` + `workflow_dispatch`, `contents: write`) : snapshot orphan `dashboard`
+  site-seul + `dashboard-data.json` + `release-integrity.json` + `.nojekyll`.
+* Preuves : gates locales VERTS ; `lint.yml` `52848261179` success ;
+  `publish-pages.yml` `52848266461` success + Pages `52848486250` success ;
+  `Check · dashboard` `52849736338` success ; `https://cccp.education/dashboard-gradle/`
+  HTTP 200 (+ `dashboard-data.json` 200, 42 boroughs).
+* Aucun bump/publication/tag ; surface consommateur **oui (additif : tâche
+  `renderDashboard`)** → candidat release `dashboard-plugin 0.0.12`.
+* Rapport `.agents/sessions/241-0p-validation-pages-automation.adoc`.

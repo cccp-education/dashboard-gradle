@@ -74,3 +74,10 @@
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.
+
+== Session 241 (2026-12-30) — Validation 0P (GO) + Pages automatisées
+
+* Prototype 0P validé (GO pilote) ; tâche `renderDashboard` (`-Pdashboard.dataFile`) + test `RenderDashboardFunctionalTest`.
+* `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (push paths + dispatch) ; branche `dashboard` site-seul + `dashboard-data.json`.
+* CI : `lint.yml` success, `publish-pages.yml` success + Pages success, `Check · dashboard` success ; Pages HTTP 200 ; surface **oui (additif)** → candidat release, aucun bump/publication/tag.
+* Rapport `.agents/sessions/241-0p-validation-pages-automation.adoc`.

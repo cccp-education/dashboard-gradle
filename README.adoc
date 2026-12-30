@@ -53,6 +53,9 @@ EPICs to the pivot under the synthetic `Transverse` borough.
   point-based `progress`, global and per borough). Incremental (``)
 - `generateDashboard` — renders the Panorama (`index.html`) + one
   `borough-<slug>.html` sheet per borough, offline assets, and the JBake site
+- `renderDashboard` — renders from a pre-crawled `dashboard-data.json`
+  (`-Pdashboard.dataFile=<path>`, default `build/dashboard-data/dashboard-data.json`)
+  without crawling the workspace (used by the Pages workflow in CI)
 - `publishDashboardSite` — copies the generated JBake-compatible site to
   `build/dashboard-publish`
 - `serve` — serves the generated site locally on `http://localhost:8820`
@@ -69,6 +72,16 @@ EPICs to the pivot under the synthetic `Transverse` borough.
   the page renders fully offline.
 - `src/main/resources/prototype/` is a throwaway Phase 0 UX prototype (pure
   HTML/CSS/JS/mock), excluded from the JAR and never published.
+
+== Pages automation
+
+The `dashboard` branch (GitHub Pages root) is republished automatically by
+`.github/workflows/publish-pages.yml` (path-filtered pushes on `main` + manual
+`workflow_dispatch`) through `ci/publish-pages.sh`: it renders with
+`renderDashboard` from the previously published `dashboard-data.json` and
+force-pushes a site-only snapshot (`index.html`, `styles.css`, `vendor/`,
+`borough-*.html`, `dashboard-data.json`, `release-integrity.json`). Site:
+`https://cccp.education/dashboard-gradle/`.
 
 == Testing
 
