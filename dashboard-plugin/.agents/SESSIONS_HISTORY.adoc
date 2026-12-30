@@ -187,6 +187,10 @@ Bump dépendances dans `dashboard-plugin/gradle/libs.versions.toml` et `dashboar
 
 Release `dashboard-plugin 0.0.11` (GBL-030 Thymeleaf 3.1.8 / Jackson 2.21.10) : tag `v0.0.11` sur `edc24e0`, Central bundle `977aad9e-2461-41c5-8516-d13598c1296a` (AUTOMATIC) + Portal `publishPlugins`, propagation 200. Train MEMPHIS `0.0.274` : `workspaceBump` `708dfc9`, tag `v0.0.274`, Central BOM+catalogue `0.0.274` (bundle `4d12e4b9-530f-4089-b590-821828c8d18a`), lock `5fc45df`, gardes vertes. Alignement : settings `catalogVersion 0.0.274`, toml local/racine `dashboard 0.0.11`, racine plugin version `0.0.11`, lockfile settings, gates VERTS. CI : lint `52571750729` + cross-borough `52575891076` vertes. Rapport `.agents/sessions/236-release-0.0.11-train-0.0.274.adoc`.
 
+== Session 238 — Vérification GitHub Pages (2026-12-30)
+
+GitHub Pages `status=built` (branche `dashboard`, racine) sur `dashboard-gradle` et `dashboard-flow-gradle` ; `https://cccp.education/dashboard-gradle/` et `https://cccp.education/dashboard-flow-gradle/` répondent **HTTP 200**. Contrainte d'activation admin levée ; aucun code/bump/publication, surface consommateur **non**. Rapport `.agents/sessions/238-pages-verification-http-200.adoc`.
+
 == Session 237 — Publication du dashboard sur branche `dashboard` (2026-12-30)
 
 Site ALGER généré depuis le code local (42 boroughs / 605 epics / 482 sessions / 27 % / release integrity GREEN) publié sur la branche orphan `dashboard` (`e25c2dc` : `index.html`, `styles.css`, `vendor/`, 42 `borough-*.html`) — raw HTTP 200. Activation GitHub Pages en attente de droits admin (Settings → Pages → branch `dashboard` / root). Rapport `.agents/sessions/237-publication-branche-dashboard.adoc`.

@@ -29,4 +29,4 @@
 * [x] GBL-030 remédiation CVE : Thymeleaf `3.1.8.RELEASE` + Jackson `2.21.10` — ✅ S-235 ; release `0.0.11` + train `0.0.274` ✅ S-236.
 
 * [x] Publier le dashboard sur la branche `dashboard` (site statique, 42 boroughs) — ✅ S-237 (`e25c2dc`).
-* [ ] Activer GitHub Pages sur la branche `dashboard` (Settings → Pages, admin requis).
+* [x] Activer GitHub Pages sur la branche `dashboard` (Pages `status=built`, HTTP 200) — ✅ S-238.

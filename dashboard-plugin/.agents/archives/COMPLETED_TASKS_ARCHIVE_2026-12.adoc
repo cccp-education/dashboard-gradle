@@ -53,3 +53,9 @@
 * Branche orphan `dashboard` (`e25c2dc`) : site statique (index + styles + vendor + 42 borough sheets).
 * GitHub Pages non activé (token sans admin) ; activation manuelle requise.
 * Rapport `.agents/sessions/237-publication-branche-dashboard.adoc`.
+
+== Session 238 (2026-12-30) — Vérification GitHub Pages (ALGER + Brooklin Flow)
+
+* API Pages `status=built` (branche `dashboard`, racine) sur les 2 dépôts ; HTTP 200 sur les 2 URLs `cccp.education`.
+* Aucun code/bump/publication ; surface consommateur **non**.
+* Rapport `.agents/sessions/238-pages-verification-http-200.adoc`.

@@ -1,11 +1,21 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 237 terminée → 238
-:session: 238
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 238 terminée → 239
+:session: 239
 :date: 2026-12-30
-:etat: ✅ S-237 — dashboard ALGER publié sur branche orphan `dashboard` (e25c2dc) ; Pages en attente activation admin
-:epic_actif: DSH-BOUNDARY-7 (branche dashboard ✅, Pages manuel) ; DSH-8 P2
-:epic_suivant: activation GitHub Pages (manuel admin) puis DSH-8 ou refactor transverse BOM/Sonatype
+:etat: ✅ S-238 — GitHub Pages actif vérifié sur les 2 dashboards (ALGER + Brooklin Flow), HTTP 200
+:epic_actif: DSH-8 P2 (sync git, filtres, mode sombre, page Santé) ; automatisation Pages optionnelle
+:epic_suivant: DSH-8 P2 ou décision pilote sur l'automatisation de republication `dashboard`
 
-== Session 237 terminée — publication branche `dashboard`
+== Session 238 terminée — vérification GitHub Pages (aucun code)
+
+* API Pages `dashboard-gradle` : `status=built`, `source.branch=dashboard`, `path=/`,
+  URL `https://cccp.education/dashboard-gradle/` ; certificat approuvé.
+* API Pages `dashboard-flow-gradle` : `status=built`, même source, URL
+  `https://cccp.education/dashboard-flow-gradle/`.
+* HTTP 200 prouvé sur les 2 URLs ; la contrainte « activation admin » est levée.
+* Aucun code, aucun bump, aucune publication ; surface consommateur ? **non**.
+* Rapport `.agents/sessions/238-pages-verification-http-200.adoc`.
+
+== Session 237 — publication branche `dashboard` (acquis)
 
 * Site généré depuis le code local (`dashboard-plugin` HEAD en mavenLocal) : 42 boroughs / 605 epics / 482 sessions / 27 % / release integrity GREEN.
 * Branche orphan **`dashboard`** poussée (`e25c2dc`) : `index.html`, `styles.css`, `vendor/`, 42 `borough-*.html` ; raw HTTP 200.

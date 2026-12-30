@@ -1,0 +1,34 @@
+= Session 238 — Vérification GitHub Pages (ALGER + Brooklin Flow)
+:session: 238
+:date: 2026-12-30
+:borough: Dashboard — dashboard-gradle (N3)
+:type: vérification / gouvernance (aucun code, aucune publication)
+
+== Constat
+
+. **GitHub Pages activé** sur `cccp-education/dashboard-gradle` —
+   `GET /repos/cccp-education/dashboard-gradle/pages` : `status: built`,
+   `source: { branch: dashboard, path: / }`, `html_url:
+   https://cccp.education/dashboard-gradle/`, certificat approuvé.
+. **GitHub Pages activé** sur `cccp-education/dashboard-flow-gradle` —
+   même état (`built`, branche `dashboard`, racine), URL
+   `https://cccp.education/dashboard-flow-gradle/`.
+. **Preuve HTTP 200** (2026-12-30) :
+   * `https://cccp.education/dashboard-gradle/` → **200**.
+   * `https://cccp.education/dashboard-flow-gradle/` → **200**.
+. La contrainte « activation admin requise » des sessions 237 / flow S-007
+   est **levée** : les deux sites sont servis.
+. Aucun code modifié, aucun bump, aucune publication, aucun test local.
+   `surface consommateur modifiée ? non`.
+
+== Suite
+
+* `DSH-BOUNDARY-7` : branches `dashboard` + Pages actives + HTTP 200 prouvés ;
+  l'automatisation de republication (workflow dispatch / runner) reste une
+  décision pilote (`DSH-BOUNDARY-7` optionnel).
+* `DSH-8` P2 (sync git boroughs, filtres/recherche, mode sombre) et page
+  « Santé du workspace » restent ouverts.
+
+== Rapport
+
+* `.agents/sessions/238-pages-verification-http-200.adoc`.
