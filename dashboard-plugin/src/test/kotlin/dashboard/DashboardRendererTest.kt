@@ -89,7 +89,32 @@ class DashboardRendererTest {
 
         assertThat(tempDir.resolve("styles.css")).exists()
         assertThat(tempDir.resolve("vendor/bootstrap.min.css")).exists()
+        assertThat(tempDir.resolve("dashboard.js")).exists()
         assertThat(tempDir.resolve("dashboard-data.json")).exists()
+    }
+
+    @Test
+    fun `render should expose client side search and filter controls`(
+        @TempDir tempDir: Path,
+    ) {
+        DashboardRenderer().render(sampleData(), tempDir)
+
+        val panorama = Files.readString(tempDir.resolve("index.html"))
+        assertThat(panorama).contains("borough-filter")
+        assertThat(panorama).contains("data-dashboard-filter=\"borough\"")
+        assertThat(panorama).contains("src=\"dashboard.js\"")
+        assertThat(panorama).contains("data-borough-name=\"BAKERY\"")
+
+        val borough = Files.readString(tempDir.resolve("borough-dashboard.html"))
+        assertThat(borough).contains("epic-filter")
+        assertThat(borough).contains("data-dashboard-filter=\"epics\"")
+        assertThat(borough).contains("epic-status-filter")
+        assertThat(borough).contains("data-status=\"TERMINE\"")
+        assertThat(borough).contains("src=\"dashboard.js\"")
+
+        val jbakeIndex = Files.readString(tempDir.resolve("jbake/content/index.html"))
+        assertThat(jbakeIndex).contains("src=\"js/dashboard.js\"")
+        assertThat(tempDir.resolve("jbake/assets/js/dashboard.js")).exists()
     }
 
     @Test

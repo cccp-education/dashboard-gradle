@@ -53,6 +53,22 @@
                     <span class="badge bg-secondary" th:text="${page.epics.size} + ' EPICs'">0 EPICs</span>
                 </div>
                 <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0" th:if="${!#lists.isEmpty(page.epics)}">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count"
+                              th:text="${page.epics.size + ' / ' + page.epics.size}">0 / 0</span>
+                    </div>
                     <div class="table-responsive">
                         <table class="table table-hover mb-0">
                             <thead class="table-light">
@@ -66,7 +82,8 @@
                             </thead>
                             <tbody>
                             <tr th:each="epic : ${page.epics}"
-                                th:class="'status-row ' + ${statusHelper.statusCssClass(epic.status)}">
+                                th:class="'status-row ' + ${statusHelper.statusCssClass(epic.status)}"
+                                th:attr="data-status=${epic.status}">
                                 <td th:text="${epic.id}">DSH-0</td>
                                 <td th:text="${epic.title}">Bootstrap</td>
                                 <td th:text="${epic.priority}">P0</td>
@@ -76,6 +93,9 @@
                                           th:class="'status-badge ' + ${statusHelper.statusCssClass(epic.status)}"
                                           th:text="${epic.status}">TERMINE</span>
                                 </td>
+                            </tr>
+                            <tr th:if="${!#lists.isEmpty(page.epics)}" id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
                             </tr>
                             <tr th:if="${#lists.isEmpty(page.epics)}">
                                 <td colspan="5" class="text-center text-muted py-4">Aucun EPIC détecté</td>
@@ -118,5 +138,6 @@
         <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
     </div>
 </footer>
+<script src="dashboard.js"></script>
 </body>
 </html>

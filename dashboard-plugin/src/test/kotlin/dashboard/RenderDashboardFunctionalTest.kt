@@ -52,6 +52,7 @@ class RenderDashboardFunctionalTest {
         assertThat(testDir.resolve("build/dashboard/index.html")).exists()
         assertThat(testDir.resolve("build/dashboard/borough-dashboard.html")).exists()
         assertThat(testDir.resolve("build/dashboard/styles.css")).exists()
+        assertThat(testDir.resolve("build/dashboard/dashboard.js")).exists()
     }
 
     private fun writePluginProject() {

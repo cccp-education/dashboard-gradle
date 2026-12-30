@@ -82,8 +82,15 @@
                                th:text="${page.progress.doneEpics + ' / ' + page.progress.totalEpics + ' EPICs terminés'}">
                             0 / 0 EPICs</small>
                     </div>
+                    <div class="filter-bar" th:if="${!#lists.isEmpty(page.boroughBars)}">
+                        <label class="visually-hidden" for="borough-filter">Filtrer les boroughs</label>
+                        <input class="form-control form-control-sm" type="search" id="borough-filter"
+                               data-dashboard-filter="borough"
+                               placeholder="Filtrer les boroughs (nom, projet, DAG)…" autocomplete="off">
+                    </div>
                     <div class="bars">
-                        <div class="bar-row" th:each="borough : ${page.boroughBars}">
+                        <div class="bar-row" th:each="borough : ${page.boroughBars}"
+                             th:attr="data-borough-name=${borough.name},data-borough-project=${borough.project}">
                             <a class="name" th:href="${borough.slugFile}" th:text="${borough.name}"
                                th:title="${borough.project + ' — ' + borough.dagLevel}">Borough</a>
                             <span class="bar"><span th:style="|width:${borough.percent}%|"></span></span>
@@ -93,6 +100,10 @@
                             Aucun borough crawlé.
                         </p>
                     </div>
+                    <p class="text-muted small mb-0" id="borough-filter-empty"
+                       th:if="${!#lists.isEmpty(page.boroughBars)}" hidden>
+                        Aucun borough ne correspond au filtre.
+                    </p>
                     <!-- GBL-002-3 — distribution read-only aggregate (optional). -->
                     <div class="distribution-summary mt-4" th:if="${page.distribution != null}">
                         <h3 class="h6">Distribution (GBL-002)</h3>
@@ -183,5 +194,6 @@
             <span th:text="${page.sessionCount}">0</span> sessions</p>
     </div>
 </footer>
+<script src="dashboard.js"></script>
 </body>
 </html>

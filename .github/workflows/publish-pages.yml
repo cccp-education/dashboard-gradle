@@ -59,6 +59,7 @@ jobs:
           git clone --quiet --depth 1 --branch dashboard "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/dashboard-pages-check
           test -f /tmp/dashboard-pages-check/index.html
           test -f /tmp/dashboard-pages-check/styles.css
+          test -f /tmp/dashboard-pages-check/dashboard.js
           test -f /tmp/dashboard-pages-check/dashboard-data.json
           test -n "$(find /tmp/dashboard-pages-check -maxdepth 1 -name 'borough-*.html' -print -quit)"
           grep -q "Dashboard Workspace CCCP" /tmp/dashboard-pages-check/index.html

@@ -44,6 +44,7 @@ public class DashboardRenderer {
 
         Files.writeString(outputDir.resolve("index.html"), panoramaHtml)
         copyStaticAsset("static/styles.css", outputDir.resolve("styles.css"))
+        copyStaticAsset("static/dashboard.js", outputDir.resolve("dashboard.js"))
         copyStaticAsset(VENDOR_BOOTSTRAP, outputDir.resolve("vendor/bootstrap.min.css"))
 
         val boroughPages = renderBoroughPages(data, outputDir)
@@ -212,6 +213,7 @@ public class DashboardRenderer {
         copyStaticAsset("static/styles.css", jbakeDir.resolve("assets/css/styles.css"))
         copyStaticAsset(VENDOR_BOOTSTRAP, jbakeDir.resolve("assets/css/bootstrap.min.css"))
         Files.createDirectories(jbakeDir.resolve("assets/js"))
+        copyStaticAsset("static/dashboard.js", jbakeDir.resolve("assets/js/dashboard.js"))
         Files.writeString(jbakeDir.resolve("assets/js/dashboard-data.json"), mapper.writeValueAsString(data))
         data.releaseIntegrity?.let { integrity ->
             mapper.writeValue(jbakeDir.resolve("assets/js/release-integrity.json").toFile(), integrity)
@@ -222,6 +224,7 @@ public class DashboardRenderer {
         html
             .replace("href=\"vendor/bootstrap.min.css\"", "href=\"css/bootstrap.min.css\"")
             .replace("href=\"styles.css\"", "href=\"css/styles.css\"")
+            .replace("src=\"dashboard.js\"", "src=\"js/dashboard.js\"")
 
     private fun recentSessions(
         sessions: List<SessionActivity>,

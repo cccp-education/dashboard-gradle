@@ -18,6 +18,18 @@ Feature: Dashboard static site generation
     And the borough page "Test" should contain "DSH-0"
     And the borough page "Test" should contain "status-done"
 
+  Scenario: Generate dashboard site with search and filter controls
+    Given a Gradle project with the dashboard plugin applied
+    And a foundry directory with INDEX.adoc containing epics:
+      | EPIC  | Subject   | Pts | Prio | Status  |
+      | DSH-0 | Bootstrap | 3   | P0   | TERMINE |
+    When I execute the "generateDashboard" task
+    Then the build should succeed
+    And the dashboard site should contain "borough-filter"
+    And the dashboard site should contain "dashboard.js"
+    And the borough page "Test" should contain "epic-filter"
+    And the borough page "Test" should contain "epic-status-filter"
+
   Scenario: Generate dashboard site with recent sessions
     Given a Gradle project with the dashboard plugin applied
     And a foundry directory with INDEX.adoc and SESSIONS_HISTORY.adoc for "DASHBOARD"

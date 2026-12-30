@@ -234,3 +234,17 @@ body {
 .back { display: inline-block; margin-bottom: 0.75rem; }
 .borough-progress { min-width: 16rem; }
 .borough-progress .progress { height: 10px; margin: 0.35rem 0; }
+
+/* DSH-8 P2 — client-side filters (offline local script) */
+[hidden] { display: none !important; }
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+.filter-bar input[type="search"],
+.filter-bar .form-control { max-width: 22rem; }
+.filter-bar .form-select { max-width: 12rem; }
+.filter-count { font-variant-numeric: tabular-nums; }

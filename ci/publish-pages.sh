@@ -32,6 +32,7 @@ snapshot="$work/snapshot"
 mkdir -p "$snapshot"
 cp "$site/index.html" "$snapshot/index.html"
 cp "$site/styles.css" "$snapshot/styles.css"
+cp "$site/dashboard.js" "$snapshot/dashboard.js"
 cp -R "$site/vendor" "$snapshot/vendor"
 for page in "$site"/borough-*.html; do
   [ -f "$page" ] && cp "$page" "$snapshot/"
