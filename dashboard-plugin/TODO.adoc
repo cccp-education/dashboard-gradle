@@ -39,3 +39,5 @@
 * `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
 * Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
+
+- [x] **CNV-HYG-3 rollout (S-244)** : `includeBuild` + `hygiene` + `CHANGELOG.md` + workflows SHA-pinned ; CI `52878415453` verte ; aucun bump/publication/tag ; surface consommateur **non**. Rapport `.agents/sessions/244-cnv-hyg-3-source-rollout.adoc`.

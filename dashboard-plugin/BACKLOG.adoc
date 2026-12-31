@@ -297,3 +297,8 @@ et DRM) + `dashboard-plugin/settings.gradle.kts` ; `ci/run.sh` passe
   candidat `dashboard-plugin 0.0.12` prêt localement ; prochaine décision pilote =
   GO release/train distant (tag `v0.0.12` + `workspace-bom 0.0.280`).
 * Rapport `.agents/sessions/242-release-train-local-0.0.12.adoc`.
+
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 244 — 2026-12-31)
+
+* `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `lint.yml` + `publish-pages.yml` SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales VERTES ; **CI `52878415453` verte** ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/244-cnv-hyg-3-source-rollout.adoc`.
