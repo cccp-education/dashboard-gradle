@@ -97,3 +97,9 @@
 
 * `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `lint.yml` + `publish-pages.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
 * Gates locales VERTES ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/244-cnv-hyg-3-source-rollout.adoc`.
+
+== Session 245 (2026-12-31) — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
+
+* `settings.gradle.kts` : catalogue `0.0.281` + settings plugin `0.0.62` ; locks `workspace-bom` `0.279 → 0.281` ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI `lint.yml` **verte** (`bdb25f1`) ; rappel `dashboard-plugin 0.0.12` publié Central + Portal (tag `v0.0.12`, `8b95d91`) ; aucun bump/publication/tag/train sur le rollout ; surface consommateur **non**.
+* Rapport `.agents/sessions/245-rollout-bom-0.0.281.adoc`.

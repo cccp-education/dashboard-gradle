@@ -1,5 +1,16 @@
 /home/cheroliv/workspace/foundry/public/dashboard-gradle/dashboard-plugin/PROMPT_REPRISE.adoc
 
+== Session 245 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `settings.gradle.kts` : catalogue `0.0.281` + settings plugin `0.0.62` ; locks `workspace-bom` `0.279 → 0.281` ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTS ; `compileKotlin compileTestKotlin` VERTS. CI `lint.yml` **verte** (`bdb25f1`).
+* Rappel : `dashboard-plugin 0.0.12` publié Central + Portal (tag `v0.0.12`, `8b95d91`). Aucun bump/publication/tag/train sur ce rollout ; surface consommateur **non**.
+* Rapport `.agents/sessions/245-rollout-bom-0.0.281.adoc`.
+
+:session: 246
+:date: 2026-12-31
+:etat: ✅ S-245 terminée — rollout catalogue workspace 0.0.281 + settings plugin 0.0.62.
+
 == Session 240 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).

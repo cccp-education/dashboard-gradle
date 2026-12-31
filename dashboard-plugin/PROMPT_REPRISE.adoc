@@ -1,7 +1,15 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 244 terminée → 245
-:session: 245
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 245 terminée → 246
+:session: 246
 :date: 2026-12-31
-:etat: ✅ S-244 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (`includeBuild` conditionnel + `hygieneConventions`, `CHANGELOG.md` racine, action `checkout-conventions-source`, `lint.yml`/`publish-pages.yml` SHA-pinned) ; gates locales VERTES ; aucun bump/publication/tag/train ; CI manuelle à déclencher.
+:etat: ✅ S-245 — Rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` (locks `workspace-bom` `0.279 → 0.281`, gardes statiques vertes, CI `lint.yml` verte) ; rappel : `dashboard-plugin 0.0.12` publié Central + Portal (tag `v0.0.12`, commit `8b95d91`). Aucun bump/publication/tag/train sur ce rollout.
+
+== Session 245 terminée — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `dashboard-plugin/settings.gradle.kts` : catalogue `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes statiques vertes : `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS. Aucun test local.
+* CI `lint.yml` **verte** (commit `bdb25f1`). Aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rappel publication antérieure : `dashboard-plugin 0.0.12` publié Central + Portal, tag `v0.0.12` (`8b95d91`, code identique au commit taggé, CI verte) ; aucun changement de surface plugin depuis.
+* Rapport `.agents/sessions/245-rollout-bom-0.0.281.adoc`.
 
 == Session 244 terminée — CNV-HYG-3 rollout (2026-12-31)
 
@@ -10,7 +18,7 @@
 * Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned`/`verifyChangelogEntry`/`verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
 * Rapport `.agents/sessions/244-cnv-hyg-3-source-rollout.adoc`.
 :epic_actif: DSH-8 P2 (reste mode sombre, page Santé, sync git boroughs)
-:epic_suivant: GO release/train distant `0.0.12` (tag `v0.0.12` + `workspace-bom 0.0.280`) OU DSH-8 P2 restant (mode sombre / page Santé)
+:epic_suivant: DSH-8 P2 restant (mode sombre / page Santé) ; `dashboard-plugin 0.0.12` déjà publié (tag `v0.0.12`)
 
 == Session 243 terminée — DSH-8 P2 filtres / recherche (2026-12-30)
 
