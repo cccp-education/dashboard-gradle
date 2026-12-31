@@ -1,7 +1,14 @@
-= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 243 terminée → 244
-:session: 244
-:date: 2026-12-30
-:etat: ✅ S-243 — DSH-8 P2 filtres/recherche client livrés (Panorama + fiches) ; gates vertes ; surface inchangée ; CI `lint.yml` `52856089020` success + `publish-pages.yml` `52856084660` success.
+= PROMPT_REPRISE — dashboard-gradle (ALGER) — session 244 terminée → 245
+:session: 245
+:date: 2026-12-31
+:etat: ✅ S-244 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (`includeBuild` conditionnel + `hygieneConventions`, `CHANGELOG.md` racine, action `checkout-conventions-source`, `lint.yml`/`publish-pages.yml` SHA-pinned) ; gates locales VERTES ; aucun bump/publication/tag/train ; CI manuelle à déclencher.
+
+== Session 244 terminée — CNV-HYG-3 rollout (2026-12-31)
+
+* `dashboard-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`).
+* `CHANGELOG.md` racine ; action `.github/actions/checkout-conventions-source/action.yml` ; `lint.yml` + `publish-pages.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned`/`verifyChangelogEntry`/`verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/244-cnv-hyg-3-source-rollout.adoc`.
 :epic_actif: DSH-8 P2 (reste mode sombre, page Santé, sync git boroughs)
 :epic_suivant: GO release/train distant `0.0.12` (tag `v0.0.12` + `workspace-bom 0.0.280`) OU DSH-8 P2 restant (mode sombre / page Santé)
 

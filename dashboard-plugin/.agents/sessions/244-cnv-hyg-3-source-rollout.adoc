@@ -1,0 +1,43 @@
+= Session 244 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (dashboard-gradle)
+:date: 2026-12-31
+:session: 244
+:us: CNV-HYG-3 (rollout, vague 4)
+:borough: ALGER — dashboard-gradle (N3)
+
+== Mission
+
+Généraliser le rollout CNV-HYG-3 par substitution source de `conventions-plugin`,
+sans release, sans bump (`conventions-plugin` reste `0.0.61`, `dashboard-plugin`
+reste `0.0.12`), sans publication, sans tag ni train.
+
+== Livré
+
+* `dashboard-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source
+  `conventions-gradle`.
+* `dashboard-plugin/build.gradle.kts` : `id("education.cccp.build.hygiene")` +
+  `hygieneConventions` (`actionsPinned.rootDir` racine dépôt,
+  `changelog.file = "../CHANGELOG.md"`, `evals` défauts).
+* `CHANGELOG.md` racine créé ; action `.github/actions/checkout-conventions-source/action.yml` ;
+  `lint.yml` + `publish-pages.yml` actions SHA-pinned + checkout conventions ;
+  `.gitignore` `.deps`.
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins --offline -q` | ✅ VERT
+| `./gradlew verifyActionsPinned verifyChangelogEntry verifyEvals --offline` | ✅ VERT
+|===
+
+== Gouvernance
+
+* `PROMPT_REPRISE.adoc` (S-244), `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Rapport `.agents/sessions/244-cnv-hyg-3-source-rollout.adoc`.
+
+== Bilan
+
+* Aucun bump/publication/tag/train, zéro secret, zéro Python ; surface
+  consommateur **non** ; CI `lint.yml` manuel à déclencher après push.
