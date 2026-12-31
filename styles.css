@@ -1,0 +1,250 @@
+/* Dashboard Workspace CCCP — Thème statique */
+
+:root {
+    --status-done: #198754;
+    --status-in-progress: #0d6efd;
+    --status-planned: #6c757d;
+    --status-blocked: #dc3545;
+    --bg-dashboard: #f8f9fa;
+}
+
+body {
+    background-color: var(--bg-dashboard);
+    color: #212529;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.dashboard-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.dashboard-card .card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 1.25rem;
+}
+
+.stats-card {
+    border: none;
+    border-radius: 0.5rem;
+    color: #fff;
+}
+
+.stats-card .card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.stats-card .display-6 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.stats-done { background-color: var(--status-done); }
+.stats-in-progress { background-color: var(--status-in-progress); }
+.stats-planned { background-color: var(--status-planned); }
+.stats-blocked { background-color: var(--status-blocked); }
+
+.status-badge {
+    display: inline-block;
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.375rem;
+    color: #fff;
+}
+
+.status-done { background-color: var(--status-done); }
+.status-in-progress { background-color: var(--status-in-progress); }
+.status-planned { background-color: var(--status-planned); }
+.status-blocked { background-color: var(--status-blocked); }
+
+.status-row.status-done { background-color: rgba(25, 135, 84, 0.05); }
+.status-row.status-in-progress { background-color: rgba(13, 110, 253, 0.05); }
+.status-row.status-planned { background-color: rgba(108, 117, 125, 0.03); }
+.status-row.status-blocked { background-color: rgba(220, 53, 69, 0.08); }
+
+.activity-item {
+    border-left: 4px solid var(--status-in-progress);
+    padding-left: 1rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.borough-header {
+    background-color: #e9ecef;
+}
+
+.borough-header td {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+/* Timeline styles */
+.timeline {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 2rem;
+    width: 2px;
+    background-color: #dee2e6;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 1.55rem;
+    top: 0.25rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background-color: var(--status-planned);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #dee2e6;
+}
+
+.timeline-marker.status-DONE {
+    background-color: var(--status-done);
+    box-shadow: 0 0 0 2px var(--status-done);
+}
+
+.timeline-marker.status-IN_PROGRESS {
+    background-color: var(--status-in-progress);
+    box-shadow: 0 0 0 2px var(--status-in-progress);
+}
+
+.timeline-marker.status-PLANNED {
+    background-color: var(--status-planned);
+    box-shadow: 0 0 0 2px var(--status-planned);
+}
+
+.timeline-content {
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+/* ── DSH-BOUNDARY-4 — Panorama 3 zones (35/35/30) ───────────── */
+.panorama {
+    display: grid;
+    grid-template-columns: 35fr 35fr 30fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+@media (max-width: 1199px) {
+    .panorama { grid-template-columns: 1fr; }
+}
+
+.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.path li {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-left: 4px solid #adb5bd;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.75rem;
+}
+.path li[data-state="ready"],
+.path li[data-state="done"] { border-left-color: var(--status-done); }
+.path li[data-state="in-progress"] { border-left-color: #f0a92c; }
+.path li[data-state="blocked"] { border-left-color: var(--status-blocked); }
+.path .ring { font-weight: 700; color: var(--status-in-progress); margin-right: 0.35rem; }
+.path .stat { font-variant-numeric: tabular-nums; font-weight: 600; }
+.path .mini {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.45rem 0 0.3rem;
+}
+.path .mini > span { display: block; height: 100%; background: var(--status-in-progress); }
+
+.milestones li { display: grid; grid-template-columns: 0.9rem 1fr; gap: 0 0.5rem; padding: 0.3rem 0; }
+.milestones .dot {
+    width: 0.6rem; height: 0.6rem; border-radius: 50%;
+    background: var(--status-planned); margin-top: 0.35rem;
+}
+.milestones .dot-DONE { background: var(--status-done); }
+.milestones .dot-IN_PROGRESS { background: #f0a92c; }
+.milestones small { grid-column: 2; }
+
+.bars { display: grid; gap: 0.45rem; }
+.bar-row { display: grid; grid-template-columns: 9.5rem 1fr 3.2rem; align-items: center; gap: 0.6rem; }
+.bar-row .name {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #212529;
+}
+.bar-row .bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.bar-row .bar > span { display: block; height: 100%; background: var(--status-in-progress); }
+.bar-row .pct { text-align: right; font-variant-numeric: tabular-nums; color: #6c757d; font-size: 0.8rem; }
+
+.dag-levels { display: grid; gap: 0.6rem; }
+.dag-level { border-top: 1px solid #e9ecef; padding-top: 0.5rem; }
+.dag-level h3 { margin: 0 0 0.35rem; color: var(--status-in-progress); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 999px;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.78rem;
+    color: #212529;
+}
+.chip .dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--status-done); }
+
+.back { display: inline-block; margin-bottom: 0.75rem; }
+.borough-progress { min-width: 16rem; }
+.borough-progress .progress { height: 10px; margin: 0.35rem 0; }
+
+/* DSH-8 P2 — client-side filters (offline local script) */
+[hidden] { display: none !important; }
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+.filter-bar input[type="search"],
+.filter-bar .form-control { max-width: 22rem; }
+.filter-bar .form-select { max-width: 12rem; }
+.filter-count { font-variant-numeric: tabular-nums; }

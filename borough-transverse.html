@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transverse — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">workspace-backlog</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Transverse</h1>
+                    <p class="text-muted mb-0">
+                        <span>workspace-backlog</span> —
+                        <span>DAG GBL</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    <p class="text-muted mb-0">EPICs globaux (BACKLOG racine)</p>
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">16 %</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="16">
+                        <div class="progress-bar bg-success" style="width:16%"></div>
+                    </div>
+                    <small class="text-muted">90 / 556 pts — 5 / 26 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">26 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">26 / 26</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GBL-001</td>
+                                <td>Dashboard React Flow interactif — analyse Understand-Anything + création borough dashboard-flow-gradle</td>
+                                <td>GBL</td>
+                                <td>13</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-002</td>
+                                <td>Stratégie Distribution Contenu — calendrier éditorial, upload YouTube/TikTok automatisé, dashboard analytics. **Consomme le `CampaignBundle` de CAP-VIRAL** (capsule) = {vidéo + métadonnées + thumbnail + plateforme + langue} ; le recadrage 9:16 appartient à capsule (CAP-VIRAL US-2), pas à GBL-002</td>
+                                <td>GBL</td>
+                                <td>14</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>GBL-003</td>
+                                <td>*CORPUS FPA → CONTEXTE AUGMENTÉ (MVP0 critical path)* — mettre le corpus FPA (`office/metiers/FPA`) en documents exploitables pour le contexte augmenté des agents, via la chaîne graphify → codex → codebase → training/bakery/document (GBL-003.5 = TRN-11 training, transféré S-216 bakery / S-070 training). + extension OCR-QUALITY (détection auto images problématiques + transcriptions douteuses, 4 US ~11 pts) + extension RENAME Vagues 1-2 exécutées (FPA/CDA purgés) + Vague 3 REAC/AFNOR/SPG/SPD à confiner (~8.5 pts, 6 boroughs)</td>
+                                <td>GBL</td>
+                                <td>37</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>GBL-004</td>
+                                <td>*FRONTIÈRE DASHBOARD (OSS) + PILOTAGE INTERACTIF (privé)* — figer le découpage ALGER (pilotage/chiffres) / Brooklin Flow (navigation/structure) / Edster (interactif privé) ; vitrine OSS statique, interactif avec état en privé (Edster + plugin paiement JHipster non-OSS)</td>
+                                <td>GBL</td>
+                                <td>26</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>GBL-005</td>
+                                <td>*PIPELINE FORMATION — référence unique de vision* — trancher les 6 contradictions CR-GLOBALE-005 (qui possède SPG, contrat SPG/SPD, statut corpus, socle LLM, pipeline aval, produit nommé) + acter l&#39;architecture 4 acteurs (training producteur / bureau gardien office / academy consommateur Moodle+opencode+BYOK / edster pilote génération) + Q1 (régénération guidée) + Q2 (FPA première formation vendable) + réutilisation des 14 contrats `runtime-contracts` dormants (publiés 0.0.1, zéro implémenteur)</td>
+                                <td>GBL</td>
+                                <td>3</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>GBL-006</td>
+                                <td>*COPY MULTI-MARCHÉ — authoring natif 22 langues* — le moteur de copy **traduit** (DeckTranslator, TranscriptPromptBuilder) mais ne **génère** pas nativement ; `ArticleGenerator` retombait en français pour 20 langues (fixé S-217) ; aucun concept de marché/culture/hook/caption ; copy plateforme inexistante. Architecture : `ContentSeed` → `MarketProfile[22]` (one-time) → `PlatformFormat[3]` → `CopyPiece` (66 expressions natives/jour). Conditionne la portée réelle des 22 marchés de `PROJECTION_FINANCIERE` v2</td>
+                                <td>GBL</td>
+                                <td>27</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GBL-007</td>
+                                <td>*PROPRIÉTÉ DU PIPELINE PLANTUML (bloc diagramme de bout en bout)* — le bloc PlantUML n&#39;a pas de propriétaire unique : document réimplémente une logique pauvre (`PlantUmlClassifier`/`PlantUmlStrategy`) alors que plantuml-gradle possède un domaine `boundary` riche (PLT-BOUNDARY, 26 pts) **jamais consommé** (grep=0). Symptômes réels en production : **D1** SVG blancs (`Saxon-HE:11.4` émis via `document-plugin → epubcheck:5.2.1`) et **D2** variantes non rendues (traduction casse `\n` → `Syntax Error?` → bloc dégradé en listing). Architecture cible : contrat N0 `plantuml-contracts` + port `PlantUmlTranslationPort` implémenté par plantuml-gradle, document/bakery délèguent</td>
+                                <td>GBL</td>
+                                <td>22</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-blocked" data-status="BLOQUE">
+                                <td>GBL-008</td>
+                                <td>*CORPUS PROPRE AVANT GÉNÉRATION + PLANNING/WORKFLOW FIGÉS* — la génération SPG/SPD (A2 training) est **gelée** tant que le livre FPA n&#39;est pas nettoyé (`[ILLISIBLE]`=0, EPUB VALID, tableaux complets — G1/G2/G3) **et** que le RAG n&#39;est pas **ré-ingéré depuis la version propre** (G4 : `chunks.json` `[ILLISIBLE]`=0, source = `livre-navigable`). Constat : le RAG actuel (387 chunks) est bâti sur la version plate stale S-078 (`codex-out/book.md`), 19 chunks `[ILLISIBLE]` + pollution TOC. Le pipeline devient une **porte** `corpus-clean → RAG-clean → generate` ; planning de génération (`C0 corpus → C1 RAG → G → D → B → V`) et workflow figés</td>
+                                <td>GBL</td>
+                                <td>20</td>
+                                <td>
+                                    <span class="status-badge status-blocked">BLOQUE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-009</td>
+                                <td>*CHAÎNE MARKETING — acquisition par le contenu (top of funnel)* — relie les 3 EPICs éclatés du funnel : `GBL-006` (copy natif 22 langues, **bakery écrit**) → `CAP-VIRAL` (moteur viral, **capsule produit + ancre contexte N1**) → `GBL-002` (publication, **distribue**). Contrat de passation = `CampaignBundle`. Fixe l&#39;ordre + les boundaries : un seul propriétaire par verbe (écrire / produire / publier). Constat : le **moteur viral ✅ LIVRÉ** (CAP-VIRAL 14/14 S-142, CAP-SHORT 6/6, CAP-VIRAL-E2E 3/3) — reste GBL-006 (copy) + GBL-002 (distribution)</td>
+                                <td>GBL</td>
+                                <td>3</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-010</td>
+                                <td>*ARBRE DE TRADUCTION DU SITE (deux branches : template + data/AST/plantuml)* — modéliser la traduction d&#39;un site comme un arbre : **branche A Templates** (jbake/Thymeleaf, les pages — bakery) et **branche B Data/articles** (chaque article = un document → AST AsciiDoc → feuille `[plantuml]` — document + plantuml). Un nœud, un propriétaire, un **statut** (`MISSING`/`PENDING`/`TRANSLATED`/`BROKEN`) ; audit d&#39;arbre unifié + validation pour **reprise en mode économie d&#39;encre**. Englobe `GBL-007` (feuille plantuml) et s&#39;adosse à `BKY-TREE` (composite)</td>
+                                <td>GBL</td>
+                                <td>18</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-011</td>
+                                <td>*ACCESSIBILITÉ DU LIVRABLE FORMATION (WCAG 2.1 AA / RGAA 4.1 ; public en situation de handicap)* — rendre le livrable de bout en bout conforme et **prouvé** : contenu authoré accessible dès le contrat SPG/SPD (training), supports HTML/EPUB accessibles + limites PDF déclarées (document), vidéo sous-titrée **et** audiodécrite (capsule), Moodle/opencode audités + porte d&#39;acceptation (academy), poste bootable avec lecteur d&#39;écran et Braille (magic-stick), vitrine publique conforme (talaria). Un seul propriétaire par couche ; aucune promesse d&#39;accessibilité sans mesure.</td>
+                                <td>GBL</td>
+                                <td>53</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GBL-012</td>
+                                <td>*CANAL DE PUBLICATION UNIQUE — JITPACK* — mettre en sécurité la chaîne de publication en basculant **toute** la distribution publique sur JitPack (Sonatype quota épuisé jusqu&#39;au 2026-12-01, contraintes Plugin Portal, divergence de coordonnées entre canaux). Un artefact = un canal = un nom = une version ; BOM + catalogue servis par JitPack ; `foundry/private/**` et `office/**` exclus. EPIC porté par `conventions-gradle` (CNV-17)</td>
+                                <td>GBL</td>
+                                <td>24</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-013</td>
+                                <td>*PORTABILITÉ DE LA CI (image + scripts + adapters)* — sortir la logique de CI du YAML : image de runtime unique (`cccp-ci-base`) sur **deux canaux séparés** — Docker Hub `cccpeducation` (boroughs publics) / `cheroliv` (unités privées/office) — scripts `ci/run.sh &lt;job&gt;` à code de sortie strict (audités R1/R2, étendus R3/R4/R5), adapters GitHub Actions fins. GitLab CI reste **caduc par défaut** (YAGNI). Inventaire : **60 workflows / 28 unités** (21 dépôts publics / 6 unités privées + template / hub `office`), 7 actions composites publiques, 3 actions office dupliquées ×4 en `.ci-mirror`. Porte P1→P4 (statique, exécution CI, portabilité runner Docker, hygiène)</td>
+                                <td>GBL</td>
+                                <td>52</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-014</td>
+                                <td>*CANAL DE PUBLICATION DUAL (Central/Portal + JitPack)* — rendre la publication bi-canal sans branche permanente : le canal est une **propriété du build** (`-Pchannel=central` ou `jitpack`, défaut `jitpack` jusqu&#39;au reset 2026-12-01), `settings.gradle.kts` conditionnel (markers `education.cccp.*` vs shim `useModule(...)`), deux catalogues/BOM dérivés d&#39;une **seule source de versions**, un tag `vX.Y.Z` = un commit. Invariants : un canal = un catalogue, zéro mélange, BOM Central = `platform` / BOM JitPack ≠ `platform`, POM `url`/`scm` exact (Sonatype 130791), aucune branche permanente. Gardes : `ChannelConsistency`, `CatalogueNoMix`, `PomMetadataHygiene`, `TagPresent`, `PublishChannelGuard`. Owners : `conventions-gradle` + `workspace-bom`</td>
+                                <td>GBL</td>
+                                <td>34</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-015</td>
+                                <td>*BOROUGH IMAGE (Dakar)* — nouveau borough public OSS **Apache 2.0** `foundry/public/image-gradle/` (N2) : génération et dérivés d&#39;images (illustrations, cartes Open Graph, miniatures) via providers LLM (Pollinations, HuggingFace, Qwen-Image) ; extraction du moteur `bakery.image.*` (EPIC `BKY-ARTICLE-IMAGES` S-286/S-287), bakery devient consommateur ; consommateurs slider/capsule/document ; DAG N2, zéro dépendance N2 frère</td>
+                                <td>GBL</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-016</td>
+                                <td>*ASCIIDOC-KERNEL — contrat de lecture neutre + bascule d&#39;engine* — nouveau N1 public Apache 2.0 `foundry/public/asciidoc-kernel-gradle/` : modèle neutre (document/blocs/inlines/`BlockMetadata`/`SourceLocation`) + port `AsciiDocEngine` + resolver + adapters `AsciidoctorJEngine` (référence) et `AsciidocKmpEngine` (ASG) + suite de contrat (fixture + 5 decks). Pattern `video-kernel` ; renderer hors v1 (AsciidoctorJ garde HTML/PDF/EPUB). Consommateurs : hyperframes (HF-ASCIIDOC-KERNEL) et document (DOC-ASCIIDOC-KERNEL) ; publication `0.1.0` + catalogue MEMPHIS `0.0.177` (MEM-CAT-ASCIIDOC-KERNEL). Constat : `asciidoc-kmp 0.1.5` publié sans préprocesseur ligne-à-ligne (US-8 conditionnée à une release amont)</td>
+                                <td>GBL</td>
+                                <td>23</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-017</td>
+                                <td>*BOUCLE DE DÉVELOPPEMENT DÉCOUPLÉE DE LA PUBLICATION* — la boucle de dev est **soumise au temps de publication** de Maven Central : un changement interne déclenche bump `workspace-bom` → publication BOM → attente propagation → repin → build → publication consommateur → attente. Mesure : **86 versions de catalogue en 14 jours** (`0.0.144`→`0.0.230`, ≈ 6,1/j), ≈ 18 des 24 sessions `S-399→S-422` sont des bumps, latence &gt; 30 min (S-397c), et 3 incidents *stale* documentés (codebase 0.0.16 sans `pages`, POM capsule→BOM 0.0.43, course `mavenLocal` S-226). **Deux phrases** : (1) aucun consommateur ne compile contre un artefact interne de Central → **substitution par source `includeBuild`** (agnostique de la version → tue le stale) ; (2) aucune publication par US → **train planifié**. Livrables : `sources.yml` (provenance : repo/subdir/layer/mode, **zéro version**) + `sources.lock.yml` (SHAs du dernier run vert = base de diff) dans `workspace-bom` ; parapluie composite **généré** (fermeture transitive depuis les pins du catalogue) ; `excludeGroup(&quot;education.cccp&quot;)` structurel ; `surface.txt` + règle de non-bump ; `release.lock.yml` (train). Gardes : `verifySourceManifest`, `verifySourceRefsPinned`, `verifyThirdPartyVersionsFromWorkingTree`, `verifyLayerMonotonicity`, `verifyDagAcyclic`, `verifyNoRemoteInternalResolution`, `verifyNoPublicationInIntegrationMode`, `verifyBumpMatchesSurface`, `verifyTrainLockMatchesTags`</td>
+                                <td>GBL</td>
+                                <td>31</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-018</td>
+                                <td>*FACTORISATION DES GARDES DE GOUVERNANCE DANS `conventions` (N0)* — la même logique de garde est **recopiée** dans presque chaque build : `*PluginPublicationTest` (pin local == version publiée du catalogue) **≥ 8** boroughs (codex, bakery, graphify, codebase, plantuml, planner, readme, capsule), caractérisation du POM publié (`dependencyManagement` → `workspace-bom`) **≥ 2** + `PomMetadataHygiene` (bug réel : POM `capsule 0.0.3` importait `workspace-bom:0.0.43`, S-165), bloc `settings.gradle.kts` (pluginManagement, canal, catalogue `from(files)`, nmcp `?: &quot;&quot;`) **57** settings, partition + garde de couverture des shards Cucumber **5** (codebase, bakery, slider, capsule, plantuml), dérivation de version depuis le catalogue (tous les N2), garde de surface à naître. **Principe : logique en N0, donnée au borough** — la version publiée est **injectée** par Gradle, jamais lue dans un dépôt voisin (`D5-RACE`, S-029). **3 vagues** : V1 *maintenant* (`verifyPublishedPin`, `verifyPublishedPom`, `printNextVersion` — aucune API de build modifiée, 9 pts) ; V2 *après GBL-017-2/3* (`verifyBumpMatchesSurface`, `CucumberShardPartition` + `verifyShardCoverage`, `workspaceVersion(alias)`, settings plugin `build.workspace` — 11 pts, car aujourd&#39;hui chaque extraction coûte une release + repin ×26, S-070) ; V3 verrou anti-régression + mesure du surcoût `check` (2 pts). **Distinct de CNV-19** (lignes de build, clos S-066 ; son `US-19.6` « garde d&#39;hygiène » était **CADUQUE au ROI**) : ici chaque garde remplace une copie **qui existe déjà et échoue**.</td>
+                                <td>GBL</td>
+                                <td>22</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-019</td>
+                                <td>*SMOKE DE LIVRABLE — la boucle jusqu&#39;à l&#39;usage* — GBL-017 optimise `code → build → intégration` ; les étages **USAGE** et **SIGNAL** n&#39;existent pas. **Le CI peut être vert et le livrable cassé** : `generateCompositeContext` jamais exécuté (S-220, `Serializer for class &#39;Any&#39;`), `LlmOcrEngine` mort (S-100), HyperFrames **1080×1920 / 1 s** avec un test qui assertait `durée &gt; 0` (S-031), `codebase 0.0.16` sans `pages` → consommateur rouge (S-272), `NoOp` processors validant le câblage (CAP-AUDIO S-106, CAP-MP4 S-100), `plan.json` jamais exécuté (planner). **Vision** : un smoke par borough qui produit l&#39;artefact final sur une **fixture réelle réduite** (contenant au moins un défaut du domaine : `[ILLISIBLE]`, image manquante, attribut non résolu), avec **LLM factice déterministe et binaires réels** (ffprobe, AsciidoctorJ, PDFBox, epubcheck, Playwright si requis), et vérifie une **propriété d&#39;usage** : PDF pages + TOC + EPUB `VALID`, MP4 durée/résolution/**piste audio**/sous-titre, `chunks.json` + taux de jointure + doute transporté, HTML N sections + 0 `include::` non résolu, site N pages + 0 lien cassé, `plan.json` **exécuté**, retrieve similarité ≥ plancher. **Mécanique en N0, assertion au borough** : `smokeTest` (`@Tag(&quot;smoke&quot;)`, exclue de `check` — patron `unitOllama` S-279), domaine `SmokeReport`/`DeliverableCheck`, `build/smoke/report.json`, garde `verifySmokeCoverage`. 3 pilotes (`document`, `capsule`, `codex`), puis 6 boroughs. **Non bloquant**, promu requis sur `main` après 2 semaines vertes. `report.json` alimente ALGER (SIGNAL) et porte le SHA du lock.</td>
+                                <td>GBL</td>
+                                <td>23</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-020</td>
+                                <td>*BOUCLE LOCALE DE LA BUILD LOGIC* — le goulot n&#39;est pas la CI mais la **publication comme primitive d&#39;itération** : la logique de build n&#39;est visible qu&#39;après `publish` + propagation. Décisions : **mode source** (`pluginManagement.includeBuild` de `conventions` sous `-Pbuild.conventions=source`, jamais en CI/train), **porte locale `workspaceVerify`** (fixture 2 builds + gardes + compile, ≤ 10 s), **golden tests** des scripts générés (3 fixtures), **tests scoped** autorisés en local pour la build logic, **KPIs de boucle** (édition→preuve, releases/US). Options écartées : snapshot auto (reste une publication), retour `buildSrc` (directive S-428), dépôt fichier par session (repli si isolation). 6 US ≈ 15 pts. Owner `MEMPHIS` + `ABIDJAN`.</td>
+                                <td>GBL</td>
+                                <td>15</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-021</td>
+                                <td>*BUDGET DE RELEASE — remplacer l&#39;itération par publication* — la release est devenue une **primitive d&#39;itération** (`conventions 0.0.36→0.0.46` en 36 h, dont 4 en S-430). Décisions : **une release par US** (jamais par correction), **le train publie** (GBL-017 US-5/D12 : publication groupée N0→N4, tags, propagation unique, `release.lock.yml`), **la surface gate le bump** (US-4/D10), budgets (`conventions` ≤ 1/semaine hors train, catalogue ≤ 1/jour, 1 run CI de validation par US), **CI scopée** (entrées `scope`). 5 US ≈ 13 pts. Owner `MEMPHIS` (`MEM-RELEASE-BUDGET`).</td>
+                                <td>GBL</td>
+                                <td>13</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-022</td>
+                                <td>*BUMP EXPLICITE — la version n&#39;est pas une entrée de boucle* — la vague Central a duré **&gt; 1 h** ; un bump ne peut pas bloquer la boucle. Le bump n&#39;arrive **que** par la tâche dédiée. Décisions : version = état publié ; `workspaceNextVersion` (lecture) ; **`workspaceBump` seul écrivain** (catalogue + projection + `release/pending.yml`, jamais câblé) ; ordre du train **publish → propagation 200 → catalogue → lock** ; `verifyVersionPinned` (garde `check`). 6 US ≈ 14 pts. Owner `MEMPHIS` + `ABIDJAN`.</td>
+                                <td>GBL</td>
+                                <td>14</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GBL-024</td>
+                                <td>*POS-FAIL-CLOSED — un modèle POS incomplet ne produit plus un faux vert* — `PosSpec` avait des sous-objets à défauts vides : une section absente ou une faute de frappe désactivait silencieusement la garde consommatrice. Livré : `PosSpecValidator` (sections/champs obligatoires, regex compilables, diagnostic `[code] path`), `pos.schemaVersion`, `loadPosSpec` fail-fast, tests 5/5 + `posTest` réel, scaffold `site-pos` complété en data-free. 5 US ≈ 8 pts. Owner `BAKERY` + `talaria`.</td>
+                                <td>GBL</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-026</td>
+                                <td>*RELEASE INTEGRITY — de la publication à la preuve* — la publication est outillée (canal dual, train, budget, bump, smoke) mais un train peut être vert sur des preuves **partielles** : `verifyTrainLockMatchesTags` compare le **nom** du tag (pas `vX^{}` == `ref`), `awaitPropagation` ne sonde que le POM, checksums/signatures/SBOM non vérifiés, smoke non gaté sur la version servie, rollback non outillé. 6 US ≈ 15 pts : identité tag/commit, propagation complète (POM+module+artefact+`.sha256`+`.asc`), checksum local↔servi, signature vérifiée, SBOM/provenance, smoke de release + yank. Owners `MEMPHIS` + `ABIDJAN` + boroughs.</td>
+                                <td>GBL</td>
+                                <td>15</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>GBL-034</td>
+                                <td>*R2DBC-ONLY — éliminer JDBC de la persistance PostgreSQL* — décision pilote : pas de JDBC en l’état ; `DriverManager`/`java.sql`/`jdbc:postgresql` interdits dans le code gouverné. Le legacy `codebase.rag.VectorStore` est porté en R2DBC (store code-index), les deux domaines (code source vs corpus) restent distincts (décision CB-STORE-UNIFY maintenue). `runBlocking` confiné aux frontières Gradle ; codec `vector(384)` explicite ; garde `verifyNoJdbc` dans `conventions` ; BOM sans `postgresql-jdbc` ; arbitrage jhipster (supprimer ou porter). 8 US ≈ 15 pts. Owners `Queens` + `MEMPHIS` + `ABIDJAN` + `Philly`.</td>
+                                <td>GBL</td>
+                                <td>15</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GBL-035</td>
+                                <td>*MATURITÉ SLIDER — le deck de formation au niveau produit de Bakery* — décision pilote : Bakery est gelé fonctionnellement (référence) ; Slider, incontournable pour l&#39;animateur de formation, est porté au même ordre de maturité. 7 US ≈ 23 pts : preuves + doc + Kover, i18n 22 langues &amp; variantes déterministes (`scan*`/`repair*`, zéro écriture sur échec/refus), support handout délégué `document` N2 via runner N3, matrice de capacités `RevealJsRenderer` (`asciidoc-kernel` N1) + a11y mesurée, livraison multi-cible + smoke GBL-019, release train + dogfooding formation. Aucun import N2→N2 (pas de dépendance à `bakery-plugin`). Owners `slider` (MIAMI) + `asciidoc-kernel` + `document` + `capsule` + `training` + `runner` + `workspace-bom`.</td>
+                                <td>GBL</td>
+                                <td>23</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        
+                        <li class="list-group-item text-center text-muted py-4">
+                            Aucune session récente
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

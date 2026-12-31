@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">dashboard-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Dashboard</h1>
+                    <p class="text-muted mb-0">
+                        <span>dashboard-gradle</span> —
+                        <span>DAG N3</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    <p class="text-muted mb-0">Dashboard vision/avancement</p>
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">77 %</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="77">
+                        <div class="progress-bar bg-success" style="width:77%"></div>
+                    </div>
+                    <small class="text-muted">69 / 90 pts — 12 / 13 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">13 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">13 / 13</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-0</td>
+                                <td>Bootstrap gouvernance + structure projet</td>
+                                <td>P0</td>
+                                <td>3</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-1</td>
+                                <td>Plugin scaffold + build + publication</td>
+                                <td>P0</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-2</td>
+                                <td>Crawler INDEX.adoc → JSON pivot</td>
+                                <td>P0</td>
+                                <td>13</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-3</td>
+                                <td>Dashboard theme JBake + vues Thymeleaf</td>
+                                <td>P0</td>
+                                <td>13</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-10</td>
+                                <td>Site JBake-compatible consommable par bakery-gradle</td>
+                                <td>P1</td>
+                                <td>5</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-4</td>
+                                <td>EPIC matrix — tableau borough × statut</td>
+                                <td>P1</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-5</td>
+                                <td>DAG visualization — graphe N0→N4</td>
+                                <td>P1</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-6</td>
+                                <td>Timeline roadmap — jalons MVP0</td>
+                                <td>P1</td>
+                                <td>5</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-7</td>
+                                <td>Integration runner-gradle + deploiement</td>
+                                <td>P1</td>
+                                <td>5</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-9</td>
+                                <td>Serveur local `serve` + audit/correction du rendu `generateDashboard`</td>
+                                <td>P1</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GBL-030 (CVE dashboard)</td>
+                                <td>Remédiation CVE Thymeleaf/Jackson</td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>PUB</td>
+                                <td>Publication Maven Central nmcp</td>
+                                <td>P1</td>
+                                <td>5</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>DSH-8</td>
+                                <td>Git Sync — refresh par clone/pull git des boroughs</td>
+                                <td>P2</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S229</strong>
+                                <small class="text-muted">2026-12-18</small>
+                            </div>
+                            <p class="mb-1">**GBL-019 US-5** — ingestion des verdicts de smoke (`build/smoke/report.json`) : `SmokeSummary`/`SmokeReportReader` tolérant, `CrawlDashboardTask.smokeFiles`, carte « Smoke livrable » (PASS/FAIL, plugin, durée, lock SHA court), repli plugin par chemin ; 3 tests ; `Check · dashboard` verte</p>
+                            <small class="text-muted">DashboardData.kt, SmokeReportReader.kt, CrawlDashboardTask.kt, DashboardPlugin.kt, DashboardPage.kt, DashboardRenderer.kt, dashboard.thyme, 3 tests, .agents/sessions/229-smoke-verdicts-ingestion.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S227</strong>
+                                <small class="text-muted">2026-11-15</small>
+                            </div>
+                            <p class="mb-1">**GBL-014-5 / hygiène DRM / GBL-014-4 / GBL-013-10** — canal de publication conditionnel (`-Pchannel`, défaut `jitpack`) sur `settings.gradle.kts` racine (bloc `pluginManagement` + shim module `dashboard-plugin` + DRM) et `dashboard-plugin/settings.gradle.kts` ; hygiène DRM (`16b4a1c`) ; shim `conventions-plugin 0.0.19` ; `checkout@v7` + `setup-gradle@v6` ; image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 ; CI `Lint` verte sur les 5 commits</p>
+                            <small class="text-muted">settings.gradle.kts, dashboard-plugin/settings.gradle.kts, ci/run.sh, .github/workflows/lint.yml, .agents/sessions/227-gbl-014-5-channel-rollout.adoc, .agents/INDEX.adoc, .agents/SESSIONS_HISTORY.adoc, .agents/archives/COMPLETED_TASKS_ARCHIVE_2026-11.adoc, PROMPT_REPRISE.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S219</strong>
+                                <small class="text-muted">2026-11-14</small>
+                            </div>
+                            <p class="mb-1">CNV-17 : JitPack canal unique — catalogue `ws` JitPack `0.0.136`, shim `conventions-plugin:0.0.17` (sans `v`), JitPack en résolution ; CI `Lint` verte `43469669403` / `43463753298`</p>
+                            <small class="text-muted">settings.gradle.kts, .agents/sessions/219-cnv-17-jitpack-channel.adoc, .agents/SESSIONS_HISTORY.adoc, .agents/INDEX.adoc, PROMPT_REPRISE.adoc, BACKLOG.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S217</strong>
+                                <small class="text-muted">2026-10-12</small>
+                            </div>
+                            <p class="mb-1">Fix cross-borough : tolérance CI des credentials nmcp (`:` error → `&quot;&quot;` dans `settings.gradle.kts`) — débloque le job `runAllTests` MEMPHIS (échouait `ossrhUsername not found` à la configuration) ; `./gradlew help` VERT</p>
+                            <small class="text-muted">settings.gradle.kts, .agents/sessions/217-nmcp-settings-ci-tolerance.adoc, PROMPT_REPRISE.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S216</strong>
+                                <small class="text-muted">2026-09-14</small>
+                            </div>
+                            <p class="mb-1">Cadrage EPIC DSH-BOUNDARY (frontière ALGER / Brooklin Flow / Edster) — 6 constats, 13 décisions (dont templating Thymeleaf unique + Phase 0), 9 US ~31 pts, absorption DFL-1/2/3/7, scaffold prototype/ + exclusion processResources</p>
+                            <small class="text-muted">.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc, .agents/sessions/216-cadrage-dsh-boundary.adoc, AGENT.adoc, BACKLOG.adoc, INDEX.adoc, PROMPT_REPRISE.adoc, SESSIONS_HISTORY.adoc, src/main/resources/prototype/README.adoc, src/main/resources/prototype/mock/dashboard-data.mock.json, build.gradle.kts</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S215</strong>
+                                <small class="text-muted">2026-09-07</small>
+                            </div>
+                            <p class="mb-1">1re release Maven Central dashboard-plugin 0.0.1 (bundle `e0619a49`, repo1 200) + adoption version catalog ws 0.0.34 (ROLLOUT-6 MEMPHIS) — fix creds nmcp settings, check 58/0 baseline</p>
+                            <small class="text-muted">settings.gradle.kts, dashboard-plugin/build.gradle.kts, .agents/sessions/215-release-central-0.0.1-adoption-catalog.adoc, PROMPT_REPRISE.adoc, INDEX.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S011</strong>
+                                <small class="text-muted">2026-06-28</small>
+                            </div>
+                            <p class="mb-1">Nettoyage historique git ALGER + portfolio dashboard-flow-gradle — filter-branch ALGER→dashboard-plugin, ajout KINSHASA AGENTS.adoc</p>
+                            <small class="text-muted">.agents/sessions/011-git-history-cleanup.adoc, SESSION_CHECKLIST.adoc, git filter-branch</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S010</strong>
+                                <small class="text-muted">2026-06-23</small>
+                            </div>
+                            <p class="mb-1">Site JBake-compatible consommable par bakery-gradle `serve` — structure `jbake/`, renommage `publishDashboard` → `publishDashboardSite`, template `jbake-index.thyme`, correction chemins CSS, 47/47 JUnit + 10/10 Cucumber PASS, serve localhost:8820 OK</p>
+                            <small class="text-muted">.agents/sessions/010-jbake-compatible-site.adoc, DashboardRenderer.kt, PublishDashboardTask.kt, DashboardPlugin.kt, jbake-index.thyme, README.adoc, PROMPT_REPRISE.adoc, BACKLOG.adoc, TEST_COVERAGE_ANALYSIS.adoc, site.yml, tests</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S009</strong>
+                                <small class="text-muted">2026-06-23</small>
+                            </div>
+                            <p class="mb-1">DSH-7 Intégration runner-gradle — `dashboard.publish.PublishDashboardTask` (@InputDirectory/@OutputDirectory/@CacheableTask), `DashboardConstants`, wiring consommable N3, test fonctionnel consommation par autre tâche, 47/47 JUnit PASS + 10/10 Cucumber PASS</p>
+                            <small class="text-muted">.agents/sessions/009-dsh7-runner-gradle.adoc, DashboardConstants.kt, PublishDashboardTask.kt, DashboardPlugin.kt, PublishDashboardTaskTest.kt, PublishDashboardFunctionalTest.kt, DashboardWorld.kt, CrawlSteps.kt, dashboard_generate.feature</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S008</strong>
+                                <small class="text-muted">2026-06-23</small>
+                            </div>
+                            <p class="mb-1">DSH-6 Timeline MVP0 — domaine dashboard.timeline, Milestone/Timeline/TimelineBuilder, parsing session dans IndexCrawler, section template Thymeleaf, 42/42 PASS + 9/9 Cucumber PASS</p>
+                            <small class="text-muted">.agents/sessions/008-dsh-6-timeline.adoc, src/main/kotlin/dashboard/timeline/**, src/test/kotlin/dashboard/timeline/**, DashboardData.kt, IndexCrawler.kt, DashboardPage.kt, DashboardRenderer.kt, dashboard.thyme, styles.css, DashboardRendererTest.kt, dashboard_generate.feature, CrawlSteps.kt</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S006</strong>
+                                <small class="text-muted">2026-06-22</small>
+                            </div>
+                            <p class="mb-1">DSH-4 EPIC Matrix par borough + DSH-7 dogfood — BoroughGrouper, publishDashboard, root build.gradle.kts dogfood, colonne Borough dans INDEX, 30/30 tests PASS</p>
+                            <small class="text-muted">.agents/sessions/006-dsh4-epicmatrix-dsh7-dogfood.adoc, IndexCrawler.kt, BoroughGrouper.kt, DashboardPage.kt, DashboardRenderer.kt, DashboardExtension.kt, DashboardPlugin.kt, dashboard.thyme, styles.css, BoroughGroupTest.kt, DashboardRendererTest.kt, PublishDashboardFunctionalTest.kt, dashboard_generate.feature, CrawlSteps.kt, DashboardPluginTest.kt, build.gradle.kts (root), INDEX.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S005</strong>
+                                <small class="text-muted">2026-06-22</small>
+                            </div>
+                            <p class="mb-1">DSH-3 Theme JBake/Thymeleaf + EPIC Matrix + Activity Stream — DashboardRenderer, templates, CSS, generateDashboard wiring, 23/23 tests PASS</p>
+                            <small class="text-muted">.agents/sessions/005-implementation-theme-jbake.adoc, DashboardRenderer.kt, DashboardPage.kt, dashboard.thyme, styles.css, DashboardPlugin.kt, DashboardRendererTest.kt, GenerateDashboardFunctionalTest.kt, dashboard_generate.feature, CrawlSteps.kt, DashboardWorld.kt</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S004</strong>
+                                <small class="text-muted">2026-06-22</small>
+                            </div>
+                            <p class="mb-1">Cadrage vision DSH-3 + implémentation modèle SessionActivity — vues validées, IndexCrawler parse SESSIONS_HISTORY.adoc, tests 9 unit + 4 Cucumber PASS</p>
+                            <small class="text-muted">.agents/sessions/004-cadrage-vision-dsh-3.adoc, DashboardData.kt, IndexCrawler.kt, IndexCrawlerTest.kt, CrawlSteps.kt, dashboard_crawl.feature</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S003</strong>
+                                <small class="text-muted">2026-06-19</small>
+                            </div>
+                            <p class="mb-1">Renommage ALGER → dashboard-gradle — 32 occurrences supprimees de 15 fichiers</p>
+                            <small class="text-muted">15 fichiers modifies</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S002</strong>
+                                <small class="text-muted">2026-06-19</small>
+                            </div>
+                            <p class="mb-1">DSH-2 IndexCrawler — DDD DashboardData, TDD IndexCrawler, crawlDashboard JSON, Cucumber BDD, 14/14 tests PASS</p>
+                            <small class="text-muted">12 fichiers crees</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S001</strong>
+                                <small class="text-muted">2026-06-18</small>
+                            </div>
+                            <p class="mb-1">DSH-1 Plugin scaffold — settings.gradle.kts, build.gradle.kts, gradle/libs.versions.toml, DashboardPlugin.kt, DashboardExtension.kt, consumer root, 4/4 tests PASS</p>
+                            <small class="text-muted">7 fichiers crees</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S000</strong>
+                                <small class="text-muted">2026-06-18</small>
+                            </div>
+                            <p class="mb-1">Bootstrap gouvernance Dashboard — AGENT.adoc, INDEX.adoc, PROMPT_REPRISE, BACKLOG, TODO, SESSIONS_HISTORY, TEST_COVERAGE_ANALYSIS, structure repertoire</p>
+                            <small class="text-muted">8 fichiers crees</small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Central — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">graphify-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Grand Central</h1>
+                    <p class="text-muted mb-0">
+                        <span>graphify-gradle</span> —
+                        <span>DAG N0</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">100 %</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                        <div class="progress-bar bg-success" style="width:100%"></div>
+                    </div>
+                    <small class="text-muted">32 / 32 pts — 16 / 16 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">16 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">16 / 16</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>A2.1</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>COORD-0.0.46</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>D5-RACE</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-0</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-0.1</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-0.2</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-1</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-2</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-3</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-4</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-5</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-6</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-CORPUS</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-FINGERPRINT</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>GF-SCHEMA</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>PUB-3.06</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S045</strong>
+                                <small class="text-muted">2026-12-29</small>
+                            </div>
+                            <p class="mb-1">**CNV-21-4 TERMINÉ** — `id(&quot;education.cccp.build.quality&quot;)` ajouté dans `graphify-plugin/build.gradle.kts` (conventions 0.0.57) ; explicit API strict sur les 15 fichiers `src/main/kotlin/graphify.*` (73 déclarations rendues explicites — visibilité `public`, types de retour/propriété — comportement identique) ; 0 warning (`allWarningsAsErrors` sur `main`/`test`/`functionalTest`) ; `api/graphify-plugin.api` (`updateKotlinAbi`) + `gradle.lockfile` + `settings-gradle.lockfile` (`dependencies --write-locks`) commités ; garde `GraphifyPluginPublicationTest` intacte ; gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; aucun test local, aucune publication, aucun tag, aucun bump. CI manuelle `test.yml` verte run `52468863102` (commit `77128fe`). Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

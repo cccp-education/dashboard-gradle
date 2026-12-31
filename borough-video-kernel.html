@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Kernel — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">video-kernel-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Video Kernel</h1>
+                    <p class="text-muted mb-0">
+                        <span>video-kernel-gradle</span> —
+                        <span>DAG N1</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">—</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-bar bg-success" style="width:0%"></div>
+                    </div>
+                    <small class="text-muted">0 / 0 pts — 0 / 0 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">0 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            
+                            
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC détecté</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S212</strong>
+                                <small class="text-muted">2026-12-13</small>
+                            </div>
+                            <p class="mb-1">**HF-VOICE-PROVIDER A-1 — catalogue de voix N1.** `video.kernel.voice.VoiceTier` (`FORMANT`/`NEURAL`/`CLOUD`) + `VoiceSpec` + `VoiceCatalog` (filtres langue/tier/neural/local) + `VoiceSelection`/`VoiceSelector` (déterministe, cloud opt-in). Manifeste d&#39;API +7 types, 20 unit, gardes ré-alignées. Version source `0.9.2 → 0.10.0` (additif) + `jitpack.yml 0.10.0`. Local = Build (compile VERT), tests en CI (commit `de673ce` poussé). Aucune publication. Rapport `.agents/sessions/212-voice-catalog-a1.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S208</strong>
+                                <small class="text-muted">2026-11-18</small>
+                            </div>
+                            <p class="mb-1">**US-3b — version de dépôt unifiée `0.9.2`.** `jitpack.yml` construit les deux sous-builds au tag unique `0.9.2` (sans préfixe `v`) ; défauts `0.9.2` des deux `build.gradle.kts`. JitPack `ok` : repo-level `video-kernel-gradle:0.9.2` (POM 200) + modules `video-kernel:0.9.2` et `youtube-auth-plugin:0.9.2` (POM/JAR 200). Adoptions N1 livrées dans la même vague (capsule notes+music `0.7.0 → 0.9.2`, hyperframes suppression de la copie `MusicModel.kt`). CI `Test` verte `44220214325`. Zéro test local. Rapport `.agents/sessions/208-us-3b-unified-repository-version.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S207</strong>
+                                <small class="text-muted">2026-11-15</small>
+                            </div>
+                            <p class="mb-1">**GBL-014-5 / GBL-014-4 / GBL-013-10.** Canal conditionnel (`-Pchannel`, défaut `jitpack`) sur `video-kernel-plugin` **et** `youtube-auth-plugin` ; `ci/run.sh` passe `-Pchannel` pour les trois `COMPONENT` (`85b9808`). Shim `conventions-plugin 0.0.19` (`72d7ad4`). `checkout@v7` + `setup-gradle@v6` sur les deux jobs de `test.yml` (`e9358dd`) ; image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 (`0714bcb`). CI `Test` verte sur les 4 commits. Zéro code métier modifié, zéro test local. Rapport `.agents/sessions/207-gbl-014-5-channel-rollout.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S205</strong>
+                                <small class="text-muted">2026-11-14</small>
+                            </div>
+                            <p class="mb-1">**CNV-17 — JitPack canal unique.** `settings.gradle.kts` : JitPack ajouté aux dépôts de résolution projet (résolution `i18n-contracts`) + shim conventions repointé `0.0.17`. N0 `workspace-bom 0.0.136`. CI verte. Dette assumée : `video-kernel 0.9.1` et `youtube-auth-plugin v0.0.4` partagent le même dépôt à versions distinctes → US-3b (tag commun `0.9.2`, suppression du préfixe `v`). Rapport `.agents/sessions/205-cnv-17-jitpack-channel.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S204</strong>
+                                <small class="text-muted">2026-11-13</small>
+                            </div>
+                            <p class="mb-1">**Publication `video-kernel 0.9.1` (repo-level).** Le tag `v0.9.0` était antérieur au gate `jitpack.yml` → build JitPack `Error`. Correctif : gate accepte `0.9.1`, default `0.9.1`, tag `v0.9.1` (commit `07d0a4e`). Build `ok`, POM repo-level `com.github.cccp-education.video-kernel-gradle:video-kernel-gradle:v0.9.1` **HTTP 200** (même convention que 0.8.0, `modules: []`). Central reste `0.7.0` (quota, reset 2026-12-01) ; `0.9.0` = tag mort. Rapport `.agents/sessions/204-jitpack-release-0.9.1.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S203</strong>
+                                <small class="text-muted">2026-11-12</small>
+                            </div>
+                            <p class="mb-1">**VK-SPEAKER-NOTES US-1 — grammaire partagée des notes d&#39;orateur.** EPIC créé côté noyau (traçabilité manquante). `video.kernel.notes.SpeakerNoteBlock` + `SpeakerNoteBlockParser` (grammaire `[NOTE.speaker]` + bloc `--`, `headingLevel`/`noteMarker` configurables, parité legacy « la première note gagne »). `0.8.0 → 0.9.0`, manifeste d&#39;API +2 types, 16 tests N1, gardes frontière/stabilité ré-alignées. Local = Build : `compileKotlin compileTestKotlin` + `ktlintCheck` VERTS. **Non publié** (canal Central, reset Sonatype) → **US-1b adoption capsule bloquée**. Rapport `.agents/sessions/203-speaker-note-block-parser.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S200</strong>
+                                <small class="text-muted">2026-10-31</small>
+                            </div>
+                            <p class="mb-1">**PUBLISH-ADAPTER-N1 — `video-kernel 0.7.0`.** Extraction N1 des briques **pures** de publication dupliquées capsule ↔ hyperframes : `ChapterLineParser`, `YouTubeCredentials` (+ loader), `YouTubePublishCommand` (**réécrit sans Jackson**, JSON manuel échappé), `DisabledVideoPublisher`, `PublishHttpRequest`/`PublishHttpResponse`/`HttpTransport`. Réseau (`JdkHttpTransport`, `YouTubeDataApiPublisher`) reste N2 (doctrine VK-4). `0.6.0 → 0.7.0`, manifeste +8 types, 29 tests N1. Central bundle `583079e5-e8bd-4450-841b-479997b169ff`, propagation 200. MEMPHIS `0.0.115` ; capsule `0.0.15` + hyperframes `0.0.14` adoptés. **CI verte** `Test` `41243892599`. Rapport `.agents/sessions/200-publish-adapter-n1-0.7.0.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S199</strong>
+                                <small class="text-muted">2026-10-31</small>
+                            </div>
+                            <p class="mb-1">**VK-4 US-4e — primitives audio partagées.** `video.kernel.audio.RmsEnvelope` (PCM s16le → RMS/frame) + `AudioSilenceDetector` + `SilenceAnalysis` (pic RMS, seuil `0.001`, envelope vide = silence) promus au noyau, **2 consommateurs réels** : capsule `verifyCapsuleVoice` et hyperframes `generateHyperframesNarration`. `0.5.0 → 0.6.0`, manifeste d&#39;API **+3 types**, tests N1 (`RmsEnvelopeTest` 5, `AudioSilenceDetectorTest` 7) + garde de stabilité. Publication Central bundle `9911e841-8e51-4af3-b495-77c50550938c` (AUTOMATIC), propagation repo1 200. MEMPHIS `workspace-bom/catalog 0.0.112` (bundle `e8f32286`, propagation 200) ; capsule et hyperframes re-pin/adoptés. Compiles ×3 VERTS (Local = Build). Rapport `.agents/sessions/199-vk4-us4e-audio-quality-n1.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S198</strong>
+                                <small class="text-muted">2026-10-17</small>
+                            </div>
+                            <p class="mb-1">**`youtube-auth-plugin` 0.0.2 — loopback OAuth hardening** (session transverse hyperframes/video-kernel/capsule). Le dogfooding réel du flux `obtainYouTubeRefreshToken` a révélé qu&#39;une requête parasite sans résultat d&#39;autorisation (ex. `/favicon.ico`) décrémentait le `CountDownLatch` et faisait retourner `null` à `awaitCode` **avant** la vraie redirection `?code=…`. Correctif : le résultat n&#39;est enregistré et le latch décrémenté que si la requête porte `code` ou `error` ; les requêtes parasites reçoivent une page « waiting » et ne débloquent pas l&#39;attente. **Second défaut réel** révélé par la CI : `countDown` avant l&#39;écriture de la réponse → `server.stop(0)` coupait la connexion en vol (`ConnectException` 30/30 mesuré) ; le latch est désormais décrémenté **après** l&#39;écriture complète. Test unitaire `a request without an authorization result does not end the wait` + roundtrips rendus déterministes (seam `serverFactory`, serveur pré-bindé port 0, cible `127.0.0.1`). Module `0.0.1 → 0.0.2` (non publié). BDD = domaine pur inchangé ; TestKit inchangé. CI matrice 2 jobs. Rapport `youtube-auth-plugin/.agents/sessions/002-loopback-favicon-hardening.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S197</strong>
+                                <small class="text-muted">2026-10-16</small>
+                            </div>
+                            <p class="mb-1">**Port partagé `VideoPublisher` + modèle de publication (EPIC `HF-YOUTUBE-PUBLISH` US-1).** Session transverse (video-kernel + hyperframes + capsule), pilotée Watts. Sous-package additif `video.kernel.publish` : `VideoPublisher` (port fun interface), `VideoPublication`/`VideoChapter`/`VideoLink`/`VideoLinks`/`VideoVisibility`, `VideoPublicationLimits`/`VideoPublicationValidator`+`VideoPublicationValidation`, `VideoDescriptionComposer`, `VideoPublicationResult` (sealed). Factorisation doctrine « à 2 » (description + chapitres de capsule). `0.4.0 → 0.5.0`, manifeste d&#39;API **+14 types**, 31 unit (validator 15 + composer 9 + modèle 7). Compiles VERTS (Local = Build, zéro test local). **US-1b** : publication Central `0.5.0` (bundle `85598927`, accord pilote), propagation repo1 confirmée — débloque US-2 hyperframes.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S196</strong>
+                                <small class="text-muted">2026-10-15</small>
+                            </div>
+                            <p class="mb-1">**VK-4 US-4b→d — ports partagés post-production + narration (EPIC VK-4 clos).** Session transverse (video-kernel + capsule + hyperframes). Le pilote déclare **hyperframes 2ᵉ consommateur** → promotion additive des ports conditionnels : `video.kernel.TextToSpeech` (US-4d), `AudioPostProduction` + `AudioPostSettings` (US-4b), `SubtitleBurnIn` (US-4c). Manifeste d&#39;API **18 types** + `KernelApiStabilityTest` ré-alignée. `version 0.3.0 → 0.4.0`. Adopté : capsule (`capsule.adapter.kernel.CapsuleKernelPorts`, adaptateurs non intrusifs, 6 unit) ; hyperframes (**consommation réelle** : `postProcessHyperframes` burn-in+audio-post, `generateHyperframesNarration` TTS, adaptateurs N2 `hyperframes.post.*`, builders purs, extracteur pur, BDD `@post-production`). Compiles ×3 VERTS ; `publishToMavenLocal` noyau VERT. Publication Central `0.4.0` = accord pilote.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S195</strong>
+                                <small class="text-muted">2026-10-14</small>
+                            </div>
+                            <p class="mb-1">**VK-4 US-4a — port partagé `VideoDurationProbe` + publication `0.3.0`** (transverse hyperframes + capsule). Décision : le noyau héberge les **ports** engine-neutres, pas les implémentations (garde `KernelBoundaryAudit` interdit `processbuilder`). Ajout `video.kernel.VideoDurationProbe` (fun interface) + `video.kernel.FfprobeDurationParser` (objet pur) ; manifeste d&#39;API 14 types + `KernelApiStabilityTest` (port gelé/parseur seul) ; `version 0.2.0 → 0.3.0` (additif) ; 7 unit. Publication Central bundle `892b2756-ee7f-4110-afa1-1a252b4b1ab5` (AUTOMATIC), propagation repo1 confirmée. Adopté par capsule + hyperframes.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S194</strong>
+                                <small class="text-muted">2026-10-14</small>
+                            </div>
+                            <p class="mb-1">**VK-2 — promotion package neutre `video.kernel.*` + publication `0.2.0`.** Breaking coordonné : renommage `git mv` `capsule.kernel`/`capsule.ci` → `video.kernel`/`video.ci` (source + tests), bascule `package`/`import`, gardes réalignées (`KernelBoundaryAudit` dir + préfixe `video.kernel.` ; manifeste `KernelApiSurface`/`KernelApiStabilityTest` 12 types gelés 0.2.0). `version 0.1.0 → 0.2.0`, compiles VERTS. Publication Central bundle `da095e64-a0a4-4bcf-b983-e86209215572` (AUTOMATIC) ; jar expose `video/kernel/**`. Consommateurs capsule + hyperframes alignés `0.2.0` (imports `video.kernel.*`) ; VK-3 BOM/catalog MEMPHIS `0.0.88` → `0.0.89`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S193</strong>
+                                <small class="text-muted">2026-10-13</small>
+                            </div>
+                            <p class="mb-1">**Publication `video-kernel 0.1.0` (Maven Central) + alignement consommateurs.** `publishAggregationToCentralPortal` bundle `ccbb1f82-dfbc-4ebe-bb0c-dfef1066c71b` (AUTOMATIC) ; propagation repo1 confirmée (pom/jar/module/sources HTTP 200). `capsule` + `hyperframes` : `video-kernel 0.0.3 → 0.1.0` (résolution `0.1.0` vérifiée, compiles VERTS). Contrat gelé désormais **publié**.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S192</strong>
+                                <small class="text-muted">2026-10-13</small>
+                            </div>
+                            <p class="mb-1">**Gel du contrat `0.1.0` + garde de stabilité d&#39;API.** Le contrat éprouvé par 2 moteurs (capsule + hyperframes en production S-018) est figé : `version = &quot;0.1.0&quot;` (source ; publication Central en attente d&#39;accord pilote) + garde `capsule.ci.KernelApiStabilityTest` (4 tests) / `capsule.ci.KernelApiSurface` (réflexion pure, zéro `kotlin-reflect`) verrouillant les 12 types, les ports `VideoEngine`/`SegmentSource` et les propriétés du modèle. Toute rupture = édition délibérée du manifeste. `compileKotlin compileTestKotlin` ✅ ; **CI verte run `38456307671`** (4/4).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S191</strong>
+                                <small class="text-muted">2026-10-12</small>
+                            </div>
+                            <p class="mb-1">**`VideoOutcome` → 0.0.3 (contrat partagé complet).** Gap confirmé par le spike hyperframes (S-016) comblé : `VideoRenderResult.outcome: VideoOutcome?` (`durationSeconds`/`width`/`height`/`sizeBytes`/`codec?`, défauts neutres = inconnu), alimenté par capsule (durée ffprobe + dims viewport + taille + codec) **et** hyperframes (taille + dims/codec config). Publié **`education.cccp:video-kernel:0.0.3`** (Central, bundle `208f27e1`). Contrat éprouvé par **2 moteurs** → candidat au gel `0.1.0`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S190</strong>
+                                <small class="text-muted">2026-10-12</small>
+                            </div>
+                            <p class="mb-1">**Évolution du noyau → 0.0.2 (contrat partagé honnête).** Après **fitness mapping** (lecture seule) montrant que le port 0.0.1 était moulé reveal.js (seuls ~2 types/8 partagés avec HyperFrames), amincissement : `VideoRenderRequest` réduit à `{name, visual, outputDir, timeoutMillis}` ; `VideoRenderResult.failedUnits` (générique) ; capacité segment-orientée (`VideoKind`/`VideoSegment`/`VideoScript`/`SegmentSource`) déplacée en `capsule.kernel.segment` (optionnelle). Publié **`education.cccp:video-kernel:0.0.2`** (Central, bundle `6cac928b`). Capsule adapté (CI verte).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S189</strong>
+                                <small class="text-muted">2026-10-12</small>
+                            </div>
+                            <p class="mb-1">**Création du borough + extraction du noyau + publication 0.0.1.** Noyau engine-agnostique extrait de `capsule-gradle` (EPIC `CAP-ENGINE-DECOUPLING` US-5) : `capsule.kernel.*` (modèle + ports `VideoEngine`/`SegmentSource`) + garde de frontière `capsule.ci.KernelBoundaryAudit`/`KernelBoundaryTest`. Publié **`education.cccp:video-kernel:0.0.1`** (Maven Central, Apache 2.0). Consommateur `capsule-gradle` branché (noyau in-repo supprimé).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

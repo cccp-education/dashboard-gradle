@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIAMI — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">slider-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">MIAMI</h1>
+                    <p class="text-muted mb-0">
+                        <span>slider-gradle</span> —
+                        <span>DAG N2</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">0 %</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-bar bg-success" style="width:0%"></div>
+                    </div>
+                    <small class="text-muted">0 / 444 pts — 32 / 32 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">32 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">32 / 32</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-0</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-1</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-2</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-MATURITY</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CNV-6</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CNV-7</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CNV-8</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-10</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-11</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-3</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-4</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-5</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-6</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-7</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-8</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-9</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-COVERAGE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-CR3</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-LEGACY-DECKS</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-PRODUCT-MATURITY</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>US-3.4-bis</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CR-GLOBALE-002</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.1</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.10</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.11</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.12</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.13</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.14</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.15</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.16</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.8</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>Publication Maven Central 0.0.9</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S028</strong>
+                                <small class="text-muted">2026-07-11</small>
+                            </div>
+                            <p class="mb-1">README i18n (20 fichiers — 2 EN masters + 9 consommateurs + 9 plugins) mis à jour avec domaine DDD slider.repository + slider.capsule + slider.rtl. Nouvelle section &quot;Domain model (DDD)&quot; traduite 9 langues. Bump 0.0.8 → 0.0.9. Publication Maven Central bundle 63048fec AUTOMATIC, 3 artefacts signés. ./gradlew check VERT 211 PASS / 0 FAIL / 3 SKIP.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S026</strong>
+                                <small class="text-muted">2026-07-11</small>
+                            </div>
+                            <p class="mb-1">Rename Cucumber steps package slider.scenarios → slider.steps. Fix double scenarios dans chemin src/test/scenarios/slider/scenarios/ → src/test/scenarios/slider/steps/. 12 fichiers renommés, glue mise à jour, exclusion locale slider.steps.** ajoutée. Zéro régression.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S025</strong>
+                                <small class="text-muted">2026-07-11</small>
+                            </div>
+                            <p class="mb-1">Refactor DDD slider.repository — extraction SlideDeploymentRequest + GitCredentials (value objects) + SlideDeployer (createRepoDir/copySlides/cleanup, typed results) depuis SliderManager.Git. FileOps + FileOperationResult supprimés. Git.pushSlides délègue au domaine. Baby-step TDD/BDD : 16 unit + 2 functional + 9 cucumber. ./gradlew check VERT 196 PASS / 0 FAIL / 4 SKIP.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S023</strong>
+                                <small class="text-muted">2026-07-09</small>
+                            </div>
+                            <p class="mb-1">Investigation Playwright Gem JRuby — diagnostic root cause GradleRunner crée Gradle user home isolé, JRuby ne trouve pas asciidoctor-revealjs. 5 approches testées, non fixable sans modification API GradleRunner 9.6.1.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S022</strong>
+                                <small class="text-muted">2026-07-09</small>
+                            </div>
+                            <p class="mb-1">Bump 0.0.8 + Publication Maven Central (version 0.0.1→0.0.8, codebase 0.0.1→0.0.5, readme 0.0.0→0.0.1, correction namespace `slider.translator`→`education.cccp.slider.translator`, bundle 4684447b AUTOMATIC, 3 artefacts confirmés repo1.maven.org, zéro régression)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S021</strong>
+                                <small class="text-muted">2026-07-09</small>
+                            </div>
+                            <p class="mb-1">US-3.4-bis Validation visuelle Playwright RTL — domaine DDD slider.rtl (RtlAssertionCode + RtlAssertionResult + SlideRenderData + RtlSlideAssertion) + RtlPlaywrightFunctionalTest (Playwright-jvm deck arabe -Planguage=ar) + 10_rtl_visual_validation.feature 6 scénarios BDD — révélation modèle RTL Reveal.js = rtl:true config JS + .rtl classe runtime — 36 unit (+8) + 5 functional (+1) + 64 cucumber (+6) PASS</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S020</strong>
+                                <small class="text-muted">2026-07-07</small>
+                            </div>
+                            <p class="mb-1">SLD-2 US-2.5 Capsule Feed (domaine DDD slider.capsule, 24 unit + 4 functional + 9 cucumber) + SLD-3 US-3.6 Dogfood fr/en/ar (3 decks demo + 4 unit + 4 cucumber) — 28 unit + 4 functional + 58 cucumber PASS</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S017</strong>
+                                <small class="text-muted">2026-07-06</small>
+                            </div>
+                            <p class="mb-1">Baseline A (rupture noms tâches RAG collectRagIndex→reindexRag, generateDeckContext→proposeDeckContext, cucumberTest 6→16 PASS) + CNV-8 logback-exclusion convention (conventions-gradle TDD feature fr + plugin 24 lignes, migration slider -13 lignes, ./gradlew check vert)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S016</strong>
+                                <small class="text-muted">2026-07-06</small>
+                            </div>
+                            <p class="mb-1">CNV-6/7 Migration functional-test + cucumber conventions — 4/4 conventions plugins (gradle-plugin + publishing + functional-test + cucumber), build.gradle.kts 251→157 (-114, -45%). functionalTest ✅, cucumberTest stable (10 FAIL préexistants), test 22 PASS (bug filtre package S-007 résolu).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S015</strong>
+                                <small class="text-muted">2026-07-06</small>
+                            </div>
+                            <p class="mb-1">SLD-3 i18n US-3.1 — I18nConfigResolver (cascade 5 couches) + SliderExtension.language/supportedLanguages + RagTasks câblé. 9/9 I18nConfigResolverTest PASS.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S014</strong>
+                                <small class="text-muted">2026-07-06</small>
+                            </div>
+                            <p class="mb-1">SLD-3 i18n US-3.0 — dépendance i18n-contracts:0.0.2 + DeckContext.languageCode (&quot;fr&quot; ISO 639-1) + requireValidLanguage(). 5/5 DeckContextLanguageTest PASS. 3 sites corrigés. 10 échecs Cucumber préexistants.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S013</strong>
+                                <small class="text-muted">2026-07-03</small>
+                            </div>
+                            <p class="mb-1">CNV-6 Migration — convention plugins education.cccp.build.* v0.0.1 (gradle-plugin + publishing), build.gradle.kts 301→205 (-96), compileKotlin SUCCESS. Variantes : buildscript annotations force, exclusions logback, extendsFrom legacy, configurationCache=false</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S012</strong>
+                                <small class="text-muted">2026-06-24</small>
+                            </div>
+                            <p class="mb-1">Architecture README Plugin + Consommateur — déplacement README.plugin → slider-plugin/, README.consommateurs → racine, liens i18n recréés (10 langues)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S011</strong>
+                                <small class="text-muted">2026-06-24</small>
+                            </div>
+                            <p class="mb-1">README i18n 10 langues (consommateur + plugin) — 20 fichiers Markdown créés (README.consommateurs/ + README.plugin/), switcher i18n cross-langue, badges Maven Central/Plugin Portal, markers version 0.0.1, RTL ar/ur. Socle doc SLD-3.6.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S010</strong>
+                                <small class="text-muted">2026-06-14</small>
+                            </div>
+                            <p class="mb-1">Backlog + Cadrage SLD-3 i18n — synchronisation INDEX.adoc/BACKLOG.adoc, ajout EPIC SLD-3 i18n (7 US, ~15 pts, pattern bakery BKY-I18N, dependance i18n-contracts N0)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S009</strong>
+                                <small class="text-muted">2026-06-11</small>
+                            </div>
+                            <p class="mb-1">Publication Maven Central 0.0.1 — version 0.0.6→0.0.1 hardcodé, POM sans guard, Sonatype→nmcp, settings nmcp, publié avec -x cucumberTest -x functionalTest</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S008</strong>
+                                <small class="text-muted">2026-06-02</small>
+                            </div>
+                            <p class="mb-1">Borough-isation — slider-gradle devient MIAMI 🌴, 21ème borough</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S007</strong>
+                                <small class="text-muted">2026-05-30</small>
+                            </div>
+                            <p class="mb-1">Migration plugin ID com.cheroliv.slider → education.cccp.slider — 5 fichiers (SliderWorld.kt, ProposeDeckContextSteps.kt, 2× logback-test.xml, SliderManager.kt). test ✅, functionalTest ✅, cucumber 6/17.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S006</strong>
+                                <small class="text-muted">2026-05-30</small>
+                            </div>
+                            <p class="mb-1">SLD-3a Playwright E2E fix — 3 bugs corrigés : file:// → HTTP local (npx serve), chemin output (build/docs/asciidocRevealJs/), strict mode .first(). Test unitaire Playwright PASSED (49s).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S005</strong>
+                                <small class="text-muted">2026-05-30</small>
+                            </div>
+                            <p class="mb-1">SLD-3a Playwright-jvm e2e foundations — renommage package com.cheroliv.slider→slider (20 fichiers), fix bug dormant TASK_ASCIIDOCTOR_REVEALJS, implementationClass fix, playwright-jvm 1.52.0, GradleRunner e2e BUILD SUCCESSFUL, Playwright navigate ⚠️ file:// CDN</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S004</strong>
+                                <small class="text-muted">2026-05-17</small>
+                            </div>
+                            <p class="mb-1">EPIC SLD-2 — US-2.1+2.2+2.3 (Playwright integration, visualTest task, talaria.css theme pro, 17/17 Cucumber PASS)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

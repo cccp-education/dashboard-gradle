@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staten Island — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">magic-stick</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Staten Island</h1>
+                    <p class="text-muted mb-0">
+                        <span>magic-stick</span> —
+                        <span>DAG N2</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">—</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-bar bg-success" style="width:0%"></div>
+                    </div>
+                    <small class="text-muted">0 / 0 pts — 0 / 17 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">17 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">17 / 17</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 10 : Apps Docker suppl.</td>
+                                <td></td>
+                                <td>BASSE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 12 : Vinegar + Sober (Roblox)</td>
+                                <td></td>
+                                <td>BASSE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 13 : Plateformes jeu (Flatpak)</td>
+                                <td></td>
+                                <td>BASSE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 7 : Site doc auto + IA release notes</td>
+                                <td></td>
+                                <td>BASSE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC V-1 : Validation Physique ISO</td>
+                                <td></td>
+                                <td>CRITIQUE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 1 : Initialisation projet</td>
+                                <td></td>
+                                <td>HAUTE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 11 : Pinning + reproductibilite</td>
+                                <td></td>
+                                <td>HAUTE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 16 : Virtual Appliance (VPS/QEMU/KVM)</td>
+                                <td></td>
+                                <td>HAUTE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 2 : Build ISO Xubuntu (SourceForge)</td>
+                                <td></td>
+                                <td>HAUTE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 3 : Partition A/B + Persistence</td>
+                                <td></td>
+                                <td>HAUTE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 6 : Script update-system A/B</td>
+                                <td></td>
+                                <td>HAUTE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 14 : Migration CCCP</td>
+                                <td></td>
+                                <td>MOYENNE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 15 : Network Boot &amp; Remote Provisioning</td>
+                                <td></td>
+                                <td>MOYENNE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 4 : Logiciels chroot</td>
+                                <td></td>
+                                <td>MOYENNE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 5 : Personnalisation XFCE</td>
+                                <td></td>
+                                <td>MOYENNE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 8 : Dockerisation CLI (Docker Hub)</td>
+                                <td></td>
+                                <td>MOYENNE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>EPIC 9 : Editeurs /opt/</td>
+                                <td></td>
+                                <td>MOYENNE</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S075</strong>
+                                <small class="text-muted">28 mai 2026</small>
+                            </div>
+                            <p class="mb-1">Retour -kernel/-initrd/-append avec live-media=/dev/sr0, cow_backend=tmpfs, rootdelay=10.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S074</strong>
+                                <small class="text-muted">23 mai 2026</small>
+                            </div>
+                            <p class="mb-1">Full ISO boot via -cdrom (abandon -kernel/-initrd), +console=ttyS0,115200.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S073</strong>
+                                <small class="text-muted">23 mai 2026</small>
+                            </div>
+                            <p class="mb-1">Fix Initrd Patching CI/CD — multi-segment initrd, validation cpio magic.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S072</strong>
+                                <small class="text-muted">23 mai 2026</small>
+                            </div>
+                            <p class="mb-1">Fix Smoke Test QEMU — xorriso patching + -cdrom normal boot.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S071</strong>
+                                <small class="text-muted">23 mai 2026</small>
+                            </div>
+                            <p class="mb-1">Fix CI/CD ISO Build — 7 fixes (python3.12, ripgrep, set +e).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S070</strong>
+                                <small class="text-muted">22 mai 2026</small>
+                            </div>
+                            <p class="mb-1">EPIC V-1 : fixes CI/CD + checklist physique + flash merger.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S083</strong>
+                                <small class="text-muted">19 juin 2026</small>
+                            </div>
+                            <p class="mb-1">Fix Docker build — retrait --tmpfs /tmp dans isoBuild task</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S087</strong>
+                                <small class="text-muted">15 nov. 2026</small>
+                            </div>
+                            <p class="mb-1">GBL-013-10 — actions `node24`-natives et Node 26 LTS (checkout v7, setup-java v6, setup-gradle v6, cache v6, upload-artifact v7) ; Build ISO verte `43683441850`</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S082</strong>
+                                <small class="text-muted">15 juin 2026</small>
+                            </div>
+                            <p class="mb-1">Fix Cache Downloads + tentative rebuild ISO 0.1.15 — DL_CACHE migré hors build/ → cache/downloads/, doublon open-infrastructure-system-config corrigé, patch live-config confirmé fonctionnel, build interrompu (disque saturé), nettoyage Gradle caches (~3.8GB).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S081</strong>
+                                <small class="text-muted">14-15 juin 2026</small>
+                            </div>
+                            <p class="mb-1">EPIC 16 Virtual Appliance + ISOLINUX 4 modes BIOS — Hook 055 (serial-getty, SSH, virtio, headless), GRUB Headless serial entry, ISOLINUX custom menu 4 modes, virtual-appliance.sh + Gradle task, docs/VIRTUAL_APPLIANCE.adoc, fix build-inner.sh (live-config-sysvinit obsolète), bump 0.1.15. Build ISO échoue (live-config conflit, patch en place).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S085</strong>
+                                <small class="text-muted">14 nov. 2026</small>
+                            </div>
+                            <p class="mb-1">CNV-17 — JitPack canal unique (shim conventions `0.0.17`, site/ISO hors canal Maven)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S080</strong>
+                                <small class="text-muted">14 juin 2026</small>
+                            </div>
+                            <p class="mb-1">Fix GRUB Boot Prompt + Flash Physique — core.img sans ext2 → prompt GRUB, grub.cfg série → pas de menu. --modules Legacy+UEFI, gfxterm, verify taille core.img, isoSetupAB task, clé re-flashée.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S079</strong>
+                                <small class="text-muted">14 juin 2026</small>
+                            </div>
+                            <p class="mb-1">EPIC V-1 UEFI ESP + Bootstrap Gradle Tasks — update-system.sh v0.3.0 (bios_grub+ESP dual boot Legacy+UEFI), 5 nouvelles tâches Gradle (isoCheckUSB, isoUpdateSystem, isoValidateUSB, isoTestPersistence, isoReleaseNotes), test-persistence-mock.sh et test-ab-partition.sh adaptés v0.3.0 (p5=persistence), clé USB repartitionnée 5 partitions. Boot UEFI + Legacy prêt.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S078</strong>
+                                <small class="text-muted">14 juin 2026</small>
+                            </div>
+                            <p class="mb-1">EPIC V-1 Validation Physique ISO — Fix GPG transitoire (patch lb_chroot_devpts bind-mount /dev nodes), 7 commits itératifs. Build #34 SUCCESS, #38 SUCCESS complet (ISO + SourceForge + Docker Hub). ISO 5.4GB téléchargée, flash /dev/sda2 System B, GRUB default=1.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S077</strong>
+                                <small class="text-muted">13 juin 2026</small>
+                            </div>
+                            <p class="mb-1">Fix CI/CD pour Validation Physique ISO — 10 commits (live-media, cow_backend, overlay, casper patch, GPG tmpfs). Build #5 SUCCESS, builds #6→#14 GPG transitoire.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S076</strong>
+                                <small class="text-muted">11 juin 2026</small>
+                            </div>
+                            <p class="mb-1">Migration CCCP : Docker Hub (cheroliv→cccpeducation) + SourceForge (cheroliv→cccp-education). Secrets GitHub, dockerHubJwt task.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

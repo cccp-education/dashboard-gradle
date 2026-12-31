@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détroit — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">capsule-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Détroit</h1>
+                    <p class="text-muted mb-0">
+                        <span>capsule-gradle</span> —
+                        <span>DAG N2</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">30 %</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
+                        <div class="progress-bar bg-success" style="width:30%"></div>
+                    </div>
+                    <small class="text-muted">181 / 596 pts — 42 / 42 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">42 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">42 / 42</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>**CAP-AUDIODESC**</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>**CAP-DECOMPOSE**</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>**CAP-ENGINE-DECOUPLING**</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>**CAP-FISH-AUDIO**</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>**CAP-VIRAL**</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-0→CAP-12</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-13</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-22→CAP-25</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-26</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-27</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-28</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-29</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-ANIM</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-ANIM-TEST</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-ARCH</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-AUDIO</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-CHAPITRE</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-CONTEXT</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-CR3-1</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-CR3-2</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-CR3-3</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-CR3-4</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-DOCCONTEXT</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-GLOSSARY</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-MODEL</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-MP4</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-PODCAST</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-PR2-COV</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-PREVIEW</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-PROVENANCE</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-SHORT</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-SPD</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-STEP-DIR</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-TRANSCRIPT</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CAP-VIRAL-E2E</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC CR</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC K</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>KOOG-PIPELINE-DEDUP</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>LLM-RESILIENCE</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>RENAME-4</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>RENAME-OSS</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>SLD-11</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-09-08</strong>
+                                <small class="text-muted">refactor+tests</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-09-07</strong>
+                                <small class="text-muted">governance</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">Sformation\</strong>
+                                <small class="text-muted">formateur)\b\</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-09-17</strong>
+                                <small class="text-muted">fix cross-borough + dogfooding TTS réel + publication Central</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-10-09</strong>
+                                <small class="text-muted">feat+test+ci</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-10-10</strong>
+                                <small class="text-muted">feat+test</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-08-26</strong>
+                                <small class="text-muted">feat+ddd+tdd+cloture</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-08-25</strong>
+                                <small class="text-muted">feat+ddd+tdd</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-08-29</strong>
+                                <small class="text-muted">cadrage+red+cloture</small>
+                            </div>
+                            <p class="mb-1">8/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-09-10</strong>
+                                <small class="text-muted">build/deps</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S9/10</strong>
+                                <small class="text-muted">216</small>
+                            </div>
+                            <p class="mb-1">feat+cross-borough</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S8/10</strong>
+                                <small class="text-muted">205</small>
+                            </div>
+                            <p class="mb-1">refactor</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S245</strong>
+                                <small class="text-muted">2026-12-18</small>
+                            </div>
+                            <p class="mb-1">**#7 fermée — smoke de rendu Remotion réel + hygiène post-0.0.28.** `CapsuleSmokeTest` rend la composition réelle (fixture longue légende/figure, sans Manim), extrait une frame et mesure l&#39;étendue verticale du texte : **508 px** clampé vs **907 px** non clampé, seuil 650 ; `report.json` `remotion-overflow: PASS` ; CI `50222033989` verte (job `Smoke` 1m43s) ; `render.mjs` `ensureBrowser` ; job CI Node 22. Hygiène : README (version `0.0.28`, Kotlin 2.5.0/Gradle 9.9.4, 22 domaines/64 specs/50 features), FR 19 sections, BACKLOG désencombré, `TEST_COVERAGE_ANALYSIS`, bandeau historique `CODE_REVIEW`. **Backlog capsule vide** (4/4 issues fermées). Rapport `.agents/sessions/245-smoke-remotion-hygiene.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S244</strong>
+                                <small class="text-muted">2026-12-18</small>
+                            </div>
+                            <p class="mb-1">**Issues #4-#7 + release 0.0.28.** #4 loudness par défaut (`loudnessNormalizationEnabled`, opt-out) + codec MP4→AAC + smoke final ±1 LU ; #5 plugin chargeable Gradle 9.9.4/Kotlin 2.4.21 (stdlib `compileOnly`, BOM non publiée, stdlib `codebase-plugin` exclu, repro consommateur verte) ; #6 `CAPSULE_CHROMIUM` documenté (10 README) + warning snap ; #7 garde-fous CSS Remotion + test statique (#7 laissée ouverte, smoke rendu réel GBL-019). Central `02fd6e87` + Portal, tag `v0.0.28`. CI `50215547763` verte. Issues #4/#5/#6 fermées. Rapport `.agents/sessions/244-issues-4-5-6-7.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S235</strong>
+                                <small class="text-muted">2026-12-13</small>
+                            </div>
+                            <p class="mb-1">**Adoption N1 `VoiceMapping` + release 0.0.23.** `capsule/multilang/VoiceMapping.kt` supprimé ; `MultiLanguageResolver` + `CapsuleVideoResolvers` consomment `video.kernel.voice.VoiceMapping` (reverse lookups 0.11.1). ws `0.0.190 → 0.0.198` (video-kernel 0.11.1) ; platform BOM `0.0.137 → 0.0.198` ; version `0.0.23` (Central `cea2c208`, AUTOMATIC, tag `v0.0.23`). **QC `capsule.voice.*` non adopté** (reporté → 0.0.24). Rapport `.agents/sessions/235-n1-voicemapping-adoption-release-0.0.23.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S234</strong>
+                                <small class="text-muted">2026-12-13</small>
+                            </div>
+                            <p class="mb-1">**HF-VOICE-PROVIDER A-3/A-4 + release 0.0.22.** A-3 : `VoiceMapping.voiceCatalog()` (22 Piper NEURAL + 22 espeak FORMANT, ws `0.0.140 → 0.0.190`). A-4 : `resolveTtsEngine(voice)` (VoiceSpec → engine). Release `capsule-plugin 0.0.22` (toml local, Central bundle `71b83bc6`, AUTOMATIC, tag `v0.0.22`). `compileKotlin`/`compileTestKotlin` VERTS, version `0.0.22` vérifiée. Rapport `.agents/sessions/234-voice-catalog-a3-a4-release.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S233</strong>
+                                <small class="text-muted">2026-12-13</small>
+                            </div>
+                            <p class="mb-1">**HF-VOICE-PROVIDER A-2 — port TTS unifié.** `capsule.TtsEngine` supprimé ; Piper/Espeak/NoOp/Fish implémentent `video.kernel.TextToSpeech` (`synthesize` booléen, jamais de throw) + `name()`/`isAvailable()`/`language()` additives ; `CapsuleTextToSpeech` supprimé ; retry booléen ; `TtsException` = échec tâche seulement. Net −120 lignes. `compileKotlin`/`compileTestKotlin` VERTS, tests CI (commit `2f6ed3b`). Rapport `.agents/sessions/233-hf-voice-provider-a2-port-unify.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S229</strong>
+                                <small class="text-muted">2026-11-18</small>
+                            </div>
+                            <p class="mb-1">**Adoption `video-kernel 0.9.2`** — notes d&#39;orateur (`RevealJsSpeakerNoteParser` délègue à `SpeakerNoteBlockParser`) + musique (copie `capsule.audio.music.MusicLibrary` supprimée, types `video.kernel.music.*` ; `MusicAssetResolver` reste N2). `compileKotlin`/`compileTestKotlin` + `ktlintCheck` VERTS ; CI `Test` verte `44221128811`. Adoption non servie (artefact `0.0.21`) → release `0.0.22` au DAG. Rapport `.agents/sessions/229-video-kernel-adoption.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S223</strong>
+                                <small class="text-muted">2026-11-13</small>
+                            </div>
+                            <p class="mb-1">**JitPack canal unique.** Coordonnées de consommation JitPack : `codebase-plugin` ← `com.github.cccp-education.codebase-gradle`, `i18n-contracts`/`codebase-contracts` `0.0.136` ← `workspace-bom` JitPack, `video-kernel` ← `com.github.cccp-education:video-kernel-gradle` ; plateforme `workspace-bom:0.0.136` JitPack (littéral) ; shim conventions `0.0.17` (sans `v`) + dépôt `jitpack.io` en résolution (racine + sous-build). Aucun test modifié. CI **verte** : `Test` `43469627369` + `Full Tests` `43469627355` (commit `0c74e1b`). Rapport `.agents/sessions/223-cnv-17-jitpack-channel.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S222</strong>
+                                <small class="text-muted">2026-11-13</small>
+                            </div>
+                            <p class="mb-1">**CAP-AUDIODESC — liaison des steps BDD `@audiodesc` (shard vert).** Step manquant `When I evaluate accessibility` ajouté (les `Given` posent `A11yInputs`, le `When` calcule le verdict) ; `the limits are declared` accepte la limite v1 **ou** `plan.hasUnplaced` ; feature alignée `1.0` pour `{double}`. Aucun code de production modifié. Preuve = CI (`cucumberTestShardAudiodesc`). Zéro bump, zéro publication. Rapport `.agents/sessions/222-audiodesc-bdd-steps-fix.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S221</strong>
+                                <small class="text-muted">2026-11-13</small>
+                            </div>
+                            <p class="mb-1">**Publication JitPack `capsule-plugin v0.0.21`.** `v0.0.20` déjà taggé/publié par JitPack (code stale pré-audiodesc/pré-fix POM) → nouvelle version `0.0.21` (commits `bce7f3f` contenu + `8aa6b2e` bump, tag annoté `v0.0.21`). JitPack build **ok** (commit `8aa6b2e`) : POM/JAR/marker **HTTP 200**, POM importe `workspace-bom:0.0.115`, JAR contient `capsule/a11y/*` + `capsule/audio/music/*`. Coordonnée repo-level + `v` → shim requis. Central/Portal toujours bloqués. Rapport `.agents/sessions/221-jitpack-release.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S220</strong>
+                                <small class="text-muted">2026-11-13</small>
+                            </div>
+                            <p class="mb-1">**Release `capsule-plugin 0.0.20` tentée (feu vert pilote) — BLOQUÉE par le quota Sonatype** (`monthly release count limit`, reset **2026-12-01**). **Défaut latent corrigé** : `compileOnly(platform(workspace-bom))` → `implementation(...)` — le POM importe désormais `workspace-bom:0.0.115` (`scope import`), sinon 4 dépendances versionless auraient fait rejeter l&#39;artefact (pattern MEMPHIS-BOM-FIX). `publishToMavenLocal` VERT (0.0.20 signé), bundle `460fba3e` non publié, repo1 0.0.20 = 404. **Portal câblé** (`plugin-publish 2.2.1`, compatibility false/false) puis **refusé** `You are not the owner of group education.cccp` (clés `cccp-education` requises). MEMPHIS non touché (working tree sale, S-350). Zéro secret. Rapport `.agents/sessions/220-release-0.0.20-blocked.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S219</strong>
+                                <small class="text-muted">2026-11-13</small>
+                            </div>
+                            <p class="mb-1">**CAP-AUDIODESC US-4 — porte d&#39;acceptation + BDD `@audiodesc` (EPIC TERMINÉ 4/4).** `capsule.a11y.A11yAcceptance` pur (`A11yInputs` → `A11yVerdict` Accepted/Degraded, limite `extended audio description is not supported in v1` **toujours déclarée**, jamais d&#39;exception) ; config `a11y` 4 sources déjà câblée S-218 ; BDD `capsule_audiodesc.feature` 6 scénarios `@audiodesc` (placement, limite `unplaced`, ducking, accepté, transcription manquante, audiodescription manquante) + shard CI `cucumberTestShardAudiodesc` (`CucumberShardAudiodescRunner`, `full-tests.yml`). Compiles + `ktlintCheck` VERTS ; preuve = CI. Zéro bump, zéro publication. Rapport `.agents/sessions/219-cap-audiodesc-us4.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S218</strong>
+                                <small class="text-muted">2026-11-12</small>
+                            </div>
+                            <p class="mb-1">**CAP-AUDIODESC US-3 — TTS + mixage ducking + piste séparée.** `capsule.a11y.AudioDescriptionMixCommand` pur (`adelay` par cue, `amix`, `sidechaincompress` ducking, `asplit=2[aout][asep]`, argv une invocation) ; `CapsuleVideoTask.applyAudioDescriptionIfEnabled` (fenêtres de narration dérivées des durées `slide-NN.mp3`, TTS existant, piste `&lt;deck&gt;-audiodesc.m4a`, dégradation silencieuse) ; section `a11y` 4 sources. 7 unit mix. Compiles + `ktlintCheck` VERTS. Zéro bump, zéro publication. Rapport `.agents/sessions/218-cap-audiodesc-us3.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S217</strong>
+                                <small class="text-muted">2026-11-12</small>
+                            </div>
+                            <p class="mb-1">**CAP-AUDIODESC US-2 — source du texte explicite.** `capsule.a11y.AudioDescriptionScriptParser` : format `durée \</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S10/10</strong>
+                                <small class="text-muted">199</small>
+                            </div>
+                            <p class="mb-1">ci-infra+refactor</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S7/10</strong>
+                                <small class="text-muted">161</small>
+                            </div>
+                            <p class="mb-1">dogfooding</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

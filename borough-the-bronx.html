@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bronx — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">quizz-benchmark-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">The Bronx</h1>
+                    <p class="text-muted mb-0">
+                        <span>quizz-benchmark-gradle</span> —
+                        <span>DAG N2</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">—</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-bar bg-success" style="width:0%"></div>
+                    </div>
+                    <small class="text-muted">0 / 0 pts — 0 / 0 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">0 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            
+                            
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC détecté</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S014</strong>
+                                <small class="text-muted">2026-11-15</small>
+                            </div>
+                            <p class="mb-1">**GBL-013-10 — dernière LTS Node + actions `node24`-natives** (session globale 229). `actions/checkout@v4 → v7`, `actions/setup-java@v4 → v6`, `gradle/actions/setup-gradle@v4 → v6` dans `.github/workflows/test.yml` (3 refs, commit `e3488a4`). **CI non prouvée** : run `43687889934` en **0 step** (facturation Actions) — régime identique depuis le 2026-11-03 (`41745143248` 4 s, `41858660643` 4 s, `41904034494`/`41924564808`/`41942899077`, `43288132524` 5 s) alors que le dernier VERT `41741295431` (2026-11-03) a exécuté le job → **préexistant**. Aucun test/compilation (fichiers `.yml` seuls). Rapport `.agents/sessions/014-ci-latest-node-lts.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S013</strong>
+                                <small class="text-muted">2026-05-19</small>
+                            </div>
+                            <p class="mb-1">EPIC K K-5 — INDEX.adoc synchronise taxonomie 4 verbes + metadata.json + convention over config. EPIC K ferme (K-0→K-5).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S012</strong>
+                                <small class="text-muted">2026-05-19</small>
+                            </div>
+                            <p class="mb-1">EPIC K-1 — Renommage taxonomie (verifyQuizBenchmark, verifyQuiz) — 3 fichiers modifiés, Compile OK</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S011</strong>
+                                <small class="text-muted">2026-05-18</small>
+                            </div>
+                            <p class="mb-1">EPIC K-03 — Configuration par domaine (QuizExtension + rewiring tâches)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S010</strong>
+                                <small class="text-muted">2026-05-13</small>
+                            </div>
+                            <p class="mb-1">Fix chemins foundry/OSS/ → foundry/public/ dans AGENT.adoc</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S009</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">Code Review Globale — Audit passif</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S008</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">EPIC D — Java 24 + version catalog (Jackson 2.19.1→2.18.2)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S007</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">EPIC 6 — Documentation + README bilingue (README.md + 3 guides AsciiDoc)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S005</strong>
+                                <small class="text-muted">2026-05-09</small>
+                            </div>
+                            <p class="mb-1">EPIC 4 — Moteur quizz avancé (CodingameParser, ReportGenerator, quiz interactif)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S004</strong>
+                                <small class="text-muted">2026-05-07</small>
+                            </div>
+                            <p class="mb-1">EPIC 3 — Moteur de benchmark/quiz (Models + Engine + Tests)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S003</strong>
+                                <small class="text-muted">2026-05-07</small>
+                            </div>
+                            <p class="mb-1">EPIC 2 — Structure plugin Gradle quizz-benchmark</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S002</strong>
+                                <small class="text-muted">2026-05-07</small>
+                            </div>
+                            <p class="mb-1">Migration chemins foundry/ → foundry/OSS/ dans INDEX.adoc (granularisation OSS/CSS)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S001</strong>
+                                <small class="text-muted">2026-05-04</small>
+                            </div>
+                            <p class="mb-1">Renommage gouvernance openclaw→quizz-benchmark (5 fichiers)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S000</strong>
+                                <small class="text-muted">2026-04-30</small>
+                            </div>
+                            <p class="mb-1">Mise en place gouvernance agent</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Container Provision — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">container-provision-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Container Provision</h1>
+                    <p class="text-muted mb-0">
+                        <span>container-provision-gradle</span> —
+                        <span>DAG N?</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">—</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-bar bg-success" style="width:0%"></div>
+                    </div>
+                    <small class="text-muted">0 / 0 pts — 7 / 11 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">11 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">11 / 11</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CP-0</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CP-1a</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CP-1b</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CP-1c</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>CP-1d</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CP-2</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>CP-3</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>CP-4</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CP-5</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>CP-6</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-in-progress" data-status="EN_COURS">
+                                <td>EPIC CP-1</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-in-progress">EN_COURS</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S013</strong>
+                                <small class="text-muted">2026-12-18</small>
+                            </div>
+                            <p class="mb-1">Issue #5 : `kotlin-stdlib`/BOM jamais publiés (compileOnly + exclusions), garde `PublishedKotlinStdBoundaryTest` ; mini-adoption catalogue + `sources.yml`, version dérivée ; `0.0.2` publié Central + Portal (train 0.0.250)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S006</strong>
+                                <small class="text-muted">2026-07-14</small>
+                            </div>
+                            <p class="mb-1">Rotation LLM api-key-pool + abandon Colab/Playwright — bakery-plugin intégré (BOM 0.0.8), PooledOllamaLlmService, 13/13 traduits 0 erreurs</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S005</strong>
+                                <small class="text-muted">2026-07-01</small>
+                            </div>
+                            <p class="mb-1">Contournement blocage Google (Chromium subprocess + CDP + Ctrl+F9) + architecture plugin indépendant + polling git</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S004</strong>
+                                <small class="text-muted">2026-06-30</small>
+                            </div>
+                            <p class="mb-1">Playwright + Colab i18n cheroliv.com — 3 bugs notebook corrigés, Playwright launchPersistentContext</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S003</strong>
+                                <small class="text-muted">2026-06-30</small>
+                            </div>
+                            <p class="mb-1">BOM 0.0.6 + notebook Colab mis à jour (port 11440)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S002</strong>
+                                <small class="text-muted">2026-06-29</small>
+                            </div>
+                            <p class="mb-1">BOM 0.0.5 : résolution conflit annotations + notebook Colab corrigé + test local validé</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S001</strong>
+                                <small class="text-muted">2026-06-29</small>
+                            </div>
+                            <p class="mb-1">Colab translation worker — Docker→Ollama direct, Drive cache, conflit annotations non résolu</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S000</strong>
+                                <small class="text-muted">2026-06-28</small>
+                            </div>
+                            <p class="mb-1">Bootstrap container-provision-gradle + code initial Playwright/Colab</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S</strong>
+                                <small class="text-muted">014</small>
+                            </div>
+                            <p class="mb-1">CI</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

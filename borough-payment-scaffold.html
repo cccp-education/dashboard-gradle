@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Scaffold — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">payment-scaffold-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Payment Scaffold</h1>
+                    <p class="text-muted mb-0">
+                        <span>payment-scaffold-gradle</span> —
+                        <span>DAG N?</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">—</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-bar bg-success" style="width:0%"></div>
+                    </div>
+                    <small class="text-muted">0 / 0 pts — 4 / 7 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">7 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">7 / 7</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>PS-GLOBAL-0</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>PS-GLOBAL-1</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>PS-GLOBAL-2</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>PS-GLOBAL-3</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>PS-GLOBAL-6</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>PS-GLOBAL-4</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>PS-GLOBAL-5</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S005</strong>
+                                <small class="text-muted">2026-11-15</small>
+                            </div>
+                            <p class="mb-1">**GBL-013-10 — dernière LTS Node + actions `node24`-natives** (session globale 229). `actions/checkout@v4 → v7`, `actions/setup-java@v4 → v6`, `gradle/actions/setup-gradle@v4 → v6` dans `.github/workflows/test.yml` (3 refs, commit `004670b`). **CI non prouvée** : run `43687900780` en **0 step** (facturation Actions) — le workflow était VERT le 2026-11-03 (`41722140695` 9 min 51 s, `41731335887`, `41735003107`) et échoue en 3 s dès le 2026-11-04 (`41745137591`), donc **11 jours avant** la modification → **préexistant**. Aucun test/compilation (fichiers `.yml` seuls). Rapport `.agents/sessions/005-ci-latest-node-lts.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S004</strong>
+                                <small class="text-muted">2026-11-03</small>
+                            </div>
+                            <p class="mb-1">Adoption des convention plugins `education.cccp.build.*` 0.0.9 (CNV-13.2) — 16 modules, identité POM propriétaire (CSS/cheroliv) via `publishingConventions { … }`, suppression des blocs dupliqués (-309 lignes nettes), CI JDK 24 -&gt; 25. Compiles 16/16 + validatePlugins 16/16.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S003</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">Code Review Globale — audit passif, 16 providers OK.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S002</strong>
+                                <small class="text-muted">2026-05-10</small>
+                            </div>
+                            <p class="mb-1">Tests unitaires 16 plugins (PS-GLOBAL-2). 110 tests / 110 PASS. TestKit multi-scenarios (@TestInstance PER_CLASS). Stripe: GeneratorTest (7 unit) + TaskTest (1 integration). 15 providers: 6-7 tests/provider.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S001</strong>
+                                <small class="text-muted">2026-05-10</small>
+                            </div>
+                            <p class="mb-1">Compilation en chaine des 16 plugins : 13 plugins corriges (raw strings Kotlin, `$` non echappes -&gt; `${&quot;$&quot;}`), BUILD SUCCESSFUL 16/16. Aucun secret detecte.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S000</strong>
+                                <small class="text-muted">2026-05-09</small>
+                            </div>
+                            <p class="mb-1">Bootstrap gouvernance agent + scaffold 16 providers (Stripe, M-Pesa, Wave, Orange Money, MTN, Paga, Fawry, bKash, UPI, EasyPaisa, JazzCash, GoPay, WeChat Pay, GCash, Yape, Pix) — couverture 15 langues x zones sous-bancarisees. AGENT.adoc, PROMPT_REPRISE.adoc, INDEX.adoc, SESSIONS_HISTORY.adoc, SESSION_CHECKLIST.adoc, TEST_COVERAGE_ANALYSIS.adoc, COMPLETED_TASKS_ARCHIVE crees. Repo GitHub prive + push.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

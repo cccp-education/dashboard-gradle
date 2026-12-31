@@ -1,0 +1,45 @@
+{
+  "train" : "0.0.278",
+  "artifactCount" : 29,
+  "layerCounts" : {
+    "N0" : 14,
+    "N1" : 4,
+    "N2" : 11
+  },
+  "provenanceRefs" : 29,
+  "propagatedOk" : 29,
+  "propagatedTotal" : 29,
+  "sbomCount" : 29,
+  "checksumArtifacts" : 3,
+  "cveComponents" : 100,
+  "cveVulnerable" : 0,
+  "cveAdvisories" : 0,
+  "cveAllowlisted" : 0,
+  "cveBlocking" : 0,
+  "verdict" : "GREEN",
+  "checks" : [ {
+    "name" : "train lock",
+    "status" : "PASS",
+    "detail" : "train 0.0.278 — 29 artefact(s) (N0=14, N1=4, N2=11)"
+  }, {
+    "name" : "provenance",
+    "status" : "PASS",
+    "detail" : "29 ref(s) pinned"
+  }, {
+    "name" : "propagation",
+    "status" : "PASS",
+    "detail" : "29/29 à 200"
+  }, {
+    "name" : "checksums",
+    "status" : "PASS",
+    "detail" : "3 artefact(s) checksummé(s)"
+  }, {
+    "name" : "sbom",
+    "status" : "PASS",
+    "detail" : "29 SBOM pour 29 artefacts"
+  }, {
+    "name" : "cve",
+    "status" : "PASS",
+    "detail" : "100 composants, 0 vulnérable(s), 0 advisory(s), 0 allowlistée(s), 0 bloquant"
+  } ]
+}

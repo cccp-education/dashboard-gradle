@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Orleans — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">document-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">New Orleans</h1>
+                    <p class="text-muted mb-0">
+                        <span>document-gradle</span> —
+                        <span>DAG N2</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">23 %</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="23">
+                        <div class="progress-bar bg-success" style="width:23%"></div>
+                    </div>
+                    <small class="text-muted">555 / 2379 pts — 45 / 45 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">45 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">45 / 45</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-0</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-1</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-10</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-9</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-CI-ISOLATION</td>
+                                <td></td>
+                                <td>P0</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-11</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-13</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-2</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-3</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-4</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-8.5</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-BOOK-VALIDATE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-PLANTUML-VALIDATE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-TABLE-VALIDATE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-TRANSLATE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-TRANSLATE-CABLE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC CROSS-DOC-BOOK</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC CROSS-DOC-BOOK-FIDELITY</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-BOOK-CONSISTENCY</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-BOOK-DOMAIN</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-BOOK-MULTILANG</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-BOOK-PUBLISH</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-BOOK-TRANSLATE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-CR3</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-CR4</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-CR5</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-EPUBCHECK</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-HTML-LINT</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-METADATA-VALIDATION</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-PDF-CHECK</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-VALIDATE-COMPOSITE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-VALIDATE-HTML-LINT</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-XREF-VALIDATE</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC PUB 0.0.20</td>
+                                <td></td>
+                                <td>P1</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-12</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-14</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-15</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-5</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-6</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-8</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-BOOK-IMAGES</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-BOOK-MATTER</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>EPIC DOC-SEMANTIC-TABLE</td>
+                                <td></td>
+                                <td>P2</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-7</td>
+                                <td></td>
+                                <td>P3</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DOC-9b</td>
+                                <td></td>
+                                <td>P3</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">Sworkspace-bom/gradle\</strong>
+                                <small class="text-muted">rootDir.parentFile src/` = zéro, secrets RAS. Piège #42 (une CI morte en configuration masque la dette aval ; corriger les barrières ensemble). **Preuve finale = run CI vert du commit poussé.** Cadrage `.agents/CADRAGE_EPIC_DOC_CI_ISOLATION.adoc` + rapport `.agents/sessions/273-ci-isolation.adoc`. Zéro publication, zéro bump.</small>
+                            </div>
+                            <p class="mb-1">272</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-06-08</strong>
+                                <small class="text-muted">review</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-21</strong>
+                                <small class="text-muted">refacto</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-09-09</strong>
+                                <small class="text-muted">maintenance</small>
+                            </div>
+                            <p class="mb-1">10/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-06-29</strong>
+                                <small class="text-muted">implementation</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-09-25</strong>
+                                <small class="text-muted">gouvernance</small>
+                            </div>
+                            <p class="mb-1">10/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-20</strong>
+                                <small class="text-muted">fix + feat</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-08-01</strong>
+                                <small class="text-muted">feat + fix</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-25</strong>
+                                <small class="text-muted">feat + fix</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-31</strong>
+                                <small class="text-muted">feat</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-06</strong>
+                                <small class="text-muted">feat</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-05</strong>
+                                <small class="text-muted">feat</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-04</strong>
+                                <small class="text-muted">feat</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-01</strong>
+                                <small class="text-muted">feat</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-06-30</strong>
+                                <small class="text-muted">feat</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-07-03</strong>
+                                <small class="text-muted">dev</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-09-26</strong>
+                                <small class="text-muted">cadrage</small>
+                            </div>
+                            <p class="mb-1">10/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-08-02</strong>
+                                <small class="text-muted">cadrage</small>
+                            </div>
+                            <p class="mb-1">9/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-06-14</strong>
+                                <small class="text-muted">cadrage</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-06-01</strong>
+                                <small class="text-muted">bootstrap</small>
+                            </div>
+                            <p class="mb-1">✅ TERMINÉ</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">SAFNOR\</strong>
+                                <small class="text-muted">SPG\</small>
+                            </div>
+                            <p class="mb-1">10/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S2026-09-08</strong>
+                                <small class="text-muted">PUB cross-borough</small>
+                            </div>
+                            <p class="mb-1">10/10</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S… \</strong>
+                                <small class="text-muted">5,6,7,8 \</small>
+                            </div>
+                            <p class="mb-1">&quot;`-joint, vide si standalone). RED 6 `Unresolved reference` → GREEN 6/6. **Assemblage** : `BookAssembler.buildStructuredBody` appende la ligne de navigation au pied du bloc quand `emitNavigation` (RED 1 → GREEN 2). **Wiring** : `AssembleBookTask.navigation` + DSL `book { navigation.set(true) }` + propriété plate miroir `bookNavigation` + CLI `-Pdocument.bookNavigation` + contrat N3 `BookConfig.navigation` (round-trip serializer + `SerializeDocumentConfigTask.bookNavigation`) ; FT `BookNavigationFunctionalTest` 2/2 ; BDD `book_navigation.feature` 5 scénarios `@book-navigation` + `BookNavigationSteps` (préfixe `book-navigation` anti-glue) + **22e runner `bookNavigationCucumberTest`**. **Preuve dogfooding** (corpus FPA réel, consumer `/tmp/opencode/doc-nav-dogfood`, mavenLocal, Règle 2) : TOC 116 sections + 201 pages OCR → `book.adoc` 264 Ko, **239 liens de navigation, 116 cibles distinctes, 0 dangling** (chaque `&lt;&lt;ref,title&gt;&gt;` résout une ancre `[[ref]]` réellement émise — vérifié `comm`), première section `1.0.1` **next-only**. Gates : `test` **4785/0** (0 FAIL/0 ERROR ; 915 UT non-Cucumber exécutés), FT 144/**1 préexistant** (`AssembleBookTaskContentRichTocTest` page 73, stash-confirmé, hors périmètre), **22 runners Cucumber 0 fail**, `validatePlugins` VERT, garde publication `DocumentPluginPublicationTest` 3/3, `publishToMavenLocal` VERT, zéro secret, aucun artefact dans `office/`. **Toutes les dettes B1→B6 de la code review S-258 sont soldées.** Piège #16 (mavenLocal dans `pluginManagement`) + #30 (navigation = sections émises, pas pages OCR) documentés PROMPT_REPRISE. Rapport : `.agents/sessions/262-book-navigation.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S10/10</strong>
+                                <small class="text-muted">276</small>
+                            </div>
+                            <p class="mb-1">PUB cross-borough</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S8/10</strong>
+                                <small class="text-muted">229</small>
+                            </div>
+                            <p class="mb-1">clôture</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S5/10</strong>
+                                <small class="text-muted">228</small>
+                            </div>
+                            <p class="mb-1">feat</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S7/10</strong>
+                                <small class="text-muted">226</small>
+                            </div>
+                            <p class="mb-1">feat + TDD/BDD</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S309</strong>
+                                <small class="text-muted">2026-12-11</small>
+                            </div>
+                            <p class="mb-1">**S-309 — DOC-TRANSLATION-PIPELINE US-6/7/8** ✅ : orchestration phase 3 des commentaires de code (`CodeCommentSanitizer`, `CodeReinjectionIntegrity`, `DocumentTranslator.translateSourceComments`) ; 13 UT + BDD 3 scénarios (runner dédié, shard BDD a) ; dogfooding cheroliv `it`/`th` (0089/0092/0093, commentaires traduits, code conservé, 528 défauts / 0) ; release `0.0.44` Central (bundle `61c198bb`, tag `v0.0.44`) + catalogue `0.0.174` + runner adopté.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S308</strong>
+                                <small class="text-muted">2026-12-11</small>
+                            </div>
+                            <p class="mb-1">**S-308 — dette CI `publish` résolue** ✅ : jobs `container:` ont HOME=/github/home mais user.home=GRADLE_USER_HOME=/root/.gradle ; creds écrits dans `~/.gradle` (non lu). Fix workflow → écrit dans `user.home/.gradle` + `GRADLE_USER_HOME` ; preuve : publish authentifié (« 0.0.43 already exists »). Settings Sonatype inchangé.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S307</strong>
+                                <small class="text-muted">2026-12-11</small>
+                            </div>
+                            <p class="mb-1">**S-307 — release `document 0.0.43`** ✅ : garde non-latine. Central bundle `87245b46` (repo1 200) + Plugin Portal. Catalogue MEMPHIS `0.0.173`. Consommateurs bakery/runner repinnés. Job CI `publish` **toujours KO** (`Nmcp: username is missing` malgré secret ; GPG OK) → publish local nmcp.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S306</strong>
+                                <small class="text-muted">2026-12-10</small>
+                            </div>
+                            <p class="mb-1">**S-306 — garde cibles non-latines (suite S-298)** ✅ : `NON_LATIN_SCRIPTS` (ar/fa/ur/zh/ko/ru/hi/bn/th/el) + `isScriptMismatch` — feuille latine multi-mots sans caractère du script cible = fallback même non byte-identique ; front matter couvert ; marques/code/PlantUML non flaggés. 5 tests ; `TranslationResilienceTest` → cible `de`. CI verte `48540112437`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S305</strong>
+                                <small class="text-muted">2026-12-10</small>
+                            </div>
+                            <p class="mb-1">**S-305 — hook `parseRepair` + release `0.0.42`** ✅ : `ContentTranslationService(parseRepair = …)` opt-in (parseStrict ERROR → patch validé → rendu canonique, fallback historique), 4 tests fake. MEMPHIS 0.0.171 → repin → tag `v0.0.42` ; publication **locale** nmcp bundle `691ae89e` (job CI `publish` KO : `Nmcp: username missing`), repo1 200. Débloque bakery (gemma4).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S304</strong>
+                                <small class="text-muted">2026-12-10</small>
+                            </div>
+                            <p class="mb-1">**S-304 — US-2 adapters de commentaires + US-3 TranslationPlan** ✅ : lexers JVM/Kotlin/Java/Groovy/Bash/YAML/Properties string-aware (`CodeTagFactory`, ids SHA-256 stables) ; `TranslationPlanner` (feuilles prose typées + commentaires de code uniquement, chemins déterministes). Compiles + `ktlintCheck` VERTS ; 24 UT laissés à la CI. Zéro publication.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S303</strong>
+                                <small class="text-muted">2026-12-10</small>
+                            </div>
+                            <p class="mb-1">**S-303 — parser AST, politique de refus, cadrage traduction, US-4/5/1** ✅ : `[source]` indenté (`0.0.39`, `0089`/`0092`), refus `0.0.40/0.0.41`, `CADRAGE_EPIC_DOC_TRANSLATION_PIPELINE.adoc` (+`CodeTag`), `parseStrict` (CI `48470152024`), `ParseRepair*` (CI `48484938966`), `CodeTag` (CI `48486019653`).</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S291</strong>
+                                <small class="text-muted">2026-11-02</small>
+                            </div>
+                            <p class="mb-1">**DOC-A11Y socle — rapport producteur `a11y-report.json` (GBL-011-3)** 🟡 — domaine `document.a11y`, inspecteurs HTML/EPUB, auditeur, tâche `reportDocumentAccessibility` (advisory sauf `a11yStrict`), 5 fichiers de tests ; commit `0533434`, CI `41368355745` en cours (file derrière la release 0.0.29). Reste : rendu (`lang`, `alt`, `epub:type`, OPF) + BDD + dogfooding FPA.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S290</strong>
+                                <small class="text-muted">2026-10-31</small>
+                            </div>
+                            <p class="mb-1">**DOC-I18N-PRESERVE** ✅ — `TextTranslatableClassifier` consomme `contracts.i18n.PreserveCatalog` (i18n-contracts 0.0.5, BOM/catalog 0.0.110) : un fragment dont chaque lettre appartient à un marqueur préservé (macro, fence, code inline, ancre, référence d&#39;attribut, URL) n&#39;est plus jamais traduit ; la prose qui cite un marqueur reste traduisible ; les règles métier (tailles disque, listes de paquets) restent locales. 4 UT ajoutés (11/11). `document 0.0.26` publié (bundle `50f717a0`, AUTOMATIC). Rapport `.agents/sessions/290-doc-i18n-preserve-adoption.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S289</strong>
+                                <small class="text-muted">2026-10-25</small>
+                            </div>
+                            <p class="mb-1">**GBL-010 G-2b — statut de feuille PlantUML délégué aux contrats N0** ✅ — `ArticleLeafStatus` (`MISSING`/`PENDING`/`TRANSLATED`/`BROKEN`) + `PlantUmlLeafStatusResolver` mappe les faits N0 (`PlantUmlClassifier` + `PlantUmlSyntaxValidator`) ; document ne réimplémente ni labels, ni classification, ni parsing. `ArticleNode.Leaf.status` (feuilles PlantUML uniquement), `ArticleTreeReport.plantumlStatusCounts` + `render()` par feuille et synthèse. Tests : 10 UT `ArticleTreeAuditTest` + 7 scénarios `@article-tree` (runner existant). Run `40230767305` : 10/10 UT + 7/7 BDD PASSED ; run global rouge sur 1 test hors G-2b (`DocumentPluginPublicationTest` — drift toml local `0.0.24` vs ws `0.0.101`), corrigé S-289 (`document = 0.0.25`). CI de clôture `40233298431` VERTE (commit `c87d9c3`). Gates locales : compiles 3 source sets + `assemble` + `validatePlugins` VERT. Zéro bump, zéro publication, zéro secret. Rapport : `.agents/sessions/289-gbl010-g2b-plantuml-leaf-status.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S288</strong>
+                                <small class="text-muted">2026-10-13</small>
+                            </div>
+                            <p class="mb-1">**Consommation `plantuml-plugin 0.0.10`** ✅ — alignement DAG (release plantuml S-242/PLT-MAINTAIN). `plantuml-plugin 0.0.9 → 0.0.10`, pins `workspace-bom`/`workspace-catalog 0.0.78 → 0.0.87`. `compileKotlin` VERT (3 source sets) contre plantuml 0.0.10 + BOM 0.0.87. Zéro secret. Rapport `.agents/sessions/288-consume-plantuml-0.0.10.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S287</strong>
+                                <small class="text-muted">2026-10-11</small>
+                            </div>
+                            <p class="mb-1">**Release 0.0.24 (bump + dépendances + Central)** ✅ — accord pilote. Bump `document 0.0.23 → 0.0.24`, `plantuml-plugin 0.0.5 → 0.0.9`, pins catalog/BOM `0.0.73 → 0.0.78`, `asciidoctorj-diagram 3.2.0 → 3.2.1`, `-plantuml 1.2025.3 → 1.2026.2`. `publishToMavenLocal` + Central bundle `6ec72078-8921-4c3a-a1f2-3a2ddbc79cab` (AUTOMATIC), propagation repo1 HTTP 200 ; POM importe `workspace-bom:0.0.78`. Compile 3 source sets VERT (contre plantuml 0.0.9 + BOM 0.0.78). Ordre DAG respecté (plantuml propagé avant). Zéro secret. Rapport `.agents/sessions/287-release-0.0.24-bump-deps.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S286</strong>
+                                <small class="text-muted">2026-10-11</small>
+                            </div>
+                            <p class="mb-1">**GBL-010 G-2 — arbre du document AsciiDoc (article → AST → feuilles plantuml)** ✅ — branche Data de l&#39;arbre de traduction. Le pivot (`PivotBlock`) est une **liste plate** ; l&#39;arbre est la forme manquante. **Livré baby-step DDD/TDD/BDD** : `document.translation.tree.ArticleNode` (`Section(level,title,children)` + `Leaf(kind,translatable,owner)`, `ArticleLeafOwner` DOCUMENT/PLANTUML) + `ArticleTreeAudit` (`build` : sections par titre via pile, feuilles regroupées ; `of` → `ArticleTreeReport` : `blocks`/`translatableLeaves`/`plantumlLeaves`/`hasDiagrams`/`render()` déterministe). Un `Source(&quot;plantuml&quot;)` = feuille **owner=PLANTUML**. RED compile prouvé → GREEN compile (3 source sets). Tests : 5 unit `ArticleTreeAuditTest` + BDD `article_tree.feature` `@article-tree` (3 scénarios) + `ArticleTreeSteps` (glue `document.translation.tree`) + runner `ArticleTreeCucumberRunner` + `CucumberTaskSpec(&quot;articleTreeCucumberTest&quot;)` (conventions 0.0.8, `additionalTasksInCheck=true`). Zéro secret, zéro Python. Rapport `.agents/sessions/286-gbl010-g2-article-tree.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

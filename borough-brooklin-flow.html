@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brooklin Flow — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">dashboard-flow-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Brooklin Flow</h1>
+                    <p class="text-muted mb-0">
+                        <span>dashboard-flow-gradle</span> —
+                        <span>DAG N3</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    <p class="text-muted mb-0">Dashboard React Flow interactif du graphe de connaissance</p>
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">52 %</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
+                        <div class="progress-bar bg-success" style="width:52%"></div>
+                    </div>
+                    <small class="text-muted">33 / 63 pts — 6 / 7 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">7 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="filter-bar p-3 pb-0">
+                        <label class="visually-hidden" for="epic-filter">Rechercher un EPIC</label>
+                        <input class="form-control form-control-sm" type="search" id="epic-filter"
+                               data-dashboard-filter="epics"
+                               placeholder="Rechercher (EPIC, sujet, priorité)…" autocomplete="off">
+                        <label class="visually-hidden" for="epic-status-filter">Filtrer par statut</label>
+                        <select class="form-select form-select-sm" id="epic-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="TERMINE">TERMINE</option>
+                            <option value="EN_COURS">EN_COURS</option>
+                            <option value="PLANIFIE">PLANIFIE</option>
+                            <option value="BLOQUE">BLOQUE</option>
+                        </select>
+                        <span class="filter-count text-muted small" id="epic-filter-count">7 / 7</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DFL-0</td>
+                                <td>Bootstrap gouvernance + structure projet</td>
+                                <td>P0</td>
+                                <td>3</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DFL-1</td>
+                                <td>React Flow dashboard de base</td>
+                                <td>P0</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DFL-3</td>
+                                <td>Diff impact analysis</td>
+                                <td>P1</td>
+                                <td>5</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DFL-7</td>
+                                <td>Deploiement gh-pages via runner</td>
+                                <td>P1</td>
+                                <td>3</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-BOUNDARY</td>
+                                <td>Frontière Dashboard (territoire navigation)</td>
+                                <td>P1</td>
+                                <td>11</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-done" data-status="TERMINE">
+                                <td>DSH-BOUNDARY-5a</td>
+                                <td>Socle de données pur + coquille graphe statique zéro dépendance (adaptateurs, filtres, overlay, panneau, tests)</td>
+                                <td>P1</td>
+                                <td>3</td>
+                                <td>
+                                    <span class="status-badge status-done">TERMINE</span>
+                                </td>
+                            </tr>
+                            <tr class="status-row status-planned" data-status="PLANIFIE">
+                                <td>DFL-4</td>
+                                <td>Guided tours</td>
+                                <td>P2</td>
+                                <td>5</td>
+                                <td>
+                                    <span class="status-badge status-planned">PLANIFIE</span>
+                                </td>
+                            </tr>
+                            <tr id="epic-filter-empty" hidden>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC ne correspond au filtre</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S006</strong>
+                                <small class="text-muted">2026-12-30</small>
+                            </div>
+                            <p class="mb-1">DSH-BOUNDARY-5c hardening TestKit `generateDashboardFlow` — convention `functional-test`, `GenerateDashboardFlowFunctionalTest` (3 tests Gradle TestKit : copie/exclusions, échec source absente, UP-TO-DATE), lockfile régénéré, CI run `52679326045` success</p>
+                            <small class="text-muted">dashboard-flow-plugin/build.gradle.kts, dashboard-flow-plugin/src/functionalTest/kotlin/dashboardflow/GenerateDashboardFlowFunctionalTest.kt, dashboard-flow-plugin/gradle.lockfile, .agents/sessions/006-testkit-generate-dashboard-flow.adoc, PROMPT_REPRISE.adoc, .agents/INDEX.adoc, .agents/SESSIONS_HISTORY.adoc, .agents/TEST_COVERAGE_ANALYSIS.adoc, .agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc, BACKLOG.adoc, TODO.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S005</strong>
+                                <small class="text-muted">2026-12-29</small>
+                            </div>
+                            <p class="mb-1">DSH-BOUNDARY-5c build Gradle + tâche `generateDashboardFlow` — renommage `dashboard-flow-plugin/`, racine conteneur 0124 (wrapper 9.9.4, canal `-Pchannel`, consommateur dogfood, `ci/run.sh`), sous-build conventions 0.0.59 catalogue 0.0.272 (Central + Portal préparé), `dashboardflow.*`, `DashboardFlowAssetsTest` (3 tests), locks + ABI, CI job `gradle` JDK 25</p>
+                            <small class="text-muted">.gitignore, .editorconfig, gradle.properties, gradle/libs.versions.toml, settings.gradle.kts, build.gradle.kts, gradlew, gradlew.bat, gradle/wrapper/**, ci/run.sh, .github/workflows/ci.yml, dashboard-flow-plugin/{settings.gradle.kts,build.gradle.kts,gradle.properties,gradle/**,gradlew,gradlew.bat,api/dashboard-flow-plugin.api,gradle.lockfile,settings-gradle.lockfile}, dashboard-flow-plugin/src/main/kotlin/dashboardflow/{DashboardFlowConstants,DashboardFlowExtension,DashboardFlowAssets,GenerateDashboardFlowTask,DashboardFlowPlugin}.kt, dashboard-flow-plugin/src/test/kotlin/dashboardflow/DashboardFlowAssetsTest.kt, .agents/sessions/005-dsh-boundary-5c-build-gradle.adoc, AGENT.adoc, BACKLOG.adoc, PROMPT_REPRISE.adoc, .agents/INDEX.adoc, .agents/SESSIONS_HISTORY.adoc, .agents/TEST_COVERAGE_ANALYSIS.adoc, .agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc, TODO.adoc, ui/README.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S004</strong>
+                                <small class="text-muted">2026-12-29</small>
+                            </div>
+                            <p class="mb-1">CI minimale (`ci.yml` workflow_dispatch) + DSH-BOUNDARY-6 diff structurel `graph.json` (noyau pur, vue statique diff, fixtures, 6 tests node:test 23/23)</p>
+                            <small class="text-muted">.github/workflows/ci.yml, .agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc, .agents/sessions/004-ci-minimale-dsh-boundary-6-diff.adoc, ui/src/core/graph-diff.js, ui/diff.html, ui/diff.js, ui/fixtures/graph-before.sample.json, ui/fixtures/graph-after.sample.json, ui/test/graph-diff.test.mjs, ui/package.json, ui/index.html, ui/styles.css, ui/README.adoc, BACKLOG.adoc, PROMPT_REPRISE.adoc, INDEX.adoc, TEST_COVERAGE_ANALYSIS.adoc, TODO.adoc, archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S003</strong>
+                                <small class="text-muted">2026-12-29</small>
+                            </div>
+                            <p class="mb-1">DSH-BOUNDARY-5a — socle de données + coquille graphe statique zéro dépendance (4 modules purs, UI HTML/JS/CSS, 17 tests node:test, fixtures, doc)</p>
+                            <small class="text-muted">.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc, .agents/sessions/003-dsh-boundary-5a-socle-graphe.adoc, ui/**, BACKLOG.adoc, PROMPT_REPRISE.adoc, INDEX.adoc, TEST_COVERAGE_ANALYSIS.adoc, archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S002</strong>
+                                <small class="text-muted">2026-11-14</small>
+                            </div>
+                            <p class="mb-1">EAGER publication JitPack canal unique — alignement AGENT/PROMPT_REPRISE, Central/Portal retirés, zéro code</p>
+                            <small class="text-muted">AGENT.adoc, PROMPT_REPRISE.adoc, .agents/sessions/002-eager-publication-jitpack-only.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S001</strong>
+                                <small class="text-muted">2026-09-14</small>
+                            </div>
+                            <p class="mb-1">Cadrage EPIC DSH-BOUNDARY cross-borough (miroir ALGER S-216) — frontière navigation/structure, absorption DFL-1/3/7 → US-5/6/7, DFL-2/5 EPICs graphify, DFL-4/6 P2, zéro code</p>
+                            <small class="text-muted">.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc, .agents/sessions/001-cadrage-dsh-boundary.adoc, AGENT.adoc, BACKLOG.adoc, INDEX.adoc, PROMPT_REPRISE.adoc, SESSIONS_HISTORY.adoc</small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S000</strong>
+                                <small class="text-muted">2026-06-23</small>
+                            </div>
+                            <p class="mb-1">Bootstrap gouvernance Dashboard-Flow — AGENT.adoc, INDEX.adoc, PROMPT_REPRISE, BACKLOG, TODO, SESSIONS_HISTORY, structure repertoire, integration portefeuille dashboard-gradle + AGENTS.adoc racine workspace</p>
+                            <small class="text-muted">8+ fichiers crees</small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newark — Dashboard CCCP</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="index.html">Dashboard Workspace CCCP</a>
+        <span class="navbar-text text-light">training-gradle</span>
+    </div>
+</nav>
+
+<main class="container-fluid mt-4">
+    <a class="back" href="index.html">← Panorama</a>
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h1 class="h3 mb-1">Newark</h1>
+                    <p class="text-muted mb-0">
+                        <span>training-gradle</span> —
+                        <span>DAG N2</span> —
+                        <span>ACTIVE</span>
+                    </p>
+                    
+                </div>
+                <div class="borough-progress">
+                    <span class="h4">1 %</span>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1">
+                        <div class="progress-bar bg-success" style="width:1%"></div>
+                    </div>
+                    <small class="text-muted">2 / 139 pts — 0 / 0 EPICs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">EPICs</h2>
+                    <span class="badge bg-secondary">0 EPICs</span>
+                </div>
+                <div class="card-body p-0">
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>EPIC</th>
+                                <th>Sujet</th>
+                                <th>Priorité</th>
+                                <th>Pts</th>
+                                <th>Statut</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            
+                            
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun EPIC détecté</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Sessions récentes</h2>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S080</strong>
+                                <small class="text-muted">2026-11-15</small>
+                            </div>
+                            <p class="mb-1">**GBL-013-10 — dernière LTS Node + actions `node24`-natives** (session globale 229). `actions/checkout@v4 → v7`, `actions/setup-java@v4 → v6`, `gradle/actions/setup-gradle@v4 → v6` sur les 2 workflows (`test.yml`, `readme_truth.yml`) — 5 refs, commit `ef83e43`. Aucun `node-version` dans les workflows training (build Gradle/Kotlin) : la LTS est portée par les actions. **CI non prouvée** : run `43687875577` en **0 step** (facturation Actions), identique aux runs antérieurs `41942902662`/`41949186772` (4 s, 2026-11-05) et `43288144658` (6 s, 2026-11-12) → **préexistant**, non imputable. Aucun test/compilation locale (fichiers `.yml` seuls). Rapport `.agents/sessions/080-ci-latest-node-lts.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S079</strong>
+                                <small class="text-muted">2026-11-04</small>
+                            </div>
+                            <p class="mb-1">**conventions `0.0.14` + `codebase-plugin 0.0.18`** (maintenance cross-borough ABIDJAN S-035). `gradle-plugin`/`publishing`/`functional-test` `0.0.13 → 0.0.14` ; `codebase 0.0.17 → 0.0.18`. `compileKotlin` + `compileTestKotlin` + `compileFunctionalTestKotlin` + `validatePlugins` + `assemble` VERTS (Local = Build) ; CI privée non démarrée (facturation Actions, préexistant). Commit `3081967`. Rapport `.agents/sessions/079-conventions-0.0.14-codebase-0.0.18.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S078</strong>
+                                <small class="text-muted">2026-11-04</small>
+                            </div>
+                            <p class="mb-1">**Adoption des convention plugins `education.cccp.build.*` 0.0.10** (CNV-13.4, ABIDJAN). `gradle-plugin` + `publishing` + `functional-test` ; suppression toolchain/repositories/test config/POM manuels ; `assemble` + `compileTestKotlin` VERTS ; CI `Test` verte. Rapport `.agents/sessions/078-build-conventions-adoption.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S077</strong>
+                                <small class="text-muted">2026-11-02</small>
+                            </div>
+                            <p class="mb-1">**TRN-13 — Conformité Qualiopi (traces de session), transféré d&#39;ACADEMY-9 (S-022)**. Décision pilote : *FPA/Qualiopi relèvent de training, pas d&#39;academy*. Training **administre** les traces (assiduité, bilan, adaptations, émoluments) ; academy expose seulement des preuves d&#39;accessibilité (ACADEMY-15). `talaria.school` ne revendique jamais Qualiopi. EPIC TRN-13 cadré (~9 pts, 5 US : domaine pur, tâche `generateQualiopiEvidence` opt-in, consommation des preuves academy, BDD `@qualiopi`). Zéro code modifié. Rapport `.agents/sessions/077-trn13-qualiopi-transfer.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S076</strong>
+                                <small class="text-muted">2026-10-11</small>
+                            </div>
+                            <p class="mb-1">**Mise en place de la CI de test + alignement `codebase-contracts` (0.1.0 → 0.0.2)** (dette S-074, hors gate). Le `test.yml` était dans `training-plugin/.github/` (**sous-dossier → ignoré par GitHub**) ; il épinglait **JDK 24** or le projet exige `jvmToolchain(25)` ; et `codebase-contracts:0.1.0` est **mavenLocal-only** (Central 404, même classes que `0.0.2`) → build CI impossible. **Livré** : workflow déplacé à `.github/workflows/test.yml` (racine) + **JDK 25** + `working-directory: training-plugin` (le plugin est un build **standalone** ; le `include` racine casse ses alias de plugin) + `codebase-contracts:0.1.0 → 0.0.2` + plugin **`codebase 0.0.11 → 0.0.17`** (Central 0.0.11 buggé : `CodebaseOcrExtension` méthode abstraite `getOcrEngine()` non décorable ; 0.0.17 la supprime) + **`validatePlugins`** (6 tâches sans `@DisableCachingByDefault`/normalisation → annotations ajoutées). `compileKotlin compileTestKotlin validatePlugins` VERT. Zéro secret. Rapport `.agents/sessions/076-ci-test-setup-codebase-contracts-align.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S075</strong>
+                                <small class="text-muted">2026-10-09</small>
+                            </div>
+                            <p class="mb-1">**Capsule pédagogique — littérature agentique (élément central multimédia multimodal)**. Recherche documentaire (4 sous-agents, lecture seule) dans `office/metiers/FPA/`. Constats : consigne d&#39;épreuve dans `cours/32_prepa-exam/Guide dossier technique et présentation orale FPA.pdf` (capsule diffusée au jury, **storyboard annexé**, « compare le storyboard au résultat final ») ; méthode dans `livre.adoc:4664-4668` (= `scans/95.adoc`) — multimédia, smartphone, **~2 min / 5 min maxi**, **storyboard = « GPS »** ; **aucun énoncé texte** dans `cours/`. **⚠️ Trou de corpus** : passage capsule **absent** de `livre-navigable` (0× vs 4× dans la source) → impacte le gate A9 / RAG / TRN-8 (couverture, pas seulement nettoyage). Livrable : `.agents/CAPSULE_PEDAGOGIQUE.adoc` (+ **recette 3C** : la vidéo ne se place que dans **C1 comportement + C2 conditions** ; **C3 critères = évaluation externe**) + référence INDEX. Zéro code modifié. Rapport `.agents/sessions/075-capsule-pedagogique-litterature.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S074</strong>
+                                <small class="text-muted">2026-10-09</small>
+                            </div>
+                            <p class="mb-1">**Code review réelle + arbitrages pilote A9/A10**. Constats code : `GenerateSPDTask.kt:76-92` **recopie** au lieu de générer ; `GenerateSPGTask.kt:86-90` chemins de contexte **obsolètes** ; `OllamaBridge.kt` legacy (port 11442, contredit A8) ; **0 run réel**, **0 Cucumber/BDD**, **0 CI de test** (seul `readme_truth.yml`) ; `codebase-contracts:0.1.0` **mavenLocal-only**, plugin `0.0.1` **non publié Central** ; INDEX désynchronisé. Constat amont : livre FPA **non nettoyé** (16 `[ILLISIBLE]`, 3 images epubcheck) et **RAG stale** (387 chunks depuis `book.md` S-078, 19 `[ILLISIBLE]`, la version propre `livre-navigable` n&#39;est pas la source). **Arbitrage A9** : génération GELÉE tant que G1→G4 (corpus propre + RAG ré-ingéré) ne sont pas réunies — pipeline = porte `corpus-clean → RAG-clean → generate`. **Arbitrage A10** : planning de génération figé (`C0→C1→G→D→B→V`). Zéro code modifié. Rapports `.agents/sessions/074-code-review-corpus-gate.adoc` + `office/.agents/sessions/220-code-review-pipeline-formation.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S073</strong>
+                                <small class="text-muted">2026-09-17</small>
+                            </div>
+                            <p class="mb-1">**Transfusion document-gradle (RENAME Vague 4)** — La session Queens S-264 a neutralisé le champ lexical métier complet de document-gradle (cadrage révisé 2026-09-10, D5/D11 abrogées). Transfusion d&#39;abord (rien perdu) : `TRANSFER_LEXIQUE_FORMATION.adoc` § 1bis (convention page scannée `ContentPageResolver` + 5 raisons de doute OCR `BookOcrFailureDetector` avec seuils) + § 2 table complète (document/planner/bakery/capsule/plantuml/hyperframes). Valeur TRN : classification § 4 pour TRN-8 + convention page pour tout pipeline livre scanné + rapport qualité corpus (remplace relecture manuelle FPA-BOOK-6-5). Zéro code, zéro bump.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S071</strong>
+                                <small class="text-muted">2026-09-11</small>
+                            </div>
+                            <p class="mb-1">**Brainstorming OpenMAIC** — Analyse d&#39;OpenMAIC pour améliorer training-gradle : littérature agentique préparée pour TRN-8/TRN-9, architecture multi-agents, sessions durables, intégration matériaux source, génération multimédia, import/export PPTX, bibliothèque de compétences, routing modèles. Document créé : MAIC_LITERATURE_AGENTIQUE.adoc. Rapport `.agents/sessions/071-brainstorming-openmaic.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S070</strong>
+                                <small class="text-muted">2026-09-10</small>
+                            </div>
+                            <p class="mb-1">**TRN-11 « FPA Site Navigable » réceptionné (ex BKY-FPA-SITE bakery, GBL-003.5)** — Transfert cross-borough + arbitrage licence FPA tranché pilote (corpus = document personnel, zéro droit de tiers ; corpus brut privé office/ ; produits formation dérivés Apache 2.0). Pattern TRN-9 (ex BKY-TRN-9) / TRN-TEMP (ex BKY-JB-1). BACKLOG.adoc : EPIC TRN-11 ajouté (2 pts, dépend GBL-003.3/003.4 + document S-082 + bakery). INDEX.adoc : TRN-11 🟡 CADRÉ (statut + roadmap l.62). Zéro code modifié. Rapport `.agents/sessions/070-trn11-fpa-site-transfer.adoc`.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S069</strong>
+                                <small class="text-muted">2026-08-19</small>
+                            </div>
+                            <p class="mb-1">Cross-borough codebase FT-PIPELINE US-6 — TRN-8 reformulé en recettes CDA/FPA consommant FT-PIPELINE (~10 pts). Séparation N1/N2 actée (machinerie codebase TERMINÉ 7/7, recêtes training). Littérature agentique préparatoire posée BACKLOG (constat + plan baby-steps TRN-8.0→8.6), démarrage coding post-travaux codex. Zéro code modifié.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S068</strong>
+                                <small class="text-muted">2026-08-11</small>
+                            </div>
+                            <p class="mb-1">EPIC TRN-10 Business Interface — interface commerciale training → talaria.school. Boundary acté (training owns semantics, waiter owns primitives). Architecture async Firebase → CI → tâche Gradle waiter. TRN-9 (assembleTrainingSite) ajouté à l&#39;INDEX (désynchronisation corrigée). Zéro code modifié.</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S067</strong>
+                                <small class="text-muted">2026-08-11</small>
+                            </div>
+                            <p class="mb-1">SEC-1 purge deepseek + ports 11434 du code main (3 fichiers + 1 test)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S018</strong>
+                                <small class="text-muted">2026-05-19</small>
+                            </div>
+                            <p class="mb-1">EPIC K-4 Convention Over Configuration — FormationFile, FormationMetadataExtractor, GenerateSPDTask, 21 tests PASS, publishToMavenLocal, pipeline SPG→SPD opérationnel</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S014</strong>
+                                <small class="text-muted">2026-05-19</small>
+                            </div>
+                            <p class="mb-1">EPIC K-1 Renommage taxonomie (suppression greeting/trainingRetrieve, dataset renommé collect/transform/generate)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S013</strong>
+                                <small class="text-muted">2026-05-18</small>
+                            </div>
+                            <p class="mb-1">K-03 TrainingExtension (11 Property&lt;T&gt;) + rewiring plugin</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S012</strong>
+                                <small class="text-muted">2026-05-18</small>
+                            </div>
+                            <p class="mb-1">CCCP — partial package rename (IngestDatasetTask + Models → training/) + fix import</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S011</strong>
+                                <small class="text-muted">2026-05-15</small>
+                            </div>
+                            <p class="mb-1">TRN-6 Tests — BookDatasetParser edge cases + trainingRetrieve functional (20u + 8f PASS)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S010</strong>
+                                <small class="text-muted">2026-05-14</small>
+                            </div>
+                            <p class="mb-1">TRN-5 Intégration engine N3 — trainingRetrieve + assembleCompositeContext + publishToMavenLocal</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S009</strong>
+                                <small class="text-muted">2026-05-14</small>
+                            </div>
+                            <p class="mb-1">TRN-4 Requêtage sémantique cosine similarity (QueryDatasetTask, 19/19 PASS)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S008</strong>
+                                <small class="text-muted">2026-05-14</small>
+                            </div>
+                            <p class="mb-1">CI Template .github/workflows/test.yml deploye, build OK</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S007</strong>
+                                <small class="text-muted">2026-05-13</small>
+                            </div>
+                            <p class="mb-1">MVP0 Graal + Projection Calendrier (32 sessions, 12 jours) + Magic-stick Accessibilité (Liblouis, eSpeak/Piper, PDF/UA, CI a11y) + ROADMAP_FORMATION.adoc complet</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S006</strong>
+                                <small class="text-muted">2026-05-13</small>
+                            </div>
+                            <p class="mb-1">Corpus AFNOR/REAC (5 manuels .adoc — 2813 lignes, deepseek-v4-pro, zéro code)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S005</strong>
+                                <small class="text-muted">2026-05-13</small>
+                            </div>
+                            <p class="mb-1">TRN-2 + TRN-3 Terminés (export multi-format json/adoc/md, ingestion pgvector+ONNX, 12/12 PASS)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S004</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">TRN-1 Terminé (test end-to-end generateDataset, nettoyage root, README plugin)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S003</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">TRN-0 Fix bugs critiques + TRN-1 initie (generateDataset integre, 7 bugs corriges)</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S002</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">AGENT.adoc + opencode.json + bugs copy-paste documentes</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S001</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">Correction gouvernance agent : deplacement AGENT.adoc + PROMPT_REPRISE.adoc</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        <li class="list-group-item activity-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong class="mb-1">S000</strong>
+                                <small class="text-muted">2026-05-12</small>
+                            </div>
+                            <p class="mb-1">Bootstrap gouvernance agent : `.agents/`, AGENT, INDEX, PROMPT_REPRISE, SESSION_CHECKLIST, SESSION_PROCEDURE, SESSIONS_HISTORY</p>
+                            <small class="text-muted"></small>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 py-3">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 CCCP Education — Dashboard workspace</p>
+    </div>
+</footer>
+<script src="dashboard.js"></script>
+</body>
+</html>
